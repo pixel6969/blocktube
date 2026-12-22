@@ -1,0 +1,234 @@
+/* BlockTube — account pages (registration and login).
+   Follows the December 2008 YouTube account layout conventions: 960px page,
+   640px main column, 300px sidebar, table-based form labels and plain borders. */
+
+#account-page {
+  margin-top: 10px;
+}
+
+#account-main {
+  float: left;
+  width: 640px;
+}
+
+#account-side {
+  float: right;
+  width: 300px;
+}
+
+/* ---------- section heading ---------- */
+
+.account-section-header {
+  border-bottom: 1px solid #999;
+  margin-bottom: 12px;
+  padding-bottom: 5px;
+}
+
+.account-section-header h1 {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: bold;
+  color: #333;
+  margin: 0 0 2px 0;
+  padding: 0;
+}
+
+.account-section-subtitle {
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
+/* ---------- form panel ---------- */
+
+.account-panel {
+  border: 1px solid #ccc;
+  background-color: #fff;
+  padding: 14px 12px 10px 12px;
+}
+
+.account-form-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.account-form-table tr {
+  vertical-align: top;
+}
+
+.account-form-table th.account-form-label {
+  width: 154px;
+  padding: 6px 10px 10px 0;
+  text-align: right;
+  vertical-align: top;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+.account-form-table td.account-form-field {
+  padding: 4px 0 11px 0;
+  vertical-align: top;
+  font-size: 12px;
+}
+
+.account-text-input {
+  width: 280px;
+  height: 17px;
+  padding: 2px 3px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #000;
+  background-color: #fff;
+  border: 1px solid #7f9db9;
+}
+
+.account-text-input:focus {
+  border-color: #e68a00;
+  background-color: #fffef4;
+  outline: none;
+}
+
+.account-text-input[aria-invalid="true"] {
+  border-color: #c00;
+  background-color: #fff5f5;
+}
+
+.account-field-info {
+  max-width: 320px;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
+.account-field-error {
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 14px;
+  font-weight: bold;
+  color: #c00;
+}
+
+.account-error-box {
+  margin-bottom: 12px;
+  padding: 7px 9px;
+  border: 1px solid #e4b04a;
+  background-color: #fff8be;
+  color: #8a2b00;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- submit row ---------- */
+
+.account-form-submit {
+  padding-top: 5px !important;
+}
+
+.account-submit-button {
+  padding: 4px 14px 5px 14px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+  background-color: #f0f0f0;
+  border: 1px solid #999;
+  border-top-color: #ccc;
+  border-left-color: #ccc;
+  cursor: pointer;
+}
+
+.account-submit-button:hover {
+  background-color: #e2e2e2;
+  border-color: #666;
+}
+
+.account-submit-button:active {
+  padding-top: 5px;
+  padding-bottom: 4px;
+  background-color: #d6d6d6;
+}
+
+.account-submit-note {
+  margin-left: 10px;
+  font-size: 11px;
+  color: #666;
+}
+
+/* ---------- bottom switch box ---------- */
+
+.account-switch {
+  margin-top: 10px;
+  padding: 7px 9px;
+  border: 1px solid #ddd;
+  background-color: #f7f7f7;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* ---------- sidebar ---------- */
+
+.account-side-box {
+  margin-bottom: 12px;
+  padding: 8px 10px 3px 10px;
+  border: 1px solid #999;
+  background-color: #f2f2f2;
+}
+
+.account-side-heading {
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #ccc;
+  font-size: 12px;
+  font-weight: bold;
+  color: #333;
+}
+
+.account-side-box p {
+  margin: 0 0 7px 0;
+  font-size: 11px;
+  line-height: 15px;
+  color: #333;
+}
+
+.account-side-box p.account-side-example {
+  padding: 4px 6px;
+  border: 1px dotted #999;
+  background-color: #fff;
+  color: #03c;
+  font-size: 12px;
+  line-height: 16px;
+  text-align: center;
+  word-wrap: break-word;
+}
+
+.account-side-help {
+  border-color: #e4b04a;
+  background-color: #fff8be;
+}
+
+.account-side-help .account-side-heading {
+  border-bottom-color: #e4b04a;
+}
+
+/* ---------- message pages ---------- */
+
+.account-message-panel {
+  padding: 18px 16px 14px 16px;
+  font-size: 12px;
+  line-height: 17px;
+}
+
+.account-message-panel p {
+  margin: 0 0 10px 0;
+}
+
+.account-message-panel p.account-message-links {
+  margin-top: 14px;
+  margin-bottom: 0;
+  padding-top: 8px;
+  border-top: 1px dotted #999;
+}

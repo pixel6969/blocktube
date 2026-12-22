@@ -15,7 +15,7 @@
   <a id="home" name="home"></a>
 
   <div id="masthead">
-    <a href="#home" class="logo" aria-label="BlockTube home"><img src="assets/pixel.gif" alt=""></a>
+    <a href="#home" class="logo" aria-label="BlockTube home"><img src="assets/blocktube-logo.png" alt=""></a>
 
     <div id="non-logo-masthead">
       <div id="top-margin-links-wrapper">
@@ -27,10 +27,12 @@
 
         <div class="user-info">
           <div id="util-links" class="normal-utility-links">
-            <span class="util-item first"><b><a class="hLink" href="#signup" data-placeholder="Sign up">Sign Up</a></b></span>
+            <!-- AUTH_UTILITY_START -->
+            <span class="util-item first"><b><a class="hLink" href="/register">Sign Up</a></b></span>
             <span class="util-item"><a class="hLink" href="#quicklist" data-placeholder="QuickList">QuickList</a> (<span id="quicklist-utility">0</span>)</span>
             <span class="util-item"><a class="hLink" href="#help" data-placeholder="Help">Help</a></span>
-            <span class="util-item"><a class="hLink" href="#signin" data-placeholder="Sign in">Sign In</a></span>
+            <span class="util-item"><a class="hLink" href="/login">Log In</a></span>
+            <!-- AUTH_UTILITY_END -->
           </div>
         </div>
       </div>
@@ -404,15 +406,17 @@
     </div>
 
     <div class="homepage-content-block">
+      <!-- AUTH_SIDEBAR_START -->
       <div class="signInBoxBorder">
         <div class="signInBoxContent">
           <strong>Want to personalize this homepage?</strong><br>
-          <a href="#signup" data-placeholder="Sign up"><strong>Sign up for a YouTube Account</strong></a>
+          <a href="/register"><strong>Sign up for a YouTube Account</strong></a>
           <div class="homepage-border-dotted"></div>
-          <span class="smgrayText"><a href="#google-signin" data-placeholder="Google Account sign in">Sign in with your Google Account!</a></span>
+          <span class="smgrayText"><a href="/login">Log in to your BlockTube Account!</a></span>
           <a href="#login-help" class="gaia-help" data-placeholder="Login help" aria-label="Login help"><img src="assets/pixel.gif" alt="" width="16" height="16"></a>
         </div>
       </div>
+      <!-- AUTH_SIDEBAR_END -->
     </div>
 
     <div class="ad-empty-gap" aria-hidden="true"></div>
@@ -452,6 +456,7 @@
 
   <div class="clear"></div>
 
+  <!-- AUTH_FOOTER_START -->
   <div id="footer">
     <div class="search">
       <table width="100%" cellspacing="0" cellpadding="0">
@@ -531,6 +536,7 @@
       </table>
     </div>
   </div>
+  <!-- AUTH_FOOTER_END -->
 
   <div id="copyright">&copy; 2008 YouTube, LLC</div>
 

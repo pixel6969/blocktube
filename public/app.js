@@ -92,18 +92,18 @@
 
   function placeholderMessage(label) {
     if (label === "video") {
-      return "Video pages are not part of this homepage preview.";
+      return "Video pages are not available yet - coming soon.";
     }
 
     if (label === "channel") {
-      return "Channel pages are not part of this homepage preview.";
+      return "Channel pages are not available yet - coming soon.";
     }
 
     if (label === "upload") {
-      return "Uploading is not part of this homepage preview.";
+      return "Uploading is not available yet - coming soon.";
     }
 
-    return label + " is not part of this homepage preview.";
+    return label + " is not available yet - coming soon.";
   }
 
   document.addEventListener("click", function (event) {
@@ -131,7 +131,7 @@
         return;
       }
 
-      showNotice('Search results for "' + query + '" are not part of this homepage preview.');
+      showNotice('Search results for "' + query + '" are not available yet - coming soon.');
     }
 
     form.addEventListener("submit", function (event) {

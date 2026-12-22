@@ -1,0 +1,351 @@
+/* BlockTube — December 2008 user channel page.
+   Reuses the global homepage masthead, list-view video rows and footer from
+   styles.css. Channel colours come from the channel record through CSS
+   variables so future channel customization can populate them from the DB. */
+
+body.channel-page {
+  background-color: var(--channel-bg-color, #fff);
+  background-image: var(--channel-bg-image, none);
+  background-repeat: repeat;
+  background-position: top left;
+}
+
+#channel-page {
+  margin-top: 10px;
+  color: var(--channel-text, #000);
+}
+
+#channel-page a:link,
+#channel-page a:visited,
+#channel-page a:active {
+  color: var(--channel-link, #03c);
+}
+
+/* ---------- channel header ---------- */
+
+#channel-header {
+  border: 1px solid var(--channel-border, #ccc);
+  background-color: var(--channel-header-bg, #f2f2f2);
+}
+
+.channel-header-main {
+  padding: 12px 12px 10px 12px;
+}
+
+.channel-avatar {
+  float: left;
+  margin: 0 14px 0 0;
+}
+
+.channel-avatar img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  border: 3px double #999;
+  background-color: #fff;
+}
+
+.channel-identity {
+  float: left;
+  width: 600px;
+}
+
+.channel-title {
+  margin: 0 0 3px 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 24px;
+  line-height: 28px;
+  font-weight: bold;
+  color: var(--channel-text, #000);
+  word-wrap: break-word;
+}
+
+.channel-description {
+  margin: 0 0 7px 0;
+  font-size: 12px;
+  line-height: 14px;
+  color: #333;
+}
+
+.channel-meta {
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
+.channel-meta span {
+  margin-right: 12px;
+  white-space: nowrap;
+}
+
+.channel-actions {
+  float: right;
+  width: 180px;
+  padding-top: 2px;
+  text-align: right;
+}
+
+.channel-subscribe-button {
+  width: 104px;
+  height: 25px;
+  margin-left: auto;
+  overflow: hidden;
+}
+
+.channel-subscribe-button .action-button-text {
+  padding-left: 13px;
+  padding-right: 13px;
+}
+
+.channel-action-links {
+  padding-top: 9px;
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
+/* ---------- channel navigation tabs ---------- */
+
+#channel-tabs {
+  height: 29px;
+  padding: 0 10px;
+  overflow: hidden;
+  background-color: #e8e8e8;
+  border-top: 1px solid var(--channel-border, #ccc);
+}
+
+.channel-tabs-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.channel-tabs-list li {
+  float: left;
+  margin: 0;
+  padding: 0;
+  border-right: 1px solid #ccc;
+}
+
+.channel-tabs-list li:first-child {
+  border-left: 1px solid #ccc;
+}
+
+.channel-tabs-list a {
+  display: block;
+  padding: 8px 14px 6px 14px;
+  font-size: 13px;
+  line-height: 15px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.channel-tabs-list a:hover {
+  background-color: #f4f4f4;
+  text-decoration: underline;
+}
+
+.channel-tabs-list li.selected a,
+#channel-page .channel-tabs-list li.selected a:link,
+#channel-page .channel-tabs-list li.selected a:visited {
+  background-color: #fff;
+  color: #000;
+  text-decoration: none;
+}
+
+.channel-tabs-list li.selected a:hover {
+  background-color: #fff;
+  text-decoration: none;
+}
+
+/* ---------- two-column channel body ---------- */
+
+#channel-content {
+  margin-top: 12px;
+  background-color: #fff;
+}
+
+#channel-main {
+  float: left;
+  width: 640px;
+}
+
+#channel-sidebar {
+  float: right;
+  width: 300px;
+  white-space: normal;
+}
+
+.channel-section-header {
+  margin: 0 0 2px 0;
+  padding: 0 0 5px 0;
+  border-bottom: 1px solid var(--channel-border, #ccc);
+}
+
+.channel-section-header h2 {
+  float: left;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+  line-height: 18px;
+  font-weight: bold;
+  color: var(--channel-text, #000);
+}
+
+.channel-section-count {
+  float: right;
+  padding-top: 4px;
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
+/* Uploaded videos reuse .list-view / .video-entry from styles.css. */
+
+.channel-video-list {
+  padding-top: 2px;
+}
+
+.channel-video-list .video-entry {
+  border-bottom: 1px solid #eee;
+}
+
+.channel-video-list .video-description {
+  color: #333;
+}
+
+.channel-video-list .video-uploaded {
+  color: #666;
+}
+
+.channel-video-list .video-username a {
+  color: var(--channel-link, #03c);
+}
+
+.channel-module-empty {
+  padding: 28px 15px;
+  border: 1px solid var(--channel-border, #ccc);
+  border-top: 0;
+  background-color: #f9f9f9;
+  color: #666;
+  text-align: center;
+}
+
+/* ---------- sidebar modules ---------- */
+
+.channel-side-box {
+  margin-bottom: 15px;
+  padding-bottom: 7px;
+  border: 1px solid var(--channel-border, #ccc);
+  background-color: #fff;
+}
+
+.channel-side-heading {
+  margin-bottom: 7px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--channel-border, #ccc);
+  background-color: #eee;
+  color: #333;
+  font-size: 13px;
+  line-height: 15px;
+  font-weight: bold;
+}
+
+.channel-side-description {
+  margin: 0 8px 7px 8px;
+  color: #333;
+  font-size: 12px;
+  line-height: 14px;
+}
+
+.channel-info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.channel-info-table th {
+  width: 43%;
+  padding: 2px 6px 2px 8px;
+  color: #333;
+  font-weight: bold;
+  text-align: left;
+  vertical-align: top;
+}
+
+.channel-info-table td {
+  padding: 2px 8px 2px 0;
+  color: #333;
+  vertical-align: top;
+}
+
+/* ---------- about tab ---------- */
+
+.channel-about-box {
+  padding: 10px 14px 14px 14px;
+  border: 1px solid var(--channel-border, #ccc);
+  border-top: 0;
+  background-color: #fff;
+}
+
+.channel-about-section {
+  margin-bottom: 16px;
+}
+
+.channel-about-section:last-child {
+  margin-bottom: 0;
+}
+
+.channel-about-section h3 {
+  margin: 0 0 8px 0;
+  padding: 0 0 4px 0;
+  border-bottom: 1px dotted #999;
+  color: #333;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: bold;
+}
+
+.channel-about-table {
+  width: 100%;
+  border-collapse: collapse;
+  color: #333;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.channel-about-table th {
+  width: 160px;
+  padding: 4px 8px 4px 0;
+  color: #333;
+  font-weight: bold;
+  text-align: left;
+  vertical-align: top;
+}
+
+.channel-about-table td {
+  padding: 4px 0;
+  vertical-align: top;
+}
+
+/* ---------- not found ---------- */
+
+#channel-not-found {
+  margin-top: 10px;
+  padding: 24px 20px;
+  border: 1px solid #ccc;
+  background-color: #fff;
+  text-align: center;
+}
+
+#channel-not-found h1 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+}
+
+#channel-not-found p {
+  margin: 6px 0;
+}

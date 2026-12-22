@@ -138,9 +138,10 @@ h2 {
 }
 
 #masthead .logo img {
+  display: block;
   width: 84px;
   height: 33px;
-  background: #fff url(assets/master.gif) no-repeat scroll 0 0;
+  object-fit: contain;
 }
 
 #masthead .slogan {
@@ -977,4 +978,53 @@ img.ratingVS-5\.0 {
   font-size: 11px;
   padding: 15px 0;
   text-align: center;
+}
+
+/* ---------- account controls in the shared masthead and sidebar ---------- */
+
+.logout-form {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.logout-button,
+.sidebar-link-button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #03c;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.logout-button:hover,
+.sidebar-link-button:hover {
+  text-decoration: underline;
+}
+
+.logout-button:focus,
+.sidebar-link-button:focus {
+  outline: 1px dotted #03c;
+}
+
+.signInBoxContent .logout-form {
+  display: block;
+  margin-top: 3px;
+}
+
+.sidebar-link-button {
+  font-weight: bold;
+}
+
+/* ---------- owner note on a channel page ---------- */
+
+.channel-owner-note {
+  padding-top: 5px;
+  font-size: 11px;
+  line-height: 14px;
+  color: #333;
 }
