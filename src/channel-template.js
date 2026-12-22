@@ -15,9 +15,41 @@ function safeColor(value, fallback) {
 }
 
 function safeBackgroundImage(value) {
-  return typeof value === "string" && LOCAL_IMAGE_PATTERN.test(value)
+  return (
+    typeof value === "string" &&
+    LOCAL_IMAGE_PATTERN.test(value) &&
+    !value.includes("..") &&
+    (value.startsWith("/media/background/") || value.startsWith("/assets/"))
+  )
     ? 'url("' + value + '")'
     : "none";
+}
+
+function safeWebsiteUrl(value) {
+  if (typeof value !== "string" || !value) {
+    return "";
+  }
+
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:" ? parsed.href : "";
+  } catch (_error) {
+    return "";
+  }
+}
+
+function renderWebsite(info) {
+  const href = safeWebsiteUrl(info.websiteUrl);
+
+  if (!href) {
+    return escapeHtml(info.website || "Not available");
+  }
+
+  return `<a href="${escapeHtml(href)}" rel="nofollow noopener" target="_blank">${escapeHtml(info.website || href)}</a>`;
+}
+
+function displayNameOf(channel) {
+  return channel.displayName || channel.username;
 }
 
 function ratingClass(value) {
@@ -54,8 +86,9 @@ function themeStyle(channel) {
 export function renderChannelPage(channel, options) {
   const settings = options || {};
   const activeTab = settings.activeTab || "videos";
-  const username = escapeHtml(channel.username);
-  const title = "BlockTube - " + username + "'s Channel";
+  const displayName = displayNameOf(channel);
+  const title = escapeHtml("BlockTube - " + displayName + "'s Channel");
+  const metaDescription = escapeHtml(String(channel.description || "No description available.").slice(0, 300));
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -63,7 +96,7 @@ export function renderChannelPage(channel, options) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=1000">
   <title>${title}</title>
-  <meta name="description" content="No description available.">
+  <meta name="description" content="${metaDescription}">
   <link rel="icon" href="/assets/favicon.ico" type="image/x-icon">
   <link rel="shortcut icon" href="/assets/favicon.ico" type="image/x-icon">
   <link rel="stylesheet" href="/styles.css">
@@ -74,7 +107,7 @@ export function renderChannelPage(channel, options) {
   <a id="home" name="home"></a>
 ${renderMasthead({ user: settings.user, csrfToken: settings.csrfToken })}
 ${renderNotice()}
-
+${settings.updated ? `  <div id="channel-save-notice" class="channel-save-notice" role="status"><strong>Your profile and channel settings have been saved.</strong> These changes are now visible to everyone who visits your channel.</div>\n` : ""}
   <div id="channel-page">
 ${renderChannelHeader(channel, activeTab, settings.viewer)}
     <div id="channel-content">
@@ -152,7 +185,7 @@ function renderChannelHeader(channel, activeTab, viewer) {
   const actions = isOwner
     ? `<div class="channel-actions">
           <div class="channel-owner-note"><strong>This is your channel.</strong></div>
-          <div class="channel-action-links"><a href="${escapeHtml(channelUrl(channel, "about"))}">View channel information</a></div>
+          <div class="channel-action-links"><a href="/account/profile"><b>Edit Profile</b></a> | <a href="/account/profile?tab=design">Channel Design</a><br><a href="${escapeHtml(channelUrl(channel, "about"))}">View channel information</a></div>
         </div>`
     : `<div class="channel-actions">
           <a class="action-button channel-subscribe-button" href="#subscribe" data-placeholder="Subscribe">
@@ -163,9 +196,10 @@ function renderChannelHeader(channel, activeTab, viewer) {
 
   return `    <div id="channel-header">
       <div class="channel-header-main">
-        <div class="channel-avatar"><img src="${escapeHtml(avatar)}" width="88" height="88" alt="${escapeHtml(channel.username)}"></div>
+        <div class="channel-avatar"><img src="${escapeHtml(avatar)}" width="88" height="88" alt="${escapeHtml(displayNameOf(channel))}"></div>
         <div class="channel-identity">
-          <h1 class="channel-title">${escapeHtml(channel.username)}</h1>
+          <h1 class="channel-title">${escapeHtml(displayNameOf(channel))}</h1>
+          <div class="channel-username">Username: ${escapeHtml(channel.username)}</div>
           <div class="channel-description">${escapeHtml(channel.description)}</div>
           <div class="channel-meta">
             <span class="channel-join-date">Join Date: ${escapeHtml(channel.joinDateLabel)}</span>
@@ -259,11 +293,13 @@ function renderAboutTab(channel) {
   const info = channel.personalInfo || {};
   const videos = Array.isArray(channel.videos) ? channel.videos : [];
 
-  return `${renderSectionHeader("About " + channel.username, "")}
+  return `${renderSectionHeader("About " + displayNameOf(channel), "")}
         <div class="channel-about-box">
           <div class="channel-about-section">
             <h3>Channel Information</h3>
             <table class="channel-about-table" cellpadding="0" cellspacing="0">
+              <tr><th>Display Name:</th><td>${escapeHtml(displayNameOf(channel))}</td></tr>
+              <tr><th>Username:</th><td>${escapeHtml(channel.username)}</td></tr>
               <tr><th>Description:</th><td>${escapeHtml(channel.description)}</td></tr>
               <tr><th>Join Date:</th><td>${escapeHtml(channel.joinDateLabel)}</td></tr>
               <tr><th>Subscribers:</th><td>${formatCount(channel.subscriberCount)}</td></tr>
@@ -275,12 +311,14 @@ function renderAboutTab(channel) {
           <div class="channel-about-section">
             <h3>Personal Information</h3>
             <table class="channel-about-table" cellpadding="0" cellspacing="0">
-              <tr><th>Gender:</th><td>${escapeHtml(info.gender)}</td></tr>
-              <tr><th>Age:</th><td>${escapeHtml(info.age)}</td></tr>
               <tr><th>Location:</th><td>${escapeHtml(info.location)}</td></tr>
-              <tr><th>Website:</th><td>${escapeHtml(info.website)}</td></tr>
+              <tr><th>Website:</th><td>${renderWebsite(info)}</td></tr>
+              <tr><th>About Me:</th><td>${escapeHtml(info.aboutMe)}</td></tr>
+              <tr><th>Interests:</th><td>${escapeHtml(info.interests)}</td></tr>
+              <tr><th>Favorite Music:</th><td>${escapeHtml(info.favoriteMusic)}</td></tr>
+              <tr><th>Favorite Movies:</th><td>${escapeHtml(info.favoriteMovies)}</td></tr>
+              <tr><th>Favorite Books:</th><td>${escapeHtml(info.favoriteBooks)}</td></tr>
               <tr><th>Last Sign In:</th><td>${escapeHtml(info.lastSignIn)}</td></tr>
-              <tr><th>Videos Watched:</th><td>${escapeHtml(info.videosWatched)}</td></tr>
             </table>
           </div>
         </div>`;
@@ -305,7 +343,7 @@ function renderSidebar(channel) {
 
 function renderSidebarAbout(channel) {
   return `        <div class="channel-side-box" id="channel-about">
-          <div class="channel-side-heading">About ${escapeHtml(channel.username)}</div>
+          <div class="channel-side-heading">About ${escapeHtml(displayNameOf(channel))}</div>
           <p class="channel-side-description">${escapeHtml(channel.description)}</p>
           <table class="channel-info-table" cellpadding="0" cellspacing="0">
             <tr><th>Join Date:</th><td>${escapeHtml(channel.joinDateLabel)}</td></tr>
@@ -331,16 +369,20 @@ function renderSidebarStatistics(channel) {
 
 function renderSidebarPersonal(channel) {
   const info = channel.personalInfo || {};
+  const aboutMe = info.aboutMeRaw
+    ? `<p class="channel-side-about-text">${escapeHtml(info.aboutMeRaw)}</p>`
+    : "";
 
   return `        <div class="channel-side-box" id="channel-personal-info">
           <div class="channel-side-heading">Personal Information</div>
+          ${aboutMe}
           <table class="channel-info-table" cellpadding="0" cellspacing="0">
-            <tr><th>Gender:</th><td>${escapeHtml(info.gender)}</td></tr>
-            <tr><th>Age:</th><td>${escapeHtml(info.age)}</td></tr>
             <tr><th>Location:</th><td>${escapeHtml(info.location)}</td></tr>
-            <tr><th>Website:</th><td>${escapeHtml(info.website)}</td></tr>
-            <tr><th>Last Sign In:</th><td>${escapeHtml(info.lastSignIn)}</td></tr>
-            <tr><th>Videos Watched:</th><td>${escapeHtml(info.videosWatched)}</td></tr>
+            <tr><th>Website:</th><td>${renderWebsite(info)}</td></tr>
+            <tr><th>Interests:</th><td>${escapeHtml(info.interests)}</td></tr>
+            <tr><th>Favorite Music:</th><td>${escapeHtml(info.favoriteMusic)}</td></tr>
+            <tr><th>Favorite Movies:</th><td>${escapeHtml(info.favoriteMovies)}</td></tr>
+            <tr><th>Favorite Books:</th><td>${escapeHtml(info.favoriteBooks)}</td></tr>
           </table>
         </div>`;
 }

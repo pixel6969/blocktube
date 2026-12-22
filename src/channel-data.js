@@ -1,4 +1,12 @@
 import { ensureDatabase } from "./db.js";
+import {
+  DEFAULT_MODULE_ORDER,
+  formatProfileDate,
+  normalizeHexColor,
+  parseLayoutSettings
+} from "./profile.js";
+
+export { DEFAULT_MODULE_ORDER };
 
 export const CHANNEL_TABS = [
   { id: "videos", label: "Videos", route: "" },
@@ -8,7 +16,6 @@ export const CHANNEL_TABS = [
   { id: "about", label: "About", route: "about" }
 ];
 
-export const DEFAULT_MODULE_ORDER = ["about", "statistics", "personal"];
 const USERNAME_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
 
 export function isValidUsername(value) {
@@ -28,44 +35,15 @@ export function resolveChannelTab(segment) {
   return tab ? tab.id : null;
 }
 
-function parseModuleOrder(value) {
-  try {
-    const parsed = JSON.parse(value);
-    const valid = Array.isArray(parsed)
-      ? parsed.filter(function (item) {
-          return DEFAULT_MODULE_ORDER.includes(item);
-        })
-      : [];
-
-    return valid.length ? valid : DEFAULT_MODULE_ORDER.slice();
-  } catch (_error) {
-    return DEFAULT_MODULE_ORDER.slice();
-  }
-}
-
-function formatDateLabel(value) {
-  if (!value) {
-    return "Not available";
-  }
-
-  const normalized = String(value).includes("T") ? String(value) : String(value).replace(" ", "T") + "Z";
-  const date = new Date(normalized);
-
-  if (Number.isNaN(date.getTime())) {
-    return "Not available";
-  }
-
-  return new Intl.DateTimeFormat("en-US", {
-    month: "long",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC"
-  }).format(date);
+function displayValue(value) {
+  const text = typeof value === "string" ? value.trim() : "";
+  return text || "Not available";
 }
 
 /**
  * Load a user record and its channel data from D1. Each registered user is
- * itself the channel; videos are linked by the user's numeric id.
+ * itself the channel; videos are linked by the user's numeric id. Only public
+ * profile fields are selected here; email and password hashes never are.
  */
 export async function getChannelByUsername(env, username) {
   if (!isValidUsername(username)) {
@@ -75,9 +53,14 @@ export async function getChannelByUsername(env, username) {
   await ensureDatabase(env);
   const row = await env.DB.prepare(
     `SELECT id, username, display_name, profile_picture, channel_description,
-            created_at, channel_views, subscriber_count, total_upload_views,
+            created_at, last_sign_in_at, channel_views, subscriber_count,
+            total_upload_views,
             background_color, background_image, header_color, text_color,
-            link_color, border_color, module_order
+            link_color, border_color, module_order,
+            location, website_url, about_me, interests, favorite_music,
+            favorite_movies, favorite_books,
+            channel_background_color, channel_background_image,
+            channel_text_color, channel_link_color, channel_layout_settings
        FROM users
       WHERE username = ? COLLATE NOCASE
       LIMIT 1`
@@ -100,12 +83,25 @@ export async function getChannelByUsername(env, username) {
       title: video.title,
       description: video.description || "description",
       thumbnail: video.thumbnail || "/assets/thumbnail.svg",
-      uploadDateLabel: formatDateLabel(video.upload_date),
+      uploadDateLabel: formatProfileDate(video.upload_date),
       views: Number(video.views) || 0,
       rating: Number(video.rating) || 0,
       uploaderUsername: row.username
     };
   });
+
+  const backgroundColor =
+    normalizeHexColor(row.channel_background_color) ||
+    normalizeHexColor(row.background_color) ||
+    "#ffffff";
+  const textColor =
+    normalizeHexColor(row.channel_text_color) ||
+    normalizeHexColor(row.text_color) ||
+    "#000000";
+  const linkColor =
+    normalizeHexColor(row.channel_link_color) ||
+    normalizeHexColor(row.link_color) ||
+    "#0033cc";
 
   return {
     userId: row.id,
@@ -113,27 +109,36 @@ export async function getChannelByUsername(env, username) {
     displayName: row.display_name || row.username,
     profilePicture: row.profile_picture || "/assets/avatar-placeholder.svg",
     accountCreatedAt: row.created_at,
-    joinDateLabel: formatDateLabel(row.created_at),
+    joinDateLabel: formatProfileDate(row.created_at),
     description: row.channel_description || "No description available.",
     subscriberCount: Number(row.subscriber_count) || 0,
     channelViews: Number(row.channel_views) || 0,
     totalUploadViews: Number(row.total_upload_views) || 0,
     personalInfo: {
-      gender: "Not available",
-      age: "Not available",
-      location: "Not available",
-      website: "Not available",
-      lastSignIn: "Not available",
-      videosWatched: "Not available"
+      location: displayValue(row.location),
+      locationRaw: row.location || "",
+      website: displayValue(row.website_url),
+      websiteUrl: row.website_url || "",
+      aboutMe: displayValue(row.about_me),
+      aboutMeRaw: row.about_me || "",
+      interests: displayValue(row.interests),
+      interestsRaw: row.interests || "",
+      favoriteMusic: displayValue(row.favorite_music),
+      favoriteMusicRaw: row.favorite_music || "",
+      favoriteMovies: displayValue(row.favorite_movies),
+      favoriteMoviesRaw: row.favorite_movies || "",
+      favoriteBooks: displayValue(row.favorite_books),
+      favoriteBooksRaw: row.favorite_books || "",
+      lastSignIn: formatProfileDate(row.last_sign_in_at)
     },
     customization: {
-      backgroundColor: row.background_color || "#ffffff",
-      backgroundImage: row.background_image || null,
-      headerColor: row.header_color || "#f2f2f2",
-      textColor: row.text_color || "#000000",
-      linkColor: row.link_color || "#03c",
-      borderColor: row.border_color || "#cccccc",
-      moduleOrder: parseModuleOrder(row.module_order)
+      backgroundColor,
+      backgroundImage: row.channel_background_image || row.background_image || null,
+      headerColor: normalizeHexColor(row.header_color) || "#f2f2f2",
+      textColor,
+      linkColor,
+      borderColor: normalizeHexColor(row.border_color) || "#cccccc",
+      moduleOrder: parseLayoutSettings(row.channel_layout_settings, row.module_order)
     },
     videos,
     playlists: [],

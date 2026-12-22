@@ -1,6 +1,7 @@
 /**
  * D1 database helpers. The schema is created lazily on the first database
- * request, so preview and production do not need a separate migration step.
+ * request, and older databases are extended in place with additive migrations,
+ * so preview and production do not need a separate migration step.
  */
 
 const SCHEMA_STATEMENTS = [
@@ -52,10 +53,135 @@ const SCHEMA_STATEMENTS = [
     attempts INTEGER NOT NULL DEFAULT 0,
     window_started_at INTEGER NOT NULL,
     locked_until INTEGER NOT NULL DEFAULT 0
-  )`
+  )`,
+  `CREATE TABLE IF NOT EXISTS media_uploads (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    kind TEXT NOT NULL CHECK (kind IN ('avatar', 'background')),
+    public_path TEXT NOT NULL UNIQUE,
+    mime_type TEXT NOT NULL,
+    byte_size INTEGER NOT NULL,
+    width INTEGER NOT NULL,
+    height INTEGER NOT NULL,
+    data BLOB NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  )`,
+  "CREATE INDEX IF NOT EXISTS idx_media_user_kind ON media_uploads(user_id, kind)"
 ];
 
+// Columns added after the first account release. Each is nullable or has a
+// constant default, which keeps ALTER TABLE safe on databases with live data.
+const USER_COLUMN_MIGRATIONS = [
+  ["location", "TEXT NOT NULL DEFAULT ''"],
+  ["website_url", "TEXT NOT NULL DEFAULT ''"],
+  ["about_me", "TEXT NOT NULL DEFAULT ''"],
+  ["interests", "TEXT NOT NULL DEFAULT ''"],
+  ["favorite_music", "TEXT NOT NULL DEFAULT ''"],
+  ["favorite_movies", "TEXT NOT NULL DEFAULT ''"],
+  ["favorite_books", "TEXT NOT NULL DEFAULT ''"],
+  ["channel_background_color", "TEXT NOT NULL DEFAULT '#ffffff'"],
+  ["channel_background_image", "TEXT"],
+  ["channel_text_color", "TEXT NOT NULL DEFAULT '#000000'"],
+  ["channel_link_color", "TEXT NOT NULL DEFAULT '#03c'"],
+  ["channel_layout_settings", "TEXT NOT NULL DEFAULT '{\"module_order\":[\"about\",\"statistics\",\"personal\"]}'"]
+];
+
+const DEFAULT_LAYOUT_JSON = '{"module_order":["about","statistics","personal"]}';
+
 let schemaReady = false;
+
+function parseLegacyModuleOrder(value) {
+  try {
+    const parsed = JSON.parse(value);
+    const allowed = ["about", "statistics", "personal"];
+    const order = [];
+
+    if (Array.isArray(parsed)) {
+      parsed.forEach(function (item) {
+        if (allowed.includes(item) && !order.includes(item)) {
+          order.push(item);
+        }
+      });
+    }
+
+    allowed.forEach(function (item) {
+      if (!order.includes(item)) {
+        order.push(item);
+      }
+    });
+
+    return order;
+  } catch (_error) {
+    return ["about", "statistics", "personal"];
+  }
+}
+
+async function migrateUsersTable(env) {
+  const info = await env.DB.prepare("PRAGMA table_info(users)").all();
+  const existing = new Set((info.results || []).map(function (column) {
+    return column.name;
+  }));
+  const missing = USER_COLUMN_MIGRATIONS.filter(function (migration) {
+    return !existing.has(migration[0]);
+  });
+
+  for (const migration of missing) {
+    await env.DB.prepare(
+      "ALTER TABLE users ADD COLUMN " + migration[0] + " " + migration[1]
+    ).run();
+  }
+
+  // Copy the old colour columns into the new channel_* columns once. Saves
+  // keep both sets in sync, so this never overwrites a newer choice.
+  await env.DB.prepare(
+    `UPDATE users
+        SET channel_background_color = background_color
+      WHERE channel_background_color = '#ffffff'
+        AND background_color GLOB '#[0-9a-fA-F]*'
+        AND background_color <> '#ffffff'`
+  ).run();
+
+  await env.DB.prepare(
+    `UPDATE users
+        SET channel_text_color = text_color
+      WHERE channel_text_color = '#000000'
+        AND text_color GLOB '#[0-9a-fA-F]*'
+        AND text_color <> '#000000'`
+  ).run();
+
+  await env.DB.prepare(
+    `UPDATE users
+        SET channel_link_color = link_color
+      WHERE channel_link_color = '#03c'
+        AND link_color GLOB '#[0-9a-fA-F]*'
+        AND link_color <> '#03c'`
+  ).run();
+
+  await env.DB.prepare(
+    `UPDATE users
+        SET channel_background_image = background_image
+      WHERE channel_background_image IS NULL
+        AND background_image IS NOT NULL
+        AND background_image <> ''`
+  ).run();
+
+  const layouts = await env.DB.prepare(
+    `SELECT id, module_order
+       FROM users
+      WHERE channel_layout_settings = ?`
+  ).bind(DEFAULT_LAYOUT_JSON).all();
+
+  for (const row of layouts.results || []) {
+    const order = parseLegacyModuleOrder(row.module_order);
+    const serialized = JSON.stringify({ module_order: order });
+
+    if (serialized !== DEFAULT_LAYOUT_JSON) {
+      await env.DB.prepare(
+        "UPDATE users SET channel_layout_settings = ? WHERE id = ?"
+      ).bind(serialized, row.id).run();
+    }
+  }
+}
 
 export async function ensureDatabase(env) {
   if (!env || !env.DB) {
@@ -66,6 +192,7 @@ export async function ensureDatabase(env) {
     await env.DB.batch(SCHEMA_STATEMENTS.map(function (statement) {
       return env.DB.prepare(statement);
     }));
+    await migrateUsersTable(env);
     schemaReady = true;
   }
 }

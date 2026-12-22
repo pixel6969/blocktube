@@ -7,6 +7,9 @@ import {
   getOrCreateCsrf,
   getRateLimitKeys,
   hashPassword,
+  isValidRegistrationUsername,
+  normalizeUsername,
+  randomToken,
   recordLoginFailure,
   timingSafeEqual,
   validateRegistration,
@@ -35,8 +38,31 @@ import {
   renderSidebarAccount,
   renderUtilityItems
 } from "./layout.js";
+import {
+  DEFAULT_MODULE_ORDER,
+  PROFILE_TEXT_FIELDS,
+  firstErrorTab,
+  profileRowToValues,
+  resolveProfileTab,
+  validateProfileValues
+} from "./profile.js";
+import {
+  MAX_AVATAR_BYTES,
+  MAX_BACKGROUND_BYTES,
+  MAX_ORIGINAL_IMAGE_BYTES,
+  base64ToBytes,
+  fileToBytes,
+  validateImageData
+} from "./images.js";
+import { renderProfileEditorPage } from "./profile-template.js";
 
 const FORM_BODY_LIMIT = 8192;
+const PROFILE_BODY_LIMIT = 7 * 1024 * 1024;
+const DEFAULT_AVATAR = "/assets/avatar-placeholder.svg";
+const IMAGE_PURPOSES = {
+  avatar: { kind: "avatar", maxBytes: MAX_AVATAR_BYTES, maxBase64Chars: 260000 },
+  background: { kind: "background", maxBytes: MAX_BACKGROUND_BYTES, maxBase64Chars: 1950000 }
+};
 const GENERIC_LOGIN_ERROR = "Invalid username, email, or password.";
 
 /**
@@ -84,6 +110,22 @@ async function handleRequest(request, env) {
 
   if (pathname === "/logout" || pathname === "/logout/") {
     return handleLogout(request, env);
+  }
+
+  if (pathname === "/account" || pathname === "/account/") {
+    return redirectResponse("/account/profile", 302, []);
+  }
+
+  if (pathname === "/account/profile" || pathname === "/account/profile/") {
+    return handleProfileEditor(request, env);
+  }
+
+  if (pathname === "/api/username-available") {
+    return handleUsernameAvailability(request, env);
+  }
+
+  if (pathname.startsWith("/media/")) {
+    return handleMedia(request, env, pathname);
   }
 
   const route = matchChannelRoute(pathname);
@@ -147,6 +189,18 @@ function methodNotAllowed(allow) {
 
 function channelPath(username) {
   return "/user/" + encodeURIComponent(username);
+}
+
+function jsonResponse(payload, status) {
+  return new Response(JSON.stringify(payload), {
+    status: status || 200,
+    headers: {
+      "content-type": "application/json; charset=utf-8",
+      "cache-control": "no-store",
+      vary: "Cookie",
+      "x-content-type-options": "nosniff"
+    }
+  });
 }
 
 async function readForm(request) {
@@ -641,6 +695,528 @@ async function handleLogout(request, env) {
   return redirectResponse("/", 303, [clearCookie]);
 }
 
+/* ---------- edit profile ---------- */
+
+const PROFILE_ROW_COLUMNS = `id, username, display_name, profile_picture, channel_description,
+  location, website_url, about_me, interests, favorite_music, favorite_movies,
+  favorite_books, background_color, background_image, text_color, link_color,
+  module_order, channel_background_color, channel_background_image,
+  channel_text_color, channel_link_color, channel_layout_settings`;
+
+async function loadProfileRow(env, userId) {
+  return env.DB.prepare(
+    "SELECT " + PROFILE_ROW_COLUMNS + " FROM users WHERE id = ? LIMIT 1"
+  ).bind(userId).first();
+}
+
+function editorProfileFromRow(row) {
+  return {
+    id: row.id,
+    username: row.username,
+    displayName: row.display_name || row.username,
+    profilePicture: row.profile_picture || DEFAULT_AVATAR,
+    backgroundImage: row.channel_background_image || row.background_image || ""
+  };
+}
+
+function renderEditorResponse(row, auth, options) {
+  const settings = options || {};
+  const values = settings.values || profileRowToValues(row);
+  const html = renderProfileEditorPage({
+    user: auth.user,
+    csrfToken: auth.session.csrfToken,
+    profile: editorProfileFromRow(row),
+    values,
+    errors: settings.errors || {},
+    formError: settings.formError || "",
+    activeTab: settings.activeTab || "profile"
+  });
+
+  return htmlResponse(settings.head ? null : html, settings.status || 200, {
+    cookies: authCookies(auth)
+  });
+}
+
+async function readProfileBody(request) {
+  const contentType = request.headers.get("content-type") || "";
+
+  if (
+    !/^multipart\/form-data\b/i.test(contentType) &&
+    !/^application\/x-www-form-urlencoded\b/i.test(contentType)
+  ) {
+    return { error: "type" };
+  }
+
+  const contentLength = Number(request.headers.get("content-length") || 0);
+
+  if (Number.isFinite(contentLength) && contentLength > PROFILE_BODY_LIMIT) {
+    return { error: "tooLarge" };
+  }
+
+  try {
+    const formData = await request.formData();
+    const values = {};
+    const files = {};
+
+    for (const [key, value] of formData.entries()) {
+      if (typeof value === "string") {
+        values[key] = value;
+      } else if (
+        value &&
+        typeof value === "object" &&
+        typeof value.arrayBuffer === "function" &&
+        typeof value.name === "string"
+      ) {
+        files[key] = value;
+      }
+    }
+
+    return { values, files };
+  } catch (_error) {
+    return { error: "invalid" };
+  }
+}
+
+async function isUsernameTaken(env, username, excludeUserId) {
+  const row = await env.DB.prepare(
+    `SELECT id
+       FROM users
+      WHERE username = ? COLLATE NOCASE
+        AND id <> ?
+      LIMIT 1`
+  ).bind(username, excludeUserId).first();
+
+  return Boolean(row);
+}
+
+async function decodeSubmittedImage(values, files, fieldName, processedFieldName, purpose, errors, errorField) {
+  const processed = values[processedFieldName];
+
+  if (typeof processed === "string" && processed.trim() !== "") {
+    const bytes = base64ToBytes(processed, purpose.maxBase64Chars);
+
+    if (!bytes) {
+      errors[errorField] = errorField === "profile_picture"
+        ? "The cropped profile picture could not be read. Please choose the picture again."
+        : "The resized background picture could not be read. Please choose the picture again.";
+      return null;
+    }
+
+    const info = validateImageData(bytes, purpose.kind);
+
+    if (!info.valid) {
+      errors[errorField] = info.error;
+      return null;
+    }
+
+    return Object.assign({ bytes }, info);
+  }
+
+  const file = files[fieldName];
+
+  if (!file || !file.size) {
+    return null;
+  }
+
+  const bytes = await fileToBytes(file);
+
+  if (!bytes) {
+    errors[errorField] = "That picture is larger than 5 MB. Please choose a smaller " + (purpose.kind === "avatar" ? "profile picture." : "background picture.");
+    return null;
+  }
+
+  const info = validateImageData(bytes, purpose.kind);
+
+  if (!info.valid) {
+    errors[errorField] = info.error;
+    return null;
+  }
+
+  return Object.assign({ bytes }, info);
+}
+
+async function resolveProfileImages(values, files, errors) {
+  const images = {
+    avatarAction: "keep",
+    avatarUpload: null,
+    backgroundAction: "keep",
+    backgroundUpload: null
+  };
+
+  if (values.remove_profile_picture === "1") {
+    images.avatarAction = "remove";
+  } else {
+    const avatar = await decodeSubmittedImage(values, files, "profile_picture", "avatar_processed", IMAGE_PURPOSES.avatar, errors, "profile_picture");
+
+    if (avatar) {
+      images.avatarAction = "upload";
+      images.avatarUpload = avatar;
+    }
+  }
+
+  const submittedAction = typeof values.background_action === "string" ? values.background_action : "";
+
+  if (submittedAction && !["keep", "none", "upload"].includes(submittedAction)) {
+    errors.background_image = "Please choose a valid background image option.";
+  } else if (submittedAction === "none") {
+    images.backgroundAction = "remove";
+  } else if (submittedAction === "upload") {
+    const background = await decodeSubmittedImage(values, files, "background_image", "background_processed", IMAGE_PURPOSES.background, errors, "background_image");
+
+    if (background) {
+      images.backgroundAction = "upload";
+      images.backgroundUpload = background;
+    } else if (!errors.background_image) {
+      errors.background_image = "Please choose a background picture to upload, or keep your current background.";
+    }
+  }
+
+  return images;
+}
+
+function newMediaPath(kind, userId, extension) {
+  return "/media/" + kind + "/" + userId + "/" + randomToken(10) + "." + extension;
+}
+
+function mediaInsertStatement(env, userId, kind, publicPath, image) {
+  return env.DB.prepare(
+    `INSERT INTO media_uploads
+       (user_id, kind, public_path, mime_type, byte_size, width, height, data)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?)`
+  ).bind(
+    userId,
+    kind,
+    publicPath,
+    image.mimeType,
+    image.byteSize,
+    image.width,
+    image.height,
+    image.bytes
+  );
+}
+
+async function handleProfileEditor(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD" && request.method !== "POST") {
+    return methodNotAllowed("GET, HEAD, POST");
+  }
+
+  await ensureDatabase(env);
+  const auth = await getAuth(request, env);
+
+  if (!auth.user || !auth.session) {
+    return redirectResponse("/login", 302, authCookies(auth));
+  }
+
+  const row = await loadProfileRow(env, auth.user.id);
+
+  if (!row) {
+    return redirectResponse("/login", 302, [clearSessionCookie(request)]);
+  }
+
+  if (request.method === "GET" || request.method === "HEAD") {
+    const url = new URL(request.url);
+    return renderEditorResponse(row, auth, {
+      activeTab: resolveProfileTab(url.searchParams.get("tab")),
+      head: request.method === "HEAD"
+    });
+  }
+
+  const body = await readProfileBody(request);
+
+  if (body.error === "tooLarge") {
+    return renderEditorResponse(row, auth, {
+      status: 413,
+      formError: "That upload is too large. Profile pictures and background pictures must be 5 MB or smaller."
+    });
+  }
+
+  if (body.error) {
+    return renderEditorResponse(row, auth, {
+      status: 400,
+      formError: "The form could not be read. Please check the form and try again."
+    });
+  }
+
+  const submitted = body.values;
+
+  if (!timingSafeEqual(submitted.csrf_token, auth.session.csrfToken)) {
+    const html = renderAccountMessagePage({
+      title: "Edit Profile",
+      heading: "Could Not Save Your Profile",
+      message: "Your request could not be verified. Please return to the Edit Profile page and try again.",
+      user: auth.user,
+      csrfToken: auth.session.csrfToken,
+      links: [
+        { href: "/account/profile", label: "Return to Edit Profile" },
+        { href: channelPath(auth.user.username), label: "Return to your channel" }
+      ]
+    });
+
+    return htmlResponse(html, 403, { cookies: authCookies(auth) });
+  }
+
+  const validation = validateProfileValues(submitted);
+  const values = validation.values;
+  const errors = validation.errors;
+
+  values.remove_profile_picture = submitted.remove_profile_picture === "1" ? "1" : "";
+  values.background_action = typeof submitted.background_action === "string" ? submitted.background_action : "keep";
+
+  if (
+    !errors.username &&
+    values.username.toLowerCase() !== String(row.username).toLowerCase()
+  ) {
+    if (await isUsernameTaken(env, values.username, row.id)) {
+      errors.username = "That username is already taken. Please choose another one.";
+    }
+  }
+
+  const images = await resolveProfileImages(submitted, body.files, errors);
+
+  if (Object.keys(errors).length > 0) {
+    return renderEditorResponse(row, auth, {
+      status: 200,
+      values,
+      errors,
+      activeTab: firstErrorTab(errors),
+      formError: "Please correct the highlighted fields below. Your changes have not been saved yet."
+    });
+  }
+
+  const newAvatarPath = images.avatarUpload
+    ? newMediaPath("avatar", row.id, images.avatarUpload.extension)
+    : null;
+  const newBackgroundPath = images.backgroundUpload
+    ? newMediaPath("background", row.id, images.backgroundUpload.extension)
+    : null;
+  const currentBackground = row.channel_background_image || row.background_image || null;
+  const finalProfilePicture =
+    newAvatarPath ||
+    (images.avatarAction === "remove" ? DEFAULT_AVATAR : row.profile_picture || DEFAULT_AVATAR);
+  const finalBackgroundImage =
+    newBackgroundPath ||
+    (images.backgroundAction === "remove" ? null : currentBackground);
+  const layoutSettings = JSON.stringify({ module_order: values.moduleOrder });
+  const legacyModuleOrder = JSON.stringify(values.moduleOrder);
+  const statements = [];
+
+  if (newAvatarPath) {
+    statements.push(mediaInsertStatement(env, row.id, "avatar", newAvatarPath, images.avatarUpload));
+  }
+
+  if (newBackgroundPath) {
+    statements.push(mediaInsertStatement(env, row.id, "background", newBackgroundPath, images.backgroundUpload));
+  }
+
+  statements.push(
+    env.DB.prepare(
+      `UPDATE users
+          SET username = ?,
+              display_name = ?,
+              channel_description = ?,
+              location = ?,
+              website_url = ?,
+              about_me = ?,
+              interests = ?,
+              favorite_music = ?,
+              favorite_movies = ?,
+              favorite_books = ?,
+              profile_picture = ?,
+              channel_background_color = ?,
+              channel_background_image = ?,
+              channel_text_color = ?,
+              channel_link_color = ?,
+              channel_layout_settings = ?,
+              background_color = ?,
+              background_image = ?,
+              text_color = ?,
+              link_color = ?,
+              module_order = ?
+        WHERE id = ?`
+    ).bind(
+      values.username,
+      values.display_name,
+      values.channel_description,
+      values.location,
+      values.website_url,
+      values.about_me,
+      values.interests,
+      values.favorite_music,
+      values.favorite_movies,
+      values.favorite_books,
+      finalProfilePicture,
+      values.channel_background_color,
+      finalBackgroundImage,
+      values.channel_text_color,
+      values.channel_link_color,
+      layoutSettings,
+      values.channel_background_color,
+      finalBackgroundImage,
+      values.channel_text_color,
+      values.channel_link_color,
+      legacyModuleOrder,
+      row.id
+    )
+  );
+
+  if (newAvatarPath) {
+    statements.push(
+      env.DB.prepare(
+        "DELETE FROM media_uploads WHERE user_id = ? AND kind = 'avatar' AND public_path <> ?"
+      ).bind(row.id, newAvatarPath)
+    );
+  } else if (images.avatarAction === "remove") {
+    statements.push(
+      env.DB.prepare(
+        "DELETE FROM media_uploads WHERE user_id = ? AND kind = 'avatar'"
+      ).bind(row.id)
+    );
+  }
+
+  if (newBackgroundPath) {
+    statements.push(
+      env.DB.prepare(
+        "DELETE FROM media_uploads WHERE user_id = ? AND kind = 'background' AND public_path <> ?"
+      ).bind(row.id, newBackgroundPath)
+    );
+  } else if (images.backgroundAction === "remove") {
+    statements.push(
+      env.DB.prepare(
+        "DELETE FROM media_uploads WHERE user_id = ? AND kind = 'background'"
+      ).bind(row.id)
+    );
+  }
+
+  try {
+    await env.DB.batch(statements);
+  } catch (error) {
+    const message = String(error && error.message ? error.message : "").toLowerCase();
+
+    if (message.includes("users.username") || message.includes("idx_users_username")) {
+      errors.username = "That username is already taken. Please choose another one.";
+      return renderEditorResponse(row, auth, {
+        status: 200,
+        values,
+        errors,
+        activeTab: "profile",
+        formError: "That username is already taken. Please choose another one."
+      });
+    }
+
+    throw error;
+  }
+
+  return redirectResponse(channelPath(values.username) + "?updated=1", 303, []);
+}
+
+async function handleUsernameAvailability(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return methodNotAllowed("GET, HEAD");
+  }
+
+  await ensureDatabase(env);
+  const auth = await getAuth(request, env);
+  const url = new URL(request.url);
+  const username = normalizeUsername(url.searchParams.get("username") || "");
+
+  let result;
+
+  if (!isValidRegistrationUsername(username)) {
+    result = {
+      valid: false,
+      available: false,
+      username,
+      message: "Use 3-20 letters, numbers, periods, underscores or hyphens, starting with a letter or number."
+    };
+  } else {
+    const taken = await isUsernameTaken(env, username, auth.user ? auth.user.id : 0);
+    result = {
+      valid: true,
+      available: !taken,
+      username,
+      message: taken ? "That username is already taken. Please choose another one." : "That username is available."
+    };
+  }
+
+  if (request.method === "HEAD") {
+    return new Response(null, {
+      status: 200,
+      headers: {
+        "content-type": "application/json; charset=utf-8",
+        "cache-control": "no-store",
+        vary: "Cookie",
+        "x-content-type-options": "nosniff"
+      }
+    });
+  }
+
+  return jsonResponse(result);
+}
+
+/* ---------- uploaded media ---------- */
+
+function mediaBytes(value) {
+  if (value instanceof ArrayBuffer) {
+    return new Uint8Array(value);
+  }
+
+  if (ArrayBuffer.isView(value)) {
+    return new Uint8Array(value.buffer, value.byteOffset, value.byteLength);
+  }
+
+  if (Array.isArray(value)) {
+    return new Uint8Array(value);
+  }
+
+  return null;
+}
+
+async function handleMedia(request, env, pathname) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return methodNotAllowed("GET, HEAD");
+  }
+
+  const match = /^\/media\/(avatar|background)\/(\d{1,18})\/([A-Za-z0-9_-]{8,64}\.(?:jpg|png|webp))$/.exec(pathname);
+
+  if (!match) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
+
+  await ensureDatabase(env);
+  const kind = match[1];
+  const userId = Number(match[2]);
+  const row = await env.DB.prepare(
+    `SELECT mime_type, byte_size, data
+       FROM media_uploads
+      WHERE kind = ? AND user_id = ? AND public_path = ?
+      LIMIT 1`
+  ).bind(kind, userId, pathname).first();
+  const bytes = row ? mediaBytes(row.data) : null;
+  const allowedTypes = ["image/jpeg", "image/png", "image/webp"];
+
+  if (!row || !bytes || !bytes.length || !allowedTypes.includes(row.mime_type)) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" }
+    });
+  }
+
+  return new Response(request.method === "HEAD" ? null : bytes, {
+    status: 200,
+    headers: {
+      "content-type": row.mime_type,
+      "content-length": String(bytes.length),
+      "cache-control": "public, max-age=31536000, immutable",
+      "x-content-type-options": "nosniff",
+      "content-disposition": "inline",
+      "cross-origin-resource-policy": "same-origin"
+    }
+  });
+}
+
 /* ---------- channels ---------- */
 
 async function handleChannel(request, env, route) {
@@ -682,7 +1258,8 @@ async function handleChannel(request, env, route) {
     activeTab: tab,
     user: auth.user,
     viewer: auth.user,
-    csrfToken
+    csrfToken,
+    updated: new URL(request.url).searchParams.get("updated") === "1"
   });
 
   return htmlResponse(request.method === "HEAD" ? null : html, 200, { cookies });

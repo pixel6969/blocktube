@@ -22,6 +22,7 @@ export function renderUtilityItems(user, csrfToken) {
 
     return `<span class="util-item first"><b><a class="hLink" id="nav-username" href="${profileUrl}">${username}</a></b></span>
             <span class="util-item"><a class="hLink" href="${profileUrl}">My Channel</a></span>
+            <span class="util-item"><a class="hLink" href="/account/profile">Edit Profile</a></span>
             <span class="util-item"><a class="hLink" href="#quicklist" data-placeholder="QuickList">QuickList</a> (<span id="quicklist-utility">0</span>)</span>
             <span class="util-item"><a class="hLink" href="#help" data-placeholder="Help">Help</a></span>
             <span class="util-item"><form class="logout-form" method="post" action="/logout"><input type="hidden" name="csrf_token" value="${escapeHtml(csrfToken || "")}"><button type="submit" class="logout-button hLink">Log Out</button></form></span>`;
@@ -40,7 +41,7 @@ export function renderSidebarAccount(user, csrfToken) {
     return `      <div class="signInBoxBorder">
         <div class="signInBoxContent">
           <strong>Welcome, ${escapeHtml(user.username)}!</strong><br>
-          <a href="${profileUrl}"><strong>My Channel</strong></a>
+          <a href="${profileUrl}"><strong>My Channel</strong></a> | <a href="/account/profile"><strong>Edit Profile</strong></a>
           <div class="homepage-border-dotted"></div>
           <form class="logout-form" method="post" action="/logout">
             <input type="hidden" name="csrf_token" value="${escapeHtml(csrfToken || "")}">
@@ -136,7 +137,7 @@ export function renderNotice() {
 export function renderFooter(user) {
   const profileUrl = user ? "/user/" + encodeURIComponent(user.username) : "/login";
   const videosHref = user ? profileUrl : "/login";
-  const accountHref = user ? profileUrl + "/about" : "/login";
+  const accountHref = user ? "/account/profile" : "/login";
 
   return `  <div id="footer">
     <div class="search">
