@@ -1,0 +1,1837 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/1999/REC-html401-19991224/loose.dtd">
+
+
+	<html lang="en">
+
+<!-- machid: 500 -->
+<head>
+
+	
+	<title>YouTube - Broadcast Yourself.</title>
+
+	<script type="text/javascript">
+		window.google={kHL:"en"};
+	</script>
+
+	<link rel="stylesheet" href="http://s.ytimg.com/yt/css/base_all-vfl70436.css" type="text/css">
+
+
+<style type="text/css">
+#homepage-side-content { white-space: normal; }
+#active_sharing_div { display: block; }
+.sponsored-videos-block { margin-left: 18px; border: 0px #CCC solid; }
+.vfacets { margin-bottom: 0; }
+.spacer-sm { clear: left; height: 1px; }
+.my-list-top { margin: 3px 0; }
+.message-notification-wrapper { padding: 3px 5px; }
+.highlightBox {
+  text-align: center;
+  margin-top: 3px;
+  font-size: 14px;
+}
+.ad-block { padding-top: 10px; }
+.homepage-sponsored-video { margin-bottom: 0; }
+
+.homepage-side-block {
+	margin-bottom: 15px;
+}
+
+.side-announcement-box {
+	padding: 8px 20px;
+	text-align: center;
+	font-size: 13px;
+	font-weight: normal;
+}
+
+.side-announcement-box a {
+	font-weight: bold;
+	text-decoration: none;
+}
+.left-right-border-yellow {
+	background-color: #FFFFE5;
+	border-right: 1px solid #F5E082;
+	border-left: 1px solid #F5E082;
+}
+.img-yellow-message-top-cap {
+	background: transparent url(http://s.ytimg.com/yt/img/iyt_iconset-vfl66361.png) repeat-x scroll 0 -61px;
+}
+.img-yellow-message-bottom-cap {
+	background: transparent url(http://s.ytimg.com/yt/img/iyt_iconset-vfl66361.png) repeat-x scroll 0px -65px;
+}
+.img-yellow-message-top-cap, .img-yellow-message-bottom-cap {
+	height: 4px;
+	width: 565px;
+}
+.img-yellow-top-right-corner {
+	background: transparent url(http://s.ytimg.com/yt/img/iyt_iconset-vfl66361.png) repeat-x scroll -636px -61px;
+}
+.img-yellow-bottom-right-corner {
+	background: transparent url(http://s.ytimg.com/yt/img/iyt_iconset-vfl66361.png) repeat-x scroll -636px -65px;
+}
+.img-yellow-top-right-corner, .img-yellow-bottom-right-corner {
+	float: right;
+	height: 4px;
+	width: 4px;
+}
+.img-yellow-message-top-cap.img-side-cap, .img-yellow-message-bottom-cap.img-side-cap {
+	font-size: 0px;
+	width: 300px;
+}
+.img-chrome {
+	background: transparent url(http://s.ytimg.com/yt/img/iyt_iconset-vfl66361.png) repeat-x scroll -533px 0;
+	height: 32px;
+	width: 32px;
+}
+/* Side column pyv callout message box */
+.pyv-callout-box {
+	border: 1px solid #F5E082;
+	padding: 5px;
+}
+
+.pyv-callout-message {
+	padding: 10px 0;
+	text-align: center;
+	background-color: #fff8b0;
+	font-weight: bold;
+}
+</style>
+
+
+
+
+
+		<script type="text/javascript" src="http://s.ytimg.com/yt/js/base_all_with_bidi-vfl70527.js"></script>
+
+		<script type="text/javascript">
+
+			function _hbLink (a,b) { return false; }
+			function urchinTracker (a) { }
+			function urchinTrackerDefer(a) { }
+
+		
+	var gXSRF_token = '';
+	var gXSRF_field_name = '';
+	var gXSRF_ql_pair = '';
+	var onLoadFunctionList = onLoadFunctionList || [];
+
+		gXSRF_token = 'WT24XbZjz1SwjHd3jaFCyVyToxp8MTIyOTkyNDA5MQ==';
+		gXSRF_field_name = 'session_token';
+		onLoadFunctionList.push(function() { populate_session_token() });
+
+		gXSRF_ql_pair = 'session_token=kmEmJdmO-qqhKP3BTpeeBtXHnkd8MA==';
+
+
+		var gGoogleSuggest = true;
+		var gPixelGif = 'http://s.ytimg.com/yt/img/pixel-vfl73.gif'; 
+
+		var gIsResultsPage = false;
+
+		var gGeoTooltipText =  'Move this marker to a new location then click Search to find videos recorded in that area.';
+		var gGeoTooltipMoreText= 'Zoom in/out to change the radius for your search.';
+		var gGeoTooltipButton = "<div class='alignC marT4'><button onclick='onGeoTooltipSearch(this);'>" + 'Search' + "</button></div>";
+		var gGeoTooltipMore = "<a href='#' onclick='marker.openInfoWindowHtml(gGeoTooltipMore); return false;'>" + 'more' + "&raquo;</a>";
+		var gGeoTooltip = "<div style='width: 200px; padding-right: 10px'>" + gGeoTooltipText + gGeoTooltipMore + gGeoTooltipButton + "</div>";
+		var gGeoTooltipMore = "<div style='width: 200px; padding-right: 10px'>" + gGeoTooltipText + gGeoTooltipMoreText + gGeoTooltipButton + "</div>";
+		var gGeoSelectedLocationText = 'Selected location';
+	</script>
+
+
+
+
+
+<script type="text/javascript">
+
+function swapVideoList(linkObj)
+{
+	var linkId = linkObj.id;
+	var queryData = '';
+	var newDivId = '';
+	var headlineObj = document.getElementById('hpVideoListHead');
+	var moreLinkObj = document.getElementById('homepage-featured-more-top');
+	var bottomMoreLinkObj = document.getElementById('homepage-featured-more-bottom');
+
+	if (linkId == 'hpMostViewedLink') {
+		queryData = 'videoListType=mostViewed';
+		newDivId = 'hpMostViewed';
+		headlineObj.innerHTML = "Most Viewed Videos";
+		moreLinkObj.innerHTML = "<a href=\"/browse?s=mp\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/MostViewed/Top');\">See More Most Viewed Videos</a>";
+		bottomMoreLinkObj.innerHTML = "<a href=\"/browse?s=mp\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/MostViewed/Bottom');\">See More Most Viewed Videos</a>";
+	}
+	else if (linkId == 'hpMostDiscussedLink') {
+		queryData = 'videoListType=mostDiscussed';
+		newDivId = 'hpMostDiscussed';
+		headlineObj.innerHTML = "Most Discussed Videos";
+		moreLinkObj.innerHTML = "<a href=\"/browse?s=md\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/MostDiscussed/Top');\">See More Most Discussed Videos</a>";
+		bottomMoreLinkObj.innerHTML = "<a href=\"/browse?s=md\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/MostDiscussed/Bottom');\">See More Most Discussed Videos</a>";
+	}
+	else if (linkId == 'hpTopFavoritesLink') {
+		queryData = 'videoListType=topFavorites';
+		newDivId = 'hpTopFavorites';
+		headlineObj.innerHTML = "Top Favorited";
+		moreLinkObj.innerHTML = "<a href=\"/browse?s=mf\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/TopFavorites/Top');\">See More Top Favorited</a>";
+		bottomMoreLinkObj.innerHTML = "<a href=\"/browse?s=mf\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/TopFavorites/Bottom');\">See More Top Favorited</a>";
+	}
+	else if (linkId == 'hpFeaturedLink') {
+		newDivId = 'hpFeatured';
+		headlineObj.innerHTML = "Featured Videos";
+		moreLinkObj.innerHTML = "<a href=\"/browse?s=rf\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/Featured/Top');\">See More Featured Videos</a>";
+		bottomMoreLinkObj.innerHTML = "<a href=\"/browse?s=rf\" onmousedown=\"urchinTracker('/Events/Home/SeeMore/Featured/Bottom');\">See More Featured Videos</a>";
+	} 
+	self.containerDiv = 'homepage-video-list'
+	self.fillDiv = fillDiv
+	self.linkId = linkId
+	self.newDivId = newDivId
+	addClass(_gel(newDivId + 'Link'), 'hilite');
+	if (newDivId != 'hpMostViewed') {
+		removeClass(_gel('hpMostViewedLink'), 'hilite');
+	}
+	if (newDivId != 'hpMostDiscussed') {
+		removeClass(_gel('hpMostDiscussedLink'), 'hilite');
+	}
+	if (newDivId != 'hpTopFavorites') {
+		removeClass(_gel('hpTopFavoritesLink'), 'hilite');
+	}
+	if (newDivId != 'hpFeatured') {
+		removeClass(_gel('hpFeaturedLink'), 'hilite');
+	}
+	if (document.getElementById(newDivId))
+	{
+		document.getElementById(newDivId).style.display = 'block';
+		if (newDivId != 'hpMostViewed' && document.getElementById('hpMostViewed')) document.getElementById('hpMostViewed').style.display = 'none';
+		if (newDivId != 'hpMostDiscussed' && document.getElementById('hpMostDiscussed')) document.getElementById('hpMostDiscussed').style.display = 'none';
+		if (newDivId != 'hpTopFavorites' && document.getElementById('hpTopFavorites')) document.getElementById('hpTopFavorites').style.display = 'none';
+		if (newDivId != 'hpFeatured' && document.getElementById('hpFeatured')) document.getElementById('hpFeatured').style.display = 'none';
+	}
+	else if (queryData != '') {
+		queryData += '&contentLocale=en_US';
+		postUrlXMLResponse('/ajax_video_list',queryData,self.fillDiv);
+	}
+
+	urchinTracker('/Events/Home/Tabs/' + linkId);
+}
+function fillDiv(req)
+{
+	if (document.getElementById('hpMostViewed')) document.getElementById('hpMostViewed').style.display = 'none';
+	if (document.getElementById('hpMostDiscussed')) document.getElementById('hpMostDiscussed').style.display = 'none';
+	if (document.getElementById('hpTopFavorites')) document.getElementById('hpTopFavorites').style.display = 'none';
+	if (document.getElementById('hpFeatured')) document.getElementById('hpFeatured').style.display = 'none';
+	var newContent = getNodeValue(req.responseXML, "html_content");
+	var newdiv = document.createElement('div');
+	newdiv.setAttribute("id",self.newDivId);
+	newdiv.innerHTML = newContent;
+	var container = document.getElementById(self.containerDiv);
+	container.appendChild(newdiv);
+}
+
+function hide_active_sharing() {
+	hideDiv("active_sharing_div");
+}
+
+
+
+</script>
+
+
+	<link rel="search" type="application/opensearchdescription+xml" href="/opensearch?locale=en_US" title="YouTube Video Search">
+	<link rel="icon" href="http://s.ytimg.com/yt/favicon-vfl1123.ico" type="image/x-icon">
+	<link rel="shortcut icon" href="http://s.ytimg.com/yt/favicon-vfl1123.ico" type="image/x-icon">
+
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Blog" href="/rss/global/our_blog.rss">
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Top Favorites Today" href="http://gdata.youtube.com/feeds/base/standardfeeds/top_favorites?client=ytapi-youtube-index&time=today&v=2">
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Top Rated Today" href="http://gdata.youtube.com/feeds/base/standardfeeds/top_rated?client=ytapi-youtube-index&time=today&v=2">
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Top Viewed Today" href="http://gdata.youtube.com/feeds/base/standardfeeds/most_viewed?client=ytapi-youtube-index&time=today&v=2">
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Most Discussed Today" href="http://gdata.youtube.com/feeds/base/standardfeeds/most_discussed?client=ytapi-youtube-index&time=today&v=2">
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Recently Added" href="http://gdata.youtube.com/feeds/base/standardfeeds/most_recent?client=ytapi-youtube-index&v=2">
+	<link rel="alternate" type="application/rss+xml" title="YouTube - Recently Featured" href="http://gdata.youtube.com/feeds/base/standardfeeds/recently_featured?client=ytapi-youtube-index&v=2">
+
+
+	<link rel="alternate" media="handheld" href="http://m.youtube.com/index?desktop_uri=%2F&">
+
+
+
+	<meta name="description" content="Share your videos with friends, family, and the world">
+
+	<meta name="keywords" content="video, sharing, camera phone, video phone, free, upload">
+
+</head>
+
+
+<body onload="performOnLoadFunctions();" class="en_US is-english" onunload="performOnUnloadFunctions();">
+
+
+<div id="baseDiv" class="date-20081220 video-info">
+	
+
+		<div id="masthead">
+		<a href="/" onmousedown="urchinTracker('/Events/Header_3/YouTubeLogo');" class="logo"><img src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0" alt=""/></a>
+		<div id="non-logo-masthead">
+			<div id="top-margin-links-wrapper">
+				<div id="lang-locale-picker-links-wrapper">
+					<img class="slogan" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" alt=""/>
+					
+		<span class="util-item first with-flag"><a href="#" class="contentRegionPickerLink hLink" onclick="loadFlagImgs();toggleDisplay('contentRegionPickerBox');return false;" onmousedown="urchinTracker('/Events/Header/UtilLinks/I18n/text');">Worldwide</a></span>
+		<span class="util-item"><a href="#" class="uiLanguagePickerLink hLink" onclick="loadFlagImgs();toggleDisplay('uiLanguagePickerBox');return false;" onmousedown="urchinTracker('/Events/Header/UtilLinks/I18n/text');">English</a></span>
+
+				</div>
+
+				<div class="user-info">
+					
+
+
+
+
+	<div id="util-links" class="normal-utility-links">
+
+		<span class="util-item first"><b><a class="hLink" href="	/signup?next=/
+" onclick="_hbLink('SignUp','UtilityLinks');" onmousedown="urchinTracker('/Events/Header/UtilLinks/SignUp');">Sign Up</a></b></span>
+		<span class="util-item"><a class="hLink" href="/watch_queue?all" onmousedown="urchinTracker('/Events/Header/UtilLinks/QuickList');">QuickList</a> (<span id="quicklist-utility">0</span>)</span>
+		<span class="util-item"><a class="hLink" href="http://help.youtube.com/support/youtube/bin/static.py?page=start.cs&hl=en-US" onmousedown="urchinTracker('/Events/Header/UtilLinks/Help');">Help</a></span>
+			<span class="util-item"><a class="hLink" href="		/login?next=/
+" onmousedown="urchinTracker('/Events/Header/UtilLinks/SignIn');">Sign In</a></span>
+	</div>
+
+	<form name="logoutForm" method="post" target="_top" action="/index">
+		<input type="hidden" name="action_logout" value="1">
+	</form>
+
+
+				</div>
+
+			</div>
+
+				<div id="contentRegionPickerBox">
+		<div class="picker-top">
+			<div class="box-close-link"><a class="eLink" href="#" onclick="hideDiv('contentRegionPickerBox'); return false;">Close</a><img onclick="hideDiv('contentRegionPickerBox');" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" alt="Close"></div>
+			<h2>Set Your Country Content Preference <a href="#" class="eLink picker-help-link" onclick="toggleDisplay('region-picker-help'); return false;">(What is this?)</a></h2>
+				<div id="region-picker-help">Choose which country's videos, channels, and activity filters (for example, "Most Viewed"), you would like to view.</div> 
+			<div class="clearR"></div>
+		</div>
+	<div class="flagDiv">
+			<script type="text/javascript">
+				var gContentRegions = [
+				[
+				['en_US','US','Worldwide (All)']				
+				]
+									,				[
+				['en_AU','AU','Australia']									,				['en_CA','CA','Canada']									,				['en_IN','IN','India']									,				['en_IE','IE','Ireland']									,				['en_NZ','NZ','New Zealand']									,				['en_GB','GB','UK']				
+				]
+									,				[
+				['pt_BR','BR','Brazil']									,				['cs_CZ','CZ','Czech Republic']									,				['de_DE','DE','Germany']									,				['es_ES','ES','Spain']									,				['fr_FR','FR','France']									,				['zh_HK','HK','Hong Kong']									,				['en_IL','IL','Israel']									,				['it_IT','IT','Italy']									,				['ja_JP','JP','Japan']									,				['ko_KR','KR','South Korea']									,				['es_MX','MX','Mexico']									,				['nl_NL','NL','Netherlands']									,				['pl_PL','PL','Poland']									,				['ru_RU','RU','Russia']									,				['sv_SE','SE','Sweden']									,				['zh_TW','TW','Taiwan']				
+				]
+				
+				];
+			</script>
+			<div id="flagDivInnerContentRegion">
+			</div>
+	</div>
+	</div>
+
+				<div id="uiLanguagePickerBox">
+		<div class="picker-top">
+			<div class="box-close-link"><a class="eLink" href="#" onclick="hideDiv('uiLanguagePickerBox'); return false;">Close</a><img onclick="hideDiv('uiLanguagePickerBox');" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" alt="Close"></div>
+			<h2>Set Your Language Preference <a href="#" class="eLink picker-help-link" onclick="toggleDisplay('language-picker-help'); return false;">(What is this?)</a></h2>
+			<div id="language-picker-help">Choose the language in which you want to view YouTube. This will only change the interface, not any text entered by other users.</div>
+			<div class="clearR"></div>
+		</div>
+	<div class="flagDiv">
+			<script type="text/javascript">
+				var gUILanguages = [
+				['de','Deutsch']									,				['en-GB','English (UK)']									,				['en','English (US)']									,				['es','Español (España)']									,				['es-MX','Español (Latinoamérica)']									,				['fr','Français']									,				['it','Italiano']									,				['nl','Nederlands']									,				['pl','Polski']									,				['pt','Português (Brasil)']									,				['ru','Pyccĸий']									,				['sv','Svenska']									,				['cs','Čeština']									,				['zh-CN','中文 (简体)']									,				['zh-TW','中文 (繁體)']									,				['ja','日本語']									,				['ko','한국어']				
+				];
+			</script>
+			<div id="flagDivInnerUILanguage">
+			</div>
+	</div>
+	</div>
+
+		</div>
+
+		<div class="bar">
+				<div id="upload-wrapper">			
+		<span id="upload-button" class="action-button">
+			<a href="/my_videos_upload" onmousedown="urchinTracker('/Events/Header/UploadButton');">
+				<span class="action-button-leftcap"></span>
+				<span class="action-button-text">Upload</span>
+			</a>
+			<span class="action-button-dropcap" onmouseover="setDisplay(_gel('upload-menu'), true); return false;" onmouseout="setDisplay(_gel('upload-menu'), false); return false;">
+				<img src="http://s.ytimg.com/yt/img/pixel-vfl73.gif">
+				<div id="upload-menu" class="action-button-menu">
+					<a href="/my_videos_upload" onmousedown="urchinTracker('/Events/Header/UploadButton');">Video File</a>
+					<a href="/my_videos_quick_capture" onmousedown="urchinTracker('Events/Header/QuickCaptureButton');">Quick Capture</a>
+				</div>
+			</span>
+			<!--<span class="action-button-rightcap"></span>-->
+		</span>
+	</div>
+
+				<form autocomplete="off" class="search-form" action="/results" method="get" name="searchForm">
+		<div class="search-wrapper">
+			<input id="masthead-search-term" class="search-term" name="search_query" type="text" tabindex="1" onkeyup = "top.goog.i18n.bidi.setDirAttribute(event,this)"  value="" maxlength="128" />
+			<input id="search-type-masthead" name="search_type" type="hidden" value="" />
+			<div id="masthead-search-container">
+				<a href="#" tabindex="2" onclick="document.searchForm.submit(); return false;">
+					<span class="search-left-cap"></span>
+					<span class="search-button-text">Search</span>
+					<span class="search-right-cap"></span>
+				</a>
+			</div>
+		</div>
+	</form>
+
+
+			<a class="nav-item" href="/" onmousedown="urchinTracker('/Events/Header_3/MainTabs/HomeTab');">Home</a>
+			<a class="nav-item" href="/browse" onmousedown="urchinTracker('/Events/Header_3/MainTabs/VideosTab');">Videos</a>
+			
+			<a class="nav-item" href="/members" onmousedown="urchinTracker('/Events/Header_3/MainTabs/ChannelsTab');">Channels</a>
+			<a class="nav-item" href="/community" onmousedown="urchinTracker('/Events/Header_3/MainTabs/CommunityTab');">Community</a>
+		</div>
+
+		<div class="clear"></div>
+	</div> 
+
+	
+
+	
+	
+	
+
+
+
+
+
+
+<div id="homepage-main-content"> 
+		<div>
+	<div id="active_sharing_div" name="active_sharing_div"></div>
+	<script type="text/javascript">
+		// <![CDATA[
+		var fo = new SWFObject("active_sharing.swf", "active_sharing", "550", "115", 7, "#FFFFFF");
+		var showstr = "Videos being watched right now...";
+		fo.addParam('wmode', 'opaque');
+		fo.addVariable("t", showstr);
+		fo.write("active_sharing_div");
+		// ]]>
+	</script>
+</div>
+
+			<div class="homepage-content-block sponsored-videos-block">
+		<div class="homepage-block-heading homepage-block-heading-gray">Promoted Videos</div>
+		<div>
+			<div class="homepage-sponsored-video">
+				<div class="videoIconWrapperOuter">
+					<div class="videoIconWrapperInner">
+					<div class="vstill"><a href="/cthru?key=_KrDyf5f6qkDkCyAQApQ2OeNSPszgWWIoU2tpq61pVeF5arEJbyVw08dANV78UcxmkwmbXMQIeqPkd4fI_-d2o3MfWsmVUTAvlYVFcdvJtJ052qvxGc-fvZoIHooP0KHnehQj5vheXArAKeL8TI_mIvjpprboiLaCq6ipX0Kb9qlXOXIvyop5FBkyNOBLou9rEGkNj1S9Nc=" name="&lid=DV+-+WhatsYourAidsBeaCelebutanteEp3+-+beacelebutante&lpos=hp-s0" onmousedown="urchinTracker('/Events/Home/DV_click/beacelebutante/WhatsYourAidsBeaCelebutanteEp3');"><img src="http://i1.ytimg.com/vi/dt6KU7E2zS4/default.jpg" class="vimg120"></a></div>
+					</div>
+				</div>
+				<div class="vtitle smallText" >
+					<a href="/cthru?key=_KrDyf5f6qkDkCyAQApQ2OeNSPszgWWIoU2tpq61pVeF5arEJbyVw08dANV78UcxmkwmbXMQIeqPkd4fI_-d2o3MfWsmVUTAvlYVFcdvJtJ052qvxGc-fvZoIHooP0KHnehQj5vheXArAKeL8TI_mIvjpprboiLaCq6ipX0Kb9qlXOXIvyop5FBkyNOBLou9rEGkNj1S9Nc=" name="&lid=DV+-+WhatsYourAidsBeaCelebutanteEp3+-+beacelebutante&lpos=hp-s0">What's Your Aids? |...</a>
+				</div>
+				<div class="vfacets">
+				<a href="/user/beacelebutante" class="dg">beacelebutante</a>
+				</div>
+			</div>
+			<div class="homepage-sponsored-video">
+				<div class="videoIconWrapperOuter">
+					<div class="videoIconWrapperInner">
+					<div class="vstill"><a href="/cthru?key=11Xk1dC3htIt4ZaHmZbyCKYIXGhtRrspqrSJUNXiJLxbCNQne_dpZtj8HvHoQi25xQfkndVquGgUk4CAvqzoMIhpKRvLu2L_F4QEw3S1IyPG3U5jZ_tnOead43OpFSOPQLVk-9S-q-advM9qsOS1SNwC-P5BWuAzJWx9WJ_p9Kf-f4fQGeMc5UkcLrH1qB6e8dUCHFxNktw=" name="&lid=DV+-+WreckreationNationGatorWrestling16onDiscovery+-+DiscoveryNetworks&lpos=hp-s1" onmousedown="urchinTracker('/Events/Home/DV_click/DiscoveryNetworks/WreckreationNationGatorWrestling16onDiscovery');"><img src="http://i1.ytimg.com/vi/86ob-CTA7Cs/default.jpg" class="vimg120"></a></div>
+					</div>
+				</div>
+				<div class="vtitle smallText" >
+					<a href="/cthru?key=11Xk1dC3htIt4ZaHmZbyCKYIXGhtRrspqrSJUNXiJLxbCNQne_dpZtj8HvHoQi25xQfkndVquGgUk4CAvqzoMIhpKRvLu2L_F4QEw3S1IyPG3U5jZ_tnOead43OpFSOPQLVk-9S-q-advM9qsOS1SNwC-P5BWuAzJWx9WJ_p9Kf-f4fQGeMc5UkcLrH1qB6e8dUCHFxNktw=" name="&lid=DV+-+WreckreationNationGatorWrestling16onDiscovery+-+DiscoveryNetworks&lpos=hp-s1">Wreckreation Nation...</a>
+				</div>
+				<div class="vfacets">
+				<a href="/user/DiscoveryNetworks" class="dg">DiscoveryNetworks</a>
+				</div>
+			</div>
+			<div class="homepage-sponsored-video">
+				<div class="videoIconWrapperOuter">
+					<div class="videoIconWrapperInner">
+					<div class="vstill"><a href="/cthru?key=87f6oF2k9Df1Eyv2U3WmvdMDMs5f1oITQ7S6_iKOQSoaRmG78sqq4eP8Qvap178mQrEWx-ndCumnnNS_4xlFd5ty_tZ3sRe1dszYyA-4YJ-jwWxpoBREc3L5XxIjXSR8IUMGq50RbfJiJcJ4PG7SZ9cD7vXdNKLwG2waDlqaPB20Z-mGu1LadhH736q78LDW888-hKme33n_Z9dDJvMFFw==" name="&lid=DV+-+SwirledSnowflakeCookies+-+better&lpos=hp-s2" onmousedown="urchinTracker('/Events/Home/DV_click/better/SwirledSnowflakeCookies');"><img src="http://i3.ytimg.com/vi/rtWeU767rYI/default.jpg" class="vimg120"></a></div>
+					</div>
+				</div>
+				<div class="vtitle smallText" >
+					<a href="/cthru?key=87f6oF2k9Df1Eyv2U3WmvdMDMs5f1oITQ7S6_iKOQSoaRmG78sqq4eP8Qvap178mQrEWx-ndCumnnNS_4xlFd5ty_tZ3sRe1dszYyA-4YJ-jwWxpoBREc3L5XxIjXSR8IUMGq50RbfJiJcJ4PG7SZ9cD7vXdNKLwG2waDlqaPB20Z-mGu1LadhH736q78LDW888-hKme33n_Z9dDJvMFFw==" name="&lid=DV+-+SwirledSnowflakeCookies+-+better&lpos=hp-s2">Swirled Snowflake C...</a>
+				</div>
+				<div class="vfacets">
+				<a href="/user/better" class="dg">better</a>
+				</div>
+			</div>
+			<div class="homepage-sponsored-video">
+				<div class="videoIconWrapperOuter">
+					<div class="videoIconWrapperInner">
+					<div class="vstill"><a href="/cthru?key=f5zYZXIQakGmWBl4FWZFxbcszjtvt5wbN0oIgr3G8PPyy0KPRNvv3FUelqM2cdziHvWqFpfTbx9C0GcVpybsdq0Cd1CmMEcLfH66zdvYIHd845hbSmDw6RylsAY_31KYFkaKo0rRlokWmISq8e4wqhmUgrskdOIHkZGx21GMAJh8OUEaNZ2ClX4R5fdsR8-e5kxwlE-rUgw=" name="&lid=DV+-+SexyFlightAttendant+-+Impact&lpos=hp-s3" onmousedown="urchinTracker('/Events/Home/DV_click/Impact/SexyFlightAttendant');"><img src="http://i4.ytimg.com/vi/_l5t8LYdfN4/default.jpg" class="vimg120"></a></div>
+					</div>
+				</div>
+				<div class="vtitle smallText" >
+					<a href="/cthru?key=f5zYZXIQakGmWBl4FWZFxbcszjtvt5wbN0oIgr3G8PPyy0KPRNvv3FUelqM2cdziHvWqFpfTbx9C0GcVpybsdq0Cd1CmMEcLfH66zdvYIHd845hbSmDw6RylsAY_31KYFkaKo0rRlokWmISq8e4wqhmUgrskdOIHkZGx21GMAJh8OUEaNZ2ClX4R5fdsR8-e5kxwlE-rUgw=" name="&lid=DV+-+SexyFlightAttendant+-+Impact&lpos=hp-s3">Sexy Flight Attendant</a>
+				</div>
+				<div class="vfacets">
+				<a href="/user/Impact" class="dg">Impact</a>
+				</div>
+			</div>
+		<div class="spacer-sm"></div>
+		</div>
+	</div>
+
+
+	<div id="homepage-featured-heading">
+			<div id="homepage-featured-more-top"><a id="hpVideoListMoreLink" href="/browse?s=rf" onmousedown="urchinTracker('/Events/Home/SeeMore/Featured/Top');">See More Featured Videos</a></div>
+		<h1 id="hpVideoListHead">Featured Videos</h1>
+	</div>
+
+	<div id="homepage-featured-tabs">
+		<a href="#" id="hpTopFavoritesLink" name="&lid=hpTopFavoritesTab&lpos=hpTabs" onclick="swapVideoList(this); return false;">Top Favorited</a>
+		<a href="#" id="hpMostDiscussedLink" name="&lid=hpMostDiscussedTab&lpos=hpTabs" onclick="swapVideoList(this); return false;">Most Discussed</a>
+		<a href="#" id="hpMostViewedLink" name="&lid=hpMostViewedTab&lpos=hpTabs" onclick="swapVideoList(this); return false;">Most Viewed</a>
+		<a href="#" id="hpFeaturedLink" name="&lid=hpFeaturedTab&lpos=hpTabs" onclick="swapVideoList(this); return false;" class="first hilite">Featured</a>
+		<div class="clear"></div>
+	</div>
+
+
+		<div id="homepage-editor-container">
+				<div id="homepage-editor-img"><a href="/vlogbrothers"><img src="http://i4.ytimg.com/i/GaVdbSav8xWuFWTadK6loA/1.jpg" width="30" height="30" alt="editor image" border="0" /></a></div>
+			<div id="homepage-editor-info">
+				<div id="homepage-editor-head">Featured Videos selected by:
+					<b><a href="/vlogbrothers">vlogbrothers</a></b><br>
+				</div>
+			</div>
+		</div><div class="clear"></div>
+
+	<div id="homepage-video-list" class="list-view">
+		<div id="hpFeatured">
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-aV-lhDkVpxw" href="/watch?v=aV-lhDkVpxw"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Introducing...The Awesome"    src="http://i2.ytimg.com/vi/aV-lhDkVpxw/default.jpg" class="vimg120" qlicon="aV-lhDkVpxw" alt="Introducing...The Awesome"></a><div id="quicklist-icon-aV-lhDkVpxw" class="addtoQL90"><a id="add-to-quicklist-aV-lhDkVpxw" href="#"  ql="aV-lhDkVpxw" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i2.ytimg.com/vi/aV-lhDkVpxw/default.jpg', 'Introducing...The Awesome');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-aV-lhDkVpxw">02:33</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-aV-lhDkVpxw">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_aV-lhDkVpxw" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-aV-lhDkVpxw" href="/watch?v=aV-lhDkVpxw" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Introducing...The Awesome" rel="nofollow">Introducing...T he Awesome</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-aV-lhDkVpxw" href="/watch?v=aV-lhDkVpxw" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Introducing...The Awesome" rel="nofollow">Introducing...T he Awesome</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_aV-lhDkVpxw" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-aV-lhDkVpxw" href="/watch?v=aV-lhDkVpxw" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Introducing...The Awesome" rel="nofollow">Introducing...T he Awesome</a>
+				</div>
+			</div>
+
+				<div id="video-description-aV-lhDkVpxw"  class="video-description">
+					http://www.nerdfighters.com
+
+Thank you so much to all of the people who made ama...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-aV-lhDkVpxw" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-4.5" alt="4.5" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-aV-lhDkVpxw" class="video-view-count">158,184 views</span>
+
+					<span class="video-username"><a id="video-from-username-aV-lhDkVpxw" class="hLink" href="/user/vlogbrothers">vlogbrothers</a></span>
+
+					<span id="video-average-rating-aV-lhDkVpxw" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-4.5" alt="4.5" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-JoTKhbtIflE" href="/watch?v=JoTKhbtIflE"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Project for Awesome: Heifer International"    src="http://i3.ytimg.com/vi/JoTKhbtIflE/default.jpg" class="vimg120" qlicon="JoTKhbtIflE" alt="Project for Awesome: Heifer International"></a><div id="quicklist-icon-JoTKhbtIflE" class="addtoQL90"><a id="add-to-quicklist-JoTKhbtIflE" href="#"  ql="JoTKhbtIflE" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i3.ytimg.com/vi/JoTKhbtIflE/default.jpg', 'Project for Awesome: Heifer International');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-JoTKhbtIflE">03:41</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-JoTKhbtIflE">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_JoTKhbtIflE" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-JoTKhbtIflE" href="/watch?v=JoTKhbtIflE" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Heifer International" rel="nofollow">Project for Awesome: Heifer Inte...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-JoTKhbtIflE" href="/watch?v=JoTKhbtIflE" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Heifer International" rel="nofollow">Project for Awesome: Heifer International</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_JoTKhbtIflE" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-JoTKhbtIflE" href="/watch?v=JoTKhbtIflE" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Heifer International" rel="nofollow">Project for Awesome: Heifer International</a>
+				</div>
+			</div>
+
+				<div id="video-description-JoTKhbtIflE"  class="video-description">
+					Heifer International:
+http://www.heifer.org
+Its so easy to give! They do such aw...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-JoTKhbtIflE" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-JoTKhbtIflE" class="video-view-count">46,118 views</span>
+
+					<span class="video-username"><a id="video-from-username-JoTKhbtIflE" class="hLink" href="/user/shortsisters756">shortsisters756</a></span>
+
+					<span id="video-average-rating-JoTKhbtIflE" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-rhC4JdRHm5c" href="/watch?v=rhC4JdRHm5c"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Vlogging Molly: Project For Awesome"    src="http://i3.ytimg.com/vi/rhC4JdRHm5c/default.jpg" class="vimg120" qlicon="rhC4JdRHm5c" alt="Vlogging Molly: Project For Awesome"></a><div id="quicklist-icon-rhC4JdRHm5c" class="addtoQL90"><a id="add-to-quicklist-rhC4JdRHm5c" href="#"  ql="rhC4JdRHm5c" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i3.ytimg.com/vi/rhC4JdRHm5c/default.jpg', 'Vlogging Molly: Project For Awesome');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-rhC4JdRHm5c">02:41</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-rhC4JdRHm5c">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_rhC4JdRHm5c" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-rhC4JdRHm5c" href="/watch?v=rhC4JdRHm5c" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Vlogging Molly: Project For Awesome" rel="nofollow">Vlogging Molly: Project For Awesome</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-rhC4JdRHm5c" href="/watch?v=rhC4JdRHm5c" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Vlogging Molly: Project For Awesome" rel="nofollow">Vlogging Molly: Project For Awesome</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_rhC4JdRHm5c" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-rhC4JdRHm5c" href="/watch?v=rhC4JdRHm5c" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Vlogging Molly: Project For Awesome" rel="nofollow">Vlogging Molly: Project For Awesome</a>
+				</div>
+			</div>
+
+				<div id="video-description-rhC4JdRHm5c"  class="video-description">
+					http://www.nnpdf.org/
+http://www.rarediseases.org/
+http://www.thisamericanlife.o...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-rhC4JdRHm5c" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-rhC4JdRHm5c" class="video-view-count">31,752 views</span>
+
+					<span class="video-username"><a id="video-from-username-rhC4JdRHm5c" class="hLink" href="/user/sweetafton23">sweetafton23</a></span>
+
+					<span id="video-average-rating-rhC4JdRHm5c" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-6gyX_ZKZxl8" href="/watch?v=6gyX_ZKZxl8"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Project4Awesome - Susan G Komen for the Cure"    src="http://i3.ytimg.com/vi/6gyX_ZKZxl8/default.jpg" class="vimg120" qlicon="6gyX_ZKZxl8" alt="Project4Awesome - Susan G Komen for the Cure"></a><div id="quicklist-icon-6gyX_ZKZxl8" class="addtoQL90"><a id="add-to-quicklist-6gyX_ZKZxl8" href="#"  ql="6gyX_ZKZxl8" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i3.ytimg.com/vi/6gyX_ZKZxl8/default.jpg', 'Project4Awesome - Susan G Komen for the Cure');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-6gyX_ZKZxl8">02:37</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-6gyX_ZKZxl8">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_6gyX_ZKZxl8" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-6gyX_ZKZxl8" href="/watch?v=6gyX_ZKZxl8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project4Awesome - Susan G Komen for the Cure" rel="nofollow">Project4Awesome - Susan G Komen ...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-6gyX_ZKZxl8" href="/watch?v=6gyX_ZKZxl8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project4Awesome - Susan G Komen for the Cure" rel="nofollow">Project4Awesome - Susan G Komen for the Cure</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_6gyX_ZKZxl8" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-6gyX_ZKZxl8" href="/watch?v=6gyX_ZKZxl8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project4Awesome - Susan G Komen for the Cure" rel="nofollow">Project4Awesome - Susan G Komen for the Cure</a>
+				</div>
+			</div>
+
+				<div id="video-description-6gyX_ZKZxl8"  class="video-description">
+					Project4Awesome:
+http://www.projectforawesome.com/
+
+Susan G Komen for the Cure:...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-6gyX_ZKZxl8" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-6gyX_ZKZxl8" class="video-view-count">9,476 views</span>
+
+					<span class="video-username"><a id="video-from-username-6gyX_ZKZxl8" class="hLink" href="/user/pilocrates">pilocrates</a></span>
+
+					<span id="video-average-rating-6gyX_ZKZxl8" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-8vYXK2SaLgA" href="/watch?v=8vYXK2SaLgA"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="P4A: I'll give you a song if you Save Darfur, deal?"    src="http://i1.ytimg.com/vi/8vYXK2SaLgA/default.jpg" class="vimg120" qlicon="8vYXK2SaLgA" alt="P4A: I'll give you a song if you Save Darfur, deal?"></a><div id="quicklist-icon-8vYXK2SaLgA" class="addtoQL90"><a id="add-to-quicklist-8vYXK2SaLgA" href="#"  ql="8vYXK2SaLgA" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i1.ytimg.com/vi/8vYXK2SaLgA/default.jpg', 'P4A: I\'ll give you a song if you Save Darfur, deal?');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-8vYXK2SaLgA">04:48</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-8vYXK2SaLgA">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_8vYXK2SaLgA" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-8vYXK2SaLgA" href="/watch?v=8vYXK2SaLgA" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="P4A: I'll give you a song if you Save Darfur, deal?" rel="nofollow">P4A: I'll give you a song if you...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-8vYXK2SaLgA" href="/watch?v=8vYXK2SaLgA" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="P4A: I'll give you a song if you Save Darfur, deal?" rel="nofollow">P4A: I'll give you a song if you Save Darfur, d...</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_8vYXK2SaLgA" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-8vYXK2SaLgA" href="/watch?v=8vYXK2SaLgA" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="P4A: I'll give you a song if you Save Darfur, deal?" rel="nofollow">P4A: I'll give you a song if you Save Darfur, deal?</a>
+				</div>
+			</div>
+
+				<div id="video-description-8vYXK2SaLgA"  class="video-description">
+					Download the song:
+http://www.mediafire.com/?yymrbz2nj3d\
+
+Save Darfur:
+http:/...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-8vYXK2SaLgA" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-8vYXK2SaLgA" class="video-view-count">20,568 views</span>
+
+					<span class="video-username"><a id="video-from-username-8vYXK2SaLgA" class="hLink" href="/user/MusicFromBlueSkies">MusicFromBlueSkies</a></span>
+
+					<span id="video-average-rating-8vYXK2SaLgA" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-1Qst9LH2pbI" href="/watch?v=1Qst9LH2pbI"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Project For Awesome: Accelerated Cure Project for Multiple Sclerosis"    src="http://i2.ytimg.com/vi/1Qst9LH2pbI/default.jpg" class="vimg120" qlicon="1Qst9LH2pbI" alt="Project For Awesome: Accelerated Cure Project for Multiple Sclerosis"></a><div id="quicklist-icon-1Qst9LH2pbI" class="addtoQL90"><a id="add-to-quicklist-1Qst9LH2pbI" href="#"  ql="1Qst9LH2pbI" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i2.ytimg.com/vi/1Qst9LH2pbI/default.jpg', 'Project For Awesome: Accelerated Cure Project for Multiple Sclerosis');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-1Qst9LH2pbI">04:10</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-1Qst9LH2pbI">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_1Qst9LH2pbI" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-1Qst9LH2pbI" href="/watch?v=1Qst9LH2pbI" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project For Awesome: Accelerated Cure Project for Multiple Sclerosis" rel="nofollow">Project For Awesome: Accelerated...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-1Qst9LH2pbI" href="/watch?v=1Qst9LH2pbI" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project For Awesome: Accelerated Cure Project for Multiple Sclerosis" rel="nofollow">Project For Awesome: Accelerated Cure Project f...</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_1Qst9LH2pbI" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-1Qst9LH2pbI" href="/watch?v=1Qst9LH2pbI" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project For Awesome: Accelerated Cure Project for Multiple Sclerosis" rel="nofollow">Project For Awesome: Accelerated Cure Project for Multiple Sclerosis</a>
+				</div>
+			</div>
+
+				<div id="video-description-1Qst9LH2pbI"  class="video-description">
+					http://www.acceleratedcure.org
+This is my submission for the 2008 Youtube Project...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-1Qst9LH2pbI" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-1Qst9LH2pbI" class="video-view-count">31,703 views</span>
+
+					<span class="video-username"><a id="video-from-username-1Qst9LH2pbI" class="hLink" href="/user/ElevatorShow">ElevatorShow</a></span>
+
+					<span id="video-average-rating-1Qst9LH2pbI" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-UTHoMIObMEQ" href="/watch?v=UTHoMIObMEQ"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="P4A: My Two Front Teeth (and free candy!)"    src="http://i2.ytimg.com/vi/UTHoMIObMEQ/default.jpg" class="vimg120" qlicon="UTHoMIObMEQ" alt="P4A: My Two Front Teeth (and free candy!)"></a><div id="quicklist-icon-UTHoMIObMEQ" class="addtoQL90"><a id="add-to-quicklist-UTHoMIObMEQ" href="#"  ql="UTHoMIObMEQ" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i2.ytimg.com/vi/UTHoMIObMEQ/default.jpg', 'P4A: My Two Front Teeth (and free candy!)');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-UTHoMIObMEQ">02:09</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-UTHoMIObMEQ">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_UTHoMIObMEQ" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-UTHoMIObMEQ" href="/watch?v=UTHoMIObMEQ" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="P4A: My Two Front Teeth (and free candy!)" rel="nofollow">P4A: My Two Front Teeth (and fre...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-UTHoMIObMEQ" href="/watch?v=UTHoMIObMEQ" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="P4A: My Two Front Teeth (and free candy!)" rel="nofollow">P4A: My Two Front Teeth (and free candy!)</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_UTHoMIObMEQ" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-UTHoMIObMEQ" href="/watch?v=UTHoMIObMEQ" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="P4A: My Two Front Teeth (and free candy!)" rel="nofollow">P4A: My Two Front Teeth (and free candy!)</a>
+				</div>
+			</div>
+
+				<div id="video-description-UTHoMIObMEQ"  class="video-description">
+					Check out My Two Front Teeth for yourself:
+http://mytwofrontteeth.org/index.jsp
+...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-UTHoMIObMEQ" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-UTHoMIObMEQ" class="video-view-count">25,423 views</span>
+
+					<span class="video-username"><a id="video-from-username-UTHoMIObMEQ" class="hLink" href="/user/italktosnakes">italktosnakes</a></span>
+
+					<span id="video-average-rating-UTHoMIObMEQ" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-Quymttx9XwY" href="/watch?v=Quymttx9XwY"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="PFA: ONE Water and Save the Whales (Again!)"    src="http://i2.ytimg.com/vi/Quymttx9XwY/default.jpg" class="vimg120" qlicon="Quymttx9XwY" alt="PFA: ONE Water and Save the Whales (Again!)"></a><div id="quicklist-icon-Quymttx9XwY" class="addtoQL90"><a id="add-to-quicklist-Quymttx9XwY" href="#"  ql="Quymttx9XwY" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i2.ytimg.com/vi/Quymttx9XwY/default.jpg', 'PFA: ONE Water and Save the Whales (Again!)');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-Quymttx9XwY">05:24</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-Quymttx9XwY">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_Quymttx9XwY" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-Quymttx9XwY" href="/watch?v=Quymttx9XwY" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="PFA: ONE Water and Save the Whales (Again!)" rel="nofollow">PFA: ONE Water and Save the Whal...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-Quymttx9XwY" href="/watch?v=Quymttx9XwY" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="PFA: ONE Water and Save the Whales (Again!)" rel="nofollow">PFA: ONE Water and Save the Whales (Again!)</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_Quymttx9XwY" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-Quymttx9XwY" href="/watch?v=Quymttx9XwY" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="PFA: ONE Water and Save the Whales (Again!)" rel="nofollow">PFA: ONE Water and Save the Whales (Again!)</a>
+				</div>
+			</div>
+
+				<div id="video-description-Quymttx9XwY"  class="video-description">
+					In which Rosianna talks about two awesome organisations:
+THE WHALEMAN FOUNDATION...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-Quymttx9XwY" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-Quymttx9XwY" class="video-view-count">8,612 views</span>
+
+					<span class="video-username"><a id="video-from-username-Quymttx9XwY" class="hLink" href="/user/missxrojas">missxrojas</a></span>
+
+					<span id="video-average-rating-Quymttx9XwY" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-9xoDzk9Uag8" href="/watch?v=9xoDzk9Uag8"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Wigs For Kids (Project For Awesome)"    src="http://i2.ytimg.com/vi/9xoDzk9Uag8/default.jpg" class="vimg120" qlicon="9xoDzk9Uag8" alt="Wigs For Kids (Project For Awesome)"></a><div id="quicklist-icon-9xoDzk9Uag8" class="addtoQL90"><a id="add-to-quicklist-9xoDzk9Uag8" href="#"  ql="9xoDzk9Uag8" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i2.ytimg.com/vi/9xoDzk9Uag8/default.jpg', 'Wigs For Kids (Project For Awesome)');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-9xoDzk9Uag8">04:39</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-9xoDzk9Uag8">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_9xoDzk9Uag8" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-9xoDzk9Uag8" href="/watch?v=9xoDzk9Uag8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Wigs For Kids (Project For Awesome)" rel="nofollow">Wigs For Kids (Project For Awesome)</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-9xoDzk9Uag8" href="/watch?v=9xoDzk9Uag8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Wigs For Kids (Project For Awesome)" rel="nofollow">Wigs For Kids (Project For Awesome)</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_9xoDzk9Uag8" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-9xoDzk9Uag8" href="/watch?v=9xoDzk9Uag8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Wigs For Kids (Project For Awesome)" rel="nofollow">Wigs For Kids (Project For Awesome)</a>
+				</div>
+			</div>
+
+				<div id="video-description-9xoDzk9Uag8"  class="video-description">
+					Bill and special guest L discuss Wigs For Kids, a charitable organization for The ...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-9xoDzk9Uag8" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-9xoDzk9Uag8" class="video-view-count">19,269 views</span>
+
+					<span class="video-username"><a id="video-from-username-9xoDzk9Uag8" class="hLink" href="/user/doctornoise">doctornoise</a></span>
+
+					<span id="video-average-rating-9xoDzk9Uag8" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-KsMkM2sEXNE" href="/watch?v=KsMkM2sEXNE"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Project for Awesome: Trevor Hotline"    src="http://i4.ytimg.com/vi/KsMkM2sEXNE/default.jpg" class="vimg120" qlicon="KsMkM2sEXNE" alt="Project for Awesome: Trevor Hotline"></a><div id="quicklist-icon-KsMkM2sEXNE" class="addtoQL90"><a id="add-to-quicklist-KsMkM2sEXNE" href="#"  ql="KsMkM2sEXNE" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i4.ytimg.com/vi/KsMkM2sEXNE/default.jpg', 'Project for Awesome: Trevor Hotline');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-KsMkM2sEXNE">02:55</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-KsMkM2sEXNE">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_KsMkM2sEXNE" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-KsMkM2sEXNE" href="/watch?v=KsMkM2sEXNE" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Trevor Hotline" rel="nofollow">Project for Awesome: Trevor Hotline</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-KsMkM2sEXNE" href="/watch?v=KsMkM2sEXNE" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Trevor Hotline" rel="nofollow">Project for Awesome: Trevor Hotline</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_KsMkM2sEXNE" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-KsMkM2sEXNE" href="/watch?v=KsMkM2sEXNE" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Trevor Hotline" rel="nofollow">Project for Awesome: Trevor Hotline</a>
+				</div>
+			</div>
+
+				<div id="video-description-KsMkM2sEXNE"  class="video-description">
+					THE TREVOR PROJECT
+http://www.thetrevorproject.org
+
+If you need to call the Tre...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-KsMkM2sEXNE" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-KsMkM2sEXNE" class="video-view-count">34,569 views</span>
+
+					<span class="video-username"><a id="video-from-username-KsMkM2sEXNE" class="hLink" href="/user/tyleroakley">tyleroakley</a></span>
+
+					<span id="video-average-rating-KsMkM2sEXNE" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-MsKKGHQyNFk" href="/watch?v=MsKKGHQyNFk"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Project For Awesome 2008 - National Autistic Society"    src="http://i2.ytimg.com/vi/MsKKGHQyNFk/default.jpg" class="vimg120" qlicon="MsKKGHQyNFk" alt="Project For Awesome 2008 - National Autistic Society"></a><div id="quicklist-icon-MsKKGHQyNFk" class="addtoQL90"><a id="add-to-quicklist-MsKKGHQyNFk" href="#"  ql="MsKKGHQyNFk" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i2.ytimg.com/vi/MsKKGHQyNFk/default.jpg', 'Project For Awesome 2008 - National Autistic Society');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-MsKKGHQyNFk">01:28</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-MsKKGHQyNFk">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_MsKKGHQyNFk" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-MsKKGHQyNFk" href="/watch?v=MsKKGHQyNFk" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project For Awesome 2008 - National Autistic Society" rel="nofollow">Project For Awesome 2008 - Natio...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-MsKKGHQyNFk" href="/watch?v=MsKKGHQyNFk" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project For Awesome 2008 - National Autistic Society" rel="nofollow">Project For Awesome 2008 - National Autistic So...</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_MsKKGHQyNFk" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-MsKKGHQyNFk" href="/watch?v=MsKKGHQyNFk" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project For Awesome 2008 - National Autistic Society" rel="nofollow">Project For Awesome 2008 - National Autistic Society</a>
+				</div>
+			</div>
+
+				<div id="video-description-MsKKGHQyNFk"  class="video-description">
+					Hello Youtube/Nerdfighters.
+The charity I am helping out with for the Project for...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-MsKKGHQyNFk" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-MsKKGHQyNFk" class="video-view-count">16,047 views</span>
+
+					<span class="video-username"><a id="video-from-username-MsKKGHQyNFk" class="hLink" href="/user/BarryAldridge">BarryAldridge</a></span>
+
+					<span id="video-average-rating-MsKKGHQyNFk" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+				
+
+
+
+
+	<div class="video-entry">
+
+
+
+			<div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a id="video-url-2MeUnGttMD8" href="/watch?v=2MeUnGttMD8"  onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" rel="nofollow"><img title="Project for Awesome: Advocates for Youth!"    src="http://i3.ytimg.com/vi/2MeUnGttMD8/default.jpg" class="vimg120" qlicon="2MeUnGttMD8" alt="Project for Awesome: Advocates for Youth!"></a><div id="quicklist-icon-2MeUnGttMD8" class="addtoQL90"><a id="add-to-quicklist-2MeUnGttMD8" href="#"  ql="2MeUnGttMD8" title="Add Video to QuickList"><img class="QLIconImg" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0"
+	onclick="clicked_add_icon(this, this.parentNode.getAttribute('ql'), 0, 'http://i3.ytimg.com/vi/2MeUnGttMD8/default.jpg', 'Project for Awesome: Advocates for Youth!');return false;"
+	onmouseover="mouseOverQuickAdd(this)"
+	onmouseout="mouseOutQuickAdd(this)"></a><div class="hid quicklist-inlist"><a href="/watch_queue?all">Added</a></div></div><div class="video-time"><span id="video-run-time-2MeUnGttMD8">04:42</span></div>
+</div></div></div>
+
+		<div class="video-main-content" id="video-main-content-2MeUnGttMD8">
+
+
+			<div  class="video-title ">
+				<div class="video-short-title">
+						<span id="translated_short_prefix_2MeUnGttMD8" class="small hide">[TRANSLATED]</span>
+					<a id="video-short-title-2MeUnGttMD8" href="/watch?v=2MeUnGttMD8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Advocates for Youth!" rel="nofollow">Project for Awesome: Advocates f...</a>
+				</div>
+				<div class="video-mini-title">
+					<a id="video-mini-title-2MeUnGttMD8" href="/watch?v=2MeUnGttMD8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Advocates for Youth!" rel="nofollow">Project for Awesome: Advocates for Youth!</a>
+				</div>
+				<div class="video-long-title">
+						<span id="translated_long_prefix_2MeUnGttMD8" class="small hide">[TRANSLATED]</span>
+					<a id="video-long-title-2MeUnGttMD8" href="/watch?v=2MeUnGttMD8" onmousedown="urchinTracker('/Events/VideoClicks/index/hpFeatured');" title="Project for Awesome: Advocates for Youth!" rel="nofollow">Project for Awesome: Advocates for Youth!</a>
+				</div>
+			</div>
+
+				<div id="video-description-2MeUnGttMD8"  class="video-description">
+					Advocates for Youth advocate for accurate sex information for young people.  Right...
+				</div>
+
+
+			<div class="video-facets">
+
+					<span id="video-average-rating-2MeUnGttMD8" class="video-rating-list ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+
+					<span id="video-num-views-2MeUnGttMD8" class="video-view-count">17,323 views</span>
+
+					<span class="video-username"><a id="video-from-username-2MeUnGttMD8" class="hLink" href="/user/camediainc">camediainc</a></span>
+
+					<span id="video-average-rating-2MeUnGttMD8" class="video-rating-grid ">
+									
+
+	<div>
+
+	
+
+<img class="ratingVS ratingVS-5.0" alt="5.0" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+
+
+
+	</div>
+
+
+					</span>
+
+			</div>	
+
+		</div>	
+		<div class="video-clear-list-left"></div>
+
+
+
+	</div>	
+
+		</div>
+	</div> <!-- end Video List -->
+	<div id="homepage-featured-more-bottom">
+		<div class="floatR"><a href="/browse?s=rf" onmousedown="urchinTracker('/Events/Home/SeeMore/Featured/Bottom');">See More Featured Videos</a></div>
+		<div class="clear"></div>
+	</div>
+</div>
+
+
+<div id="homepage-side-content">
+	
+	<!-- Begin ad tag -->
+		<div id="ad_creative_1" class="ad-div homepage-side-block">
+
+	
+
+	
+
+			<input type="hidden" id="pvaHl" value="en"/>
+	<input type="hidden" id="pvaTag" value="http://n4061ad.doubleclick.net/adj/com.ythome/_default;sz=399x299;kl=N;klg=en;kt=K;dcdupd=1;kga=-1;kgg=-1;kcr=us;kmyd=ad_creative_1;kap=0;tile=1;dcopt=ist;"/>
+	<input type="hidden" id="burl" value="http://www.youtube.com/pva/"/>
+	<input type="hidden" id="canv" value="False"/>
+	<input type="hidden" id="yurl" value="http://s.ytimg.com/yt/swf/yva-vfl64727.swf"/>
+	<input type="hidden" id="yeurl" value="http://s.ytimg.com/yt/swf/yvaexpandable-vfl70462.swf"/>
+	<input type="hidden" id="tdl" value="http://www.youtube.com/"/>
+	<input type="hidden" id="ivurl" value="http://s.ytimg.com/yt/swf/iv_module-vfl70048.swf"/>
+	<input type="hidden" id="ivss" value="http://www.google.com/reviews/y/"/>
+	<input type="hidden" id="ccurl" value="http://s.ytimg.com/yt/swf/subtitle_module-vfl63315.swf"/>
+	<input type="hidden" id="ttsurl" value="http://video.google.com/timedtext"/>
+
+
+				<script type="text/javascript">
+			var google_language = "en";
+		</script>
+
+	
+	<script type="text/javascript">
+		ord=Math.random()*10000000000000000;
+		document.write('<script language="JavaScript" src="http://n4061ad.doubleclick.net/adj/com.ythome/_default;sz=399x299;kl=N;klg=en;kt=K;dcdupd=1;kga=-1;kgg=-1;kcr=us;kmyd=ad_creative_1;kap=0;tile=1;dcopt=ist;ord=' + ord + '?" type="text/javascript"><\/script>');
+	</script>
+
+			<div class="alignC xsmallText grayText padT3">
+				Advertisement
+			</div>
+		</div>
+
+	<!-- End ad tag -->
+
+
+		<div class="homepage-content-block">
+						<div class="signInBoxBorder">
+	<div class="signInBoxContent">
+			<strong>Want to personalize this homepage?</strong><br/>
+			<a href="	/signup?next=/
+"><strong>Sign up for a YouTube Account</strong></a>
+		<div class="homepage-border-dotted"></div>
+		<span class="smgrayText">
+		<a href="https://www.google.com/accounts/ServiceLogin?service=youtube&amp;hl=en_US&amp;passive=true&amp;ltmpl=&amp;continue=http%3A//www.youtube.com/signup%3Fhl%3Den_US%26warned%3D%26nomobiletemp%3D1&amp;">Sign in with your Google Account!</a>
+		</span>
+		<a href="#" onClick="window.open('/t/help_gaia','login_help','width=580,height=480,resizable=yes,scrollbars=yes,status=0').focus();" rel="nofollow"><img src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" border="0" class="alignMid gaiaHelpBtn" alt=""></a>
+	</div>  		</div>  
+
+		</div> <!-- end homepage-content-block -->
+
+
+	
+	<!-- Begin ad tag -->
+		<div id="ad_creative_2" class="ad-div homepage-content-block">
+
+	
+
+	
+
+
+	
+	<script type="text/javascript">
+		ord=Math.random()*10000000000000000;
+		document.write('<script language="JavaScript" src="http://n4061ad.doubleclick.net/adj/com.ythome/promo1;sz=300x50;sz=300x100;kl=N;klg=en;kt=K;dcdupd=1;kga=-1;kgg=-1;kcr=us;kmyd=ad_creative_2;tile=2;ord=' + ord + '?" type="text/javascript"><\/script>');
+	</script>
+
+		</div>
+
+	<!-- End ad tag -->
+
+
+	
+	<!-- Begin ad tag -->
+		<div id="ad_creative_4" class="ad-div homepage-content-block">
+
+	
+
+	
+
+
+	
+	<script type="text/javascript">
+		ord=Math.random()*10000000000000000;
+		document.write('<script language="JavaScript" src="http://n4061ad.doubleclick.net/adj/com.ythome/promo3;sz=300x50;sz=300x100;kl=N;klg=en;kt=K;dcdupd=1;kga=-1;kgg=-1;kcr=us;kmyd=ad_creative_4;tile=4;ord=' + ord + '?" type="text/javascript"><\/script>');
+	</script>
+
+		</div>
+
+	<!-- End ad tag -->
+
+
+	<div class="homepage-side-block" id="homepage-whats-new-block">
+	<div class="homepage-yellow-block">
+		<div class="homepage-block-heading" style="color:#CC6600">What's New</div>
+
+
+			<div class="homepage-whatsnew-entry">
+				<div class="homepage-whatsnew-image"><a href="/greetings"><img src="http://s.ytimg.com/yt/img/greeting/icon_whatsnew_greeting-vfl68471.gif" border="0" width="30" height="37"/></a></div>
+				<div class="homepage-whatsnew-desc">
+					<a href="/greetings"><b>YouTube Greeting Cards</b></a><br>
+Send video greeting cards to your friends and family
+				</div>
+			</div><div class="clear"></div>
+
+		<div class="homepage-whatsnew-entry">
+			<div class="homepage-whatsnew-image"><a href="/t/captions_about"><img src="http://s.ytimg.com/yt/img/whats_new/icon_whatsnew_captions-vfl56859.gif" border="0" width="30" height="37"/></a></div>
+			<div class="homepage-whatsnew-desc">
+				<a href="/t/captions_about"><b>Captions and Subtitles</b></a><br>
+Add multi-track captions and subtitles to your videos
+			</div>
+		</div><div class="clear"></div>
+
+		<div class="homepage-whatsnew-entry">
+			<div class="homepage-whatsnew-image"><a href="/t/annotations_about"><img src="http://s.ytimg.com/yt/img/whats_new/annotation-vfl42689.gif" border="0" width="30" height="37"/></a></div>
+			<div class="homepage-whatsnew-desc">
+<b><a href="/t/annotations_about">Video Annotations</a></b><br/>Add interactive commentary and links to your videos
+			</div>
+		</div><div class="clear"></div>
+
+				<div class="bottomBorderDotted"></div>
+				<b><a href="/blog" style="color:#CC6600">Today's Totally Awesome Guest Editors</a></b><br>
+				Today's guest editors are the vlogbrothers, who last week launched the "Project for Awesome," a call to all YouTube users to create videos that promote their favorite charity or cause.
+			<div class="alignR padT5">
+				<a href="/blog" style="color:#CC6600">Read more in our Blog</a>
+			</div>
+			<div style="font-size: 1px; height: 1px;"><br/></div>
+	</div><img class="homepage-yellow-block-bot" src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" />
+</div>
+
+
+		
+	<!-- Begin ad tag -->
+		<div id="ad_creative_3" class="ad-div homepage-side-block">
+
+	
+
+	
+
+
+	
+	<script type="text/javascript">
+		ord=Math.random()*10000000000000000;
+		document.write('<script language="JavaScript" src="http://n4061ad.doubleclick.net/adj/com.ythome/promo2;sz=300x50;sz=300x100;kl=N;klg=en;kt=K;dcdupd=1;kga=-1;kgg=-1;kcr=us;kmyd=ad_creative_3;tile=3;ord=' + ord + '?" type="text/javascript"><\/script>');
+	</script>
+
+		</div>
+
+	<!-- End ad tag -->
+
+
+
+</div> <!-- end homepage-side-content -->
+
+<div class="clear"></div>
+
+
+	<!-- Begin ad tag -->
+
+	
+
+	
+
+
+	
+	<script type="text/javascript">
+		ord=Math.random()*10000000000000000;
+		document.write('<script language="JavaScript" src="http://n4061ad.doubleclick.net/adj/com.ythome/t1;sz=1x1;kl=N;klg=en;kt=K;dcdupd=1;kga=-1;kgg=-1;kcr=us;tile=5;ord=' + ord + '?" type="text/javascript"><\/script>');
+	</script>
+
+
+	<!-- End ad tag -->
+
+
+		<div class="clear"></div>
+	
+	<div id="footer">
+		<div class="search">
+			<table width="100%" cellspacing="0" cellpadding="0">
+				<tr>
+					<td>
+						<div id="igoogle-footer">
+							<a href="http://www.google.com/webmasters/igoogle/youtube.html"><img src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" alt=""/><span class="hLink">Add to iGoogle</span></a>
+						</div>
+					</td>
+
+					<td>
+							<form autocomplete="off" class="search-form" action="/results" method="get" name="footer-search-form">
+		<div class="search-wrapper">
+			<input id="footer-search-term" class="search-term" name="search_query" type="text"  onkeyup = "top.goog.i18n.bidi.setDirAttribute(event,this)"  value="" maxlength="128" />
+			<input id="search-type-footer" name="search_type" type="hidden" value="" />
+			<div id="footer-search-container">
+				<a href="#"  onclick="document.searchForm.submit(); return false;">
+					<span class="search-left-cap"></span>
+					<span class="search-button-text">Search</span>
+					<span class="search-right-cap"></span>
+				</a>
+			</div>
+		</div>
+	</form>
+
+					</td>
+
+					<td>
+						<div class="promo">
+							<a href="/symphony" onclick="_hbLink('FooterPromo','Footer');"><img src="http://s.ytimg.com/yt/img/pixel-vfl73.gif" alt="footer-promo" /></a><br/>
+							<a href="/symphony" class="hLink smallText" onclick="_hbLink('FooterPromo','Footer');">YouTube Symphony Orchestra</a>
+						</div>
+					</td>
+
+				</tr>
+			</table>
+
+		</div>
+		<div class="links">
+			<table cellpadding="0" cellspacing="0">
+				<tr>
+					<th colspan="2">Your Account</th>
+					<th class="separator" colspan="2">Help &amp; Info</th>
+					<th class="separator" colspan="2">YouTube</th>
+				</tr>
+				<tr>
+					<td><a href="/my_videos">Videos</a></td>
+					<td><a href="/inbox">Inbox</a></td>
+					<td class="separator"><a href="http://help.youtube.com/support/youtube/bin/static.py?page=start.cs&hl=en-US">Help Resources</a></td>
+					<td><a href="http://help.youtube.com/group/youtube-help?hl=en-US">Community Help Forums</a></td>
+					<td class="separator"><a href="/t/about">Company Info</a></td>
+					<td><a href="/press_room">Press</a></td>
+				</tr>
+				<tr>
+					<td><a href="/my_favorites">Favorites</a></td>
+					<td><a href="/my_subscriptions">Subscriptions</a></td>
+											<td class="separator"><a href="http://help.youtube.com/support/youtube/bin/request.py?contact_type=abuse&hl=en-US">Abuse and Safety Center</a></td>
+					<td><a href="/t/dmca_policy">Copyright Notices</a></td>
+					<td class="separator"><a href="/testtube">TestTube</a></td>
+					<td><a href="/t/contact_us">Contact</a></td>
+				</tr>
+				<tr>
+					<td><a href="/my_playlists">Playlists</a></td>
+					<td><a href="/my_account">more...</a></td>
+					<td class="separator"><a href="/dev">Developer APIs</a></td>
+					<td><a href="/t/community_guidelines">Community Guidelines</a></td>
+					<td class="separator"><a href="/t/terms">Terms of Use</a></td>
+					<td><a href="/blog">Blog</a></td>
+				</tr>
+				<tr>
+					<td colspan="2">&nbsp;</td>
+					<td class="separator"><a href="/advertise">Advertising</a></td>
+					<td><a href="/youtubeonyoursite">YouTube On Your Site</a></td>
+					<td class="separator"><a href="/t/privacy">Privacy Policy</a></td>
+					<td>
+						<a href="http://www.google.com/jobs/youtube">Jobs</a><br/>
+					</td>
+				</tr>
+
+				<tr>
+					<td colspan="2">&nbsp;</td>
+					<td class="separator" colspan="2"><a href="/t/yt_handbook_home">YouTube Handbook</a></td>
+					<td class="separator" colspan="2">&nbsp;</td>
+				</tr>
+			</table>
+		</div>
+	</div>
+	<div id="copyright">
+		&copy; 2008 YouTube, LLC
+	</div>
+
+
+</div> <!-- end baseDiv -->
+
+
+
+<a name="pageBottom"></a>
+
+</body>
+<script type="text/javascript">
+	window.setTimeout('window.google.ac.install(document.searchForm,document.searchForm.search_query,"yt",true,"close",true,"Suggestions")', 100);
+</script>
+
+
+
+</html>

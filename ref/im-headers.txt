@@ -1,0 +1,37 @@
+HTTP/2 200 
+server: nginx
+date: Tue, 22 Dec 2026 22:11:51 GMT
+content-type: text/html; charset=utf-8
+x-archive-orig-date: Sun, 21 Dec 2008 05:34:51 GMT
+x-archive-orig-server: Apache
+x-archive-orig-x-content-type-options: nosniff
+x-archive-orig-set-cookie: use_hitbox=72c46ff6cbcdb7c5585c36411b6b334edAEAAAAw; path=/; domain=.youtube.com
+x-archive-orig-set-cookie: PREF=gl=US&hl=en; path=/; domain=.youtube.com; expires=Wed, 19-Dec-2018 05:34:51 GMT
+x-archive-orig-set-cookie: GEO=0e60980228ce6648cdc7ab226d369bb9cwwAAAAyVVPP8eSMAHvVTUk=; path=/; domain=.youtube.com; expires=Tue, 23-Dec-2008 05:34:51 GMT
+x-archive-orig-expires: Tue, 27 Apr 1971 19:44:06 EST
+x-archive-orig-cache-control: no-cache
+x-archive-orig-content-length: 74789
+x-archive-orig-keep-alive: timeout=300
+x-archive-orig-connection: Keep-Alive
+x-archive-guessed-content-type: text/html
+x-archive-guessed-charset: utf-8
+memento-datetime: Sun, 21 Dec 2008 05:34:51 GMT
+link: <http://www.youtube.com/>; rel="original", <https://web.archive.org/web/timemap/link/http://www.youtube.com/>; rel="timemap"; type="application/link-format", <https://web.archive.org/web/http://www.youtube.com/>; rel="timegate"
+content-security-policy: default-src 'self' 'unsafe-eval' 'unsafe-inline' data: blob: archive.org web.archive.org web-static.archive.org wayback-api.archive.org athena.archive.org analytics.archive.org pragma.archivelab.org wwwb-events.archive.org
+x-archive-src: ARCHIVEIT-1193-NOAH-NOOZDAILY-20081221-00000/ARCHIVEIT-1193-NOAH-NOOZDAILY-20081221053442-00000-ia400028.us.archive.org.arc.gz
+server-timing: captures_list;dur=0.596923, exclusion.robots;dur=0.039638, exclusion.robots.policy;dur=0.027786, esindex;dur=0.007685, cdx.remote;dur=26.977635, LoadShardBlock;dur=2950.726115, PetaboxLoader3.datanode;dur=2143.838592, Locations.resolve;dur=392.772253, load_resource;dur=146.437742
+x-app-server: wwwb-app222-dc8
+x-ts: 200
+x-tr: 3348
+server-timing: TR;dur=0,Tw;dur=958,Tc;dur=1
+set-cookie: wb-p-SERVER=wwwb-app222; path=/
+x-rl: 0
+x-na: 0
+x-page-cache: BYPASS
+server-timing: BYPASS
+x-nid: AWS
+referrer-policy: no-referrer-when-downgrade
+permissions-policy: interest-cohort=()
+x-sd: 0
+x-location: youtube
+

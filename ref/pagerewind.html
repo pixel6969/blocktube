@@ -1,0 +1,768 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/source-serif-4-latin.woff2" as="font" type="font/woff2" crossorigin>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>YouTube.com homepage history, 2005–2026 · PageRewind</title>
+<meta name="description" content="YouTube’s homepage, from a 2005 dating form to editors’ picks, shelves and a thumbnail grid, until “Try searching to get started” (2024). 22 annual captures.">
+<style>
+/* ---------- tokens: channel identity (constant) + this video's brand (varies) ---------- */
+:root{
+  --navy:#000080; --link98:#0a62a8; --silver:#c0c0c0; --silver-hi:#dfdfdf; --shadow98:#808080;
+  --desk:radial-gradient(ellipse at 35% 30%,#62a4ff,#2f6fe4 50%,#1d4fc0 85%,#163f9e);
+  --brand:#e62117; --brand-ink:#b91c16;
+  --paper:#f6f4ef; --ink:#16181d; --ink-2:#4a4f5a; --rule:#dcd8cf; --card:#fff;
+  --sans:Inter,system-ui,sans-serif; --serif:"Source Serif 4",Georgia,serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+  --ui98:Tahoma,"Segoe UI",Verdana,sans-serif;
+  --bevel-out:inset -1px -1px #000,inset 1px 1px #fff,inset -2px -2px var(--shadow98),inset 2px 2px var(--silver-hi);
+  --bevel-in:inset 1px 1px var(--shadow98),inset -1px -1px #fff,inset 2px 2px #000,inset -2px -2px var(--silver-hi);
+  --rail:178px; --col:720px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.7 var(--serif)}
+a{color:var(--navy)}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Win95 bits ---------- */
+.w98{background:var(--silver);box-shadow:var(--bevel-out),0 18px 50px rgba(0,0,40,.28);padding:3px;font-family:var(--ui98);color:#000}
+.tb{height:24px;background:linear-gradient(90deg,var(--navy),var(--link98));color:#fff;font:700 13px var(--ui98);display:flex;align-items:center;gap:6px;padding:0 3px 0 5px;white-space:nowrap;overflow:hidden}
+.tb .t{overflow:hidden;text-overflow:ellipsis}
+.tb .bts{margin-left:auto;display:flex;gap:2px;flex:none}
+.bx{width:18px;height:16px;background:var(--silver);box-shadow:var(--bevel-out);color:#000;font:700 11px/1 var(--ui98);display:flex;align-items:center;justify-content:center;border:0;padding:0;cursor:pointer}
+.btn98{font:13px var(--ui98);color:#000;background:var(--silver);box-shadow:var(--bevel-out);border:0;padding:6px 14px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.btn98:active,.btn98.dn{box-shadow:var(--bevel-in)}
+.sunk{box-shadow:var(--bevel-in);background:#fff}
+.ico{width:16px;height:14px;flex:none;background:var(--silver);box-shadow:inset -1px -1px #000,inset 1px 1px #fff;position:relative}
+.ico::before{content:"";position:absolute;left:1px;right:1px;top:1px;height:3px;background:var(--navy)}
+.rw{display:inline-block;vertical-align:-1px}
+
+/* ---------- top taskbar ---------- */
+.taskbar{position:sticky;top:0;z-index:30;height:42px;background:var(--silver);box-shadow:inset 0 2px #fff,0 2px 0 #808080,0 6px 18px rgba(0,0,40,.12);display:flex;align-items:center;gap:6px;padding:0 6px}
+.taskbar .btn98{padding:5px 12px;height:32px;white-space:nowrap}
+.taskbar .start{font:700 14px var(--ui98);gap:7px}
+.taskbar .start span{color:var(--link98);margin-left:-7px}
+.taskbar .sep{width:2px;height:28px;border-left:1px solid var(--shadow98);border-right:1px solid #fff;margin:0 2px}
+.taskbar .task{width:210px;justify-content:flex-start;overflow:hidden}
+.taskbar .task.dn{font-weight:700;background:repeating-conic-gradient(#c0c0c0 0 25%,#d6d6d6 0 50%) 0 0/2px 2px}
+.taskbar .yt{width:auto}
+.taskbar .clock{margin-left:auto;box-shadow:inset 1px 1px var(--shadow98),inset -1px -1px #fff;font:13px var(--ui98);color:#000;padding:6px 14px;font-variant-numeric:tabular-nums}
+.player{margin:30px 0 8px;min-width:0}
+.screen{position:relative;aspect-ratio:16/9;background:#000;box-shadow:var(--bevel-in);padding:2px;margin-top:3px}
+.screen iframe{width:100%;height:100%;border:0;display:block}
+.status98{display:flex;gap:3px;margin-top:3px;font:12px var(--ui98)}
+.status98>div{box-shadow:inset 1px 1px var(--shadow98),inset -1px -1px #fff;padding:2px 8px}
+.status98>div:first-child{flex:1}
+
+/* ---------- title block ---------- */
+.head{max-width:calc(var(--rail) + var(--col) + 80px);margin:0 auto;padding:44px 16px 8px}
+.head .inner{margin-left:calc(var(--rail) + 48px);max-width:var(--col)}
+.kicker{font:700 12px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brand-ink);margin:0 0 18px}
+h1{font:800 clamp(34px,5.4vw,58px)/1.04 var(--sans);letter-spacing:-.03em;margin:0 0 20px}
+h1 .from{color:var(--ink-2)}
+h1 q{quotes:"“" "”"}
+.dek{font:400 21px/1.5 var(--serif);color:var(--ink-2);margin:0 0 22px}
+.meta{font:500 13px var(--sans);color:var(--ink-2);display:flex;flex-wrap:wrap;gap:6px 18px}
+
+/* ---------- layout: rail + column ---------- */
+.layout{max-width:calc(var(--rail) + var(--col) + 80px);margin:0 auto;padding:0 16px 80px;display:grid;grid-template-columns:var(--rail) minmax(0,var(--col));gap:48px}
+article{min-width:0}
+
+/* the timeline rail */
+.rail{position:sticky;top:62px;align-self:start;height:calc(100vh - 82px);max-height:880px;display:flex;flex-direction:column}
+.rail .w98{display:flex;flex-direction:column;min-height:0;flex:1;box-shadow:var(--bevel-out),0 10px 30px rgba(0,0,40,.12)}
+.odo{margin:6px 4px 4px;padding:10px 0 8px;background:#000;box-shadow:var(--bevel-in);text-align:center;color:#7CFF7C;font:700 34px/1 var(--mono);letter-spacing:.04em;overflow:hidden;position:relative}
+.odo .roll{display:inline-flex}
+.odo .d{display:block;height:34px;overflow:hidden}
+.odo .d>span{display:flex;flex-direction:column;transition:transform .45s cubic-bezier(.25,.4,.25,1)}
+.odo .d>span>i{font-style:normal;height:34px;line-height:34px;display:block}
+.odo small{display:block;font:500 9px/1 var(--mono);color:#3a7a3a;letter-spacing:.2em;margin-top:6px}
+.years{list-style:none;margin:2px 4px 4px;padding:6px 0;flex:1;overflow-y:auto;scrollbar-width:thin;position:relative;background:#fff;box-shadow:var(--bevel-in)}
+.years li{position:relative}
+.years a{display:flex;align-items:center;gap:8px;padding:0 10px 0 22px;height:24px;font:500 13px var(--mono);color:#555;text-decoration:none;position:relative}
+.years a::before{content:"";position:absolute;left:12px;top:0;bottom:0;width:2px;background:#d6d6d6}
+.years a::after{content:"";position:absolute;left:9px;top:9px;width:8px;height:8px;border-radius:50%;background:#fff;border:2px solid #b8b8b8}
+.years a.chap{color:#000;font-weight:700}
+.years a.chap::after{border-color:var(--navy)}
+.years a .lab{font:400 11px var(--sans);color:#888;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.years a.read{color:#000}
+.years a.read::before{background:var(--navy)}
+.years a.on{background:var(--navy);color:#fff}
+.years a.on .lab{color:#cfd6ff}
+.years a.on::after{background:var(--brand);border-color:#fff;width:10px;height:10px;left:8px;top:7px}
+.years a.on::before{background:#fff}
+.years a:hover:not(.on){background:#e8e8f4}
+.rail .hint{font:11px var(--ui98);color:#333;padding:3px 6px 2px;display:flex;justify-content:space-between}
+
+/* ---------- prose ---------- */
+.lede{font-size:20px;line-height:1.65}
+.lede::first-letter{font:800 64px/.8 var(--sans);float:left;margin:8px 10px 0 0;color:var(--brand)}
+article p{margin:0 0 1.15em}
+article q{quotes:"“" "”"}
+.chapter{padding-top:36px}
+.chapter>header{display:flex;align-items:baseline;gap:16px;margin:28px 0 14px;border-top:2px solid var(--ink);padding-top:14px}
+.chapter .yr{font:700 14px var(--mono);color:var(--brand-ink);white-space:nowrap}
+h2{font:800 30px/1.15 var(--sans);letter-spacing:-.02em;margin:0}
+sup.fn{font:600 11px var(--sans);line-height:0;margin-left:1px}
+sup.fn a{text-decoration:none;color:var(--link98);padding:0 1px}
+sup.fn a:hover{text-decoration:underline}
+.pull{font:700 26px/1.3 var(--sans);letter-spacing:-.01em;margin:30px 0;padding:0 0 0 20px;border-left:6px solid var(--brand)}
+.pull small{display:block;font:500 13px var(--sans);color:var(--ink-2);margin-top:8px;letter-spacing:0}
+
+/* ---------- figures: archived pages in their era's browser ---------- */
+figure.cap{margin:30px 0 34px}
+.bw{border-radius:var(--r,0);overflow:hidden;background:#fff;box-shadow:0 22px 50px rgba(20,24,40,.22),0 0 0 1px rgba(0,0,0,.08);cursor:zoom-in;display:block;width:100%;padding:0;border:0;text-align:left}
+.bw:focus-visible{outline:3px solid var(--link98);outline-offset:3px}
+.bw .shot{aspect-ratio:1440/900;object-fit:cover;object-position:top;width:100%;height:auto;transition:transform .5s ease}
+.bw:hover .shot{transform:scale(1.012)}
+.chrome{font-family:var(--ui98);color:#000;font-size:12px;user-select:none}
+.chrome .url{flex:1;min-width:0;height:20px;display:flex;align-items:center;padding:0 6px;font:12px Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* netscape ≤2000 */
+.e-netscape{--r:0}
+.e-netscape .chrome{background:var(--silver);box-shadow:var(--bevel-out);padding:3px}
+.e-netscape .row{display:flex;align-items:center;gap:6px;padding:4px 3px 2px}
+.e-netscape .url{background:#fff;box-shadow:var(--bevel-in)}
+/* xp / ie6 ≤2006 */
+.e-ie6{--r:8px 8px 0 0}
+.e-ie6 .chrome{background:#ece9d8}
+.e-ie6 .tb{height:26px;background:linear-gradient(180deg,#0997ff 0%,#0053ee 8%,#0050ee 40%,#06f 88%,#005bff 95%,#003dd7);text-shadow:1px 1px #0f1089}
+.e-ie6 .tb .bx{background:#3a80f3;box-shadow:none;border:1px solid #fff;border-radius:3px;color:#fff;width:20px;height:20px}
+.e-ie6 .tb .bx:last-child{background:#e0532f}
+.e-ie6 .row{display:flex;align-items:center;gap:6px;padding:4px 8px;border-top:1px solid #fff;border-bottom:1px solid #aca899;color:#444}
+.e-ie6 .url{background:#fff;border:1px solid #7f9db9;color:#000}
+.e-ie6 .go{background:linear-gradient(#5cd35c,#279a27);color:#fff;padding:1px 8px;border-radius:3px;font-size:11px}
+/* firefox ≤2009 */
+.e-firefox{--r:6px 6px 0 0}
+.e-firefox .chrome{background:linear-gradient(#f4f4f4,#d4d4d4);border-bottom:1px solid #a8a8a8;padding:7px 10px;display:flex;align-items:center;gap:8px}
+.e-firefox .nav{width:26px;height:26px;border-radius:50%;background:linear-gradient(#fdfdfd,#c9c9c9);border:1px solid #8a8a8a;display:flex;align-items:center;justify-content:center;font-size:11px;color:#333}
+.e-firefox .url{background:#fff;border:1px solid #8b8b8b;border-radius:4px;height:24px}
+/* chrome ≤2019 */
+.e-chrome{--r:8px 8px 0 0}
+.e-chrome .chrome{background:linear-gradient(#cfdcef,#b9cbe6);font-family:"Segoe UI",Arial,sans-serif}
+.e-chrome .tab{margin:7px 0 0 12px;width:200px;height:25px;background:#f6f8fb;border-radius:6px 6px 0 0;display:flex;align-items:center;padding:0 12px;font-size:12px}
+.e-chrome .row{background:#f6f8fb;display:flex;align-items:center;gap:10px;padding:5px 10px;border-bottom:1px solid #b8c2cf;color:#666}
+.e-chrome .url{background:#fff;border:1px solid #b5bfcc;border-radius:4px;height:24px}
+/* modern */
+.e-modern{--r:12px 12px 0 0}
+.e-modern .chrome{background:#dfe3eb;font-family:"Segoe UI",system-ui,sans-serif}
+.e-modern .top{display:flex;align-items:flex-end;gap:8px;padding:8px 0 0 14px}
+.e-modern .dots{display:flex;gap:7px;align-self:center;margin-right:8px}
+.e-modern .dots i{width:11px;height:11px;border-radius:50%;background:#ff5f57}
+.e-modern .dots i:nth-child(2){background:#febc2e}.e-modern .dots i:nth-child(3){background:#28c840}
+.e-modern .tab{width:210px;height:28px;background:#fff;border-radius:10px 10px 0 0;display:flex;align-items:center;padding:0 12px;font-size:12px}
+.e-modern .row{background:#fff;display:flex;align-items:center;gap:12px;padding:6px 12px;color:#444}
+.e-modern .url{background:#eef1f6;border-radius:14px;height:28px;padding:0 14px;font-family:inherit}
+.zoomtag{position:absolute;right:10px;bottom:10px;font:600 12px var(--sans);color:#fff;background:rgba(10,12,30,.72);padding:5px 10px;border-radius:999px;opacity:0;transition:opacity .2s;display:flex;gap:6px;align-items:center}
+.bw{position:relative}
+.bw:hover .zoomtag,.bw:focus-visible .zoomtag{opacity:1}
+figcaption{font:400 14px/1.5 var(--sans);color:var(--ink-2);margin-top:12px;display:flex;gap:12px;align-items:baseline}
+figcaption b{font:700 13px var(--mono);color:var(--ink);flex:none}
+figcaption a{color:var(--ink-2)}
+@media (min-width:1300px){figure.cap.wide{margin-right:-140px}}
+
+/* filmstrip of the years in between */
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;margin:26px 0 30px}
+.strip figure{margin:0}
+.strip .bw{box-shadow:0 8px 20px rgba(20,24,40,.16),0 0 0 1px rgba(0,0,0,.08);border-radius:3px}
+.strip figcaption{font-size:12px;margin-top:6px;display:block}
+.strip figcaption b{display:block}
+.strip.pair{grid-template-columns:1fr 1fr}
+.strip.trio{grid-template-columns:1fr 1fr 1fr}
+
+/* stat card (same as the video's cards) */
+.stat{display:flex;gap:18px;align-items:center;margin:28px 0;padding:18px 22px;background:#0d1020;color:#fff;border-radius:6px;border-left:6px solid var(--brand)}
+.stat .n{font:800 40px/1 var(--sans);letter-spacing:-.02em;white-space:nowrap}
+.stat .s{font:500 14px/1.45 var(--sans);color:#c9cde0}
+.stat .s em{font-style:normal;color:#8d93ad;display:block;font-size:12px;margin-top:2px}
+
+/* Win95 dialog note */
+.dialog{margin:30px 0;max-width:560px}
+.dialog .body{display:flex;gap:14px;padding:14px 14px 10px;font:13px/1.5 var(--ui98)}
+.dialog .i{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;border:2px solid var(--navy);color:var(--navy);font:700 20px/28px Georgia,serif;text-align:center}
+.dialog .act{display:flex;justify-content:center;padding:0 0 10px}
+
+/* streaming creeping up the page */
+.creep{margin:28px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.creep div{background:var(--card);border:1px solid var(--rule);border-radius:6px;padding:12px;font:13px/1.4 var(--sans)}
+.creep b{font:700 13px var(--mono);display:block;margin-bottom:6px}
+.creep .where{display:inline-block;font:600 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:3px;background:#eceae4;color:#555;margin-bottom:6px}
+.creep .where.h{background:var(--brand);color:#fff}
+.creep q{color:var(--ink)}
+
+/* logo lineup */
+.logos{display:flex;gap:16px;margin:26px 0;flex-wrap:wrap}
+.logos figure{margin:0;flex:1;min-width:150px}
+.logos img{height:64px;width:100%;object-fit:contain;background:#141414;border-radius:6px;padding:8px}
+.logos figcaption{display:block;font-size:12px}
+
+/* 1999 vs today */
+.vs{margin:30px 0}
+.vs .frame{position:relative;aspect-ratio:1440/900;overflow:hidden;border-radius:10px;box-shadow:0 22px 50px rgba(20,24,40,.25);user-select:none;touch-action:none;cursor:ew-resize;background:#000}
+.vs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;pointer-events:none}
+.vs .then{clip-path:inset(0 calc(100% - var(--x,50%)) 0 0)}
+.vs .handle{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+.vs .knob{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:40px}
+.vs .knob .btn98{width:100%;height:100%;justify-content:center;padding:0;pointer-events:none}
+.vs .lab{position:absolute;top:12px;font:700 12px var(--mono);color:#fff;background:rgba(0,0,0,.65);padding:4px 8px;border-radius:3px}
+.vs .lab.l{left:12px}.vs .lab.r{right:12px}
+.vs input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:ew-resize;margin:0}
+.vs figcaption{display:block}
+
+.next{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.collections{display:flex;flex-wrap:wrap;gap:8px;margin:-4px 0 22px}
+.collections span{font:12px var(--ui98);background:var(--silver);box-shadow:var(--bevel-out);padding:5px 10px}
+.collections span::before{content:"📁 "}
+h3.sub{font:800 20px/1.2 var(--sans);margin:34px 0 10px}
+.cookie{max-width:520px;margin:26px 0}
+.cookie .body{font:13px/1.55 var(--ui98);padding:12px 14px}
+.cookie .act{display:flex;justify-content:flex-end;margin-top:10px}
+.cookie small{display:block;color:#555;margin-top:8px;font-size:11px}
+.counts{margin:26px 0 30px;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:18px 20px}
+.counts .cols{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.counts h3{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 10px}
+.counts ol{list-style:none;margin:0;padding:0}
+.counts li{display:grid;grid-template-columns:40px 1fr;gap:10px;align-items:center;margin:5px 0;font:600 12px var(--mono)}
+.counts .bar{height:18px;background:linear-gradient(90deg,var(--brand),#4aa3ff);border-radius:2px;position:relative;min-width:2px}
+.counts .bar span{position:absolute;left:calc(100% + 6px);top:0;line-height:18px;white-space:nowrap;color:var(--ink);font-weight:500}
+.counts li.code .bar{background:repeating-linear-gradient(135deg,var(--brand) 0 6px,#7dbcff 6px 9px)}
+.counts figcaption{display:block;font-size:12px;margin-top:12px}
+.vs-pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}
+.vs-pair>div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.vs-pair h3{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--brand-ink)}
+.vs-pair ol{margin:0;padding-left:22px;font:500 14px/1.7 var(--sans)}
+.vs-pair li span{font:12px var(--ui98);color:var(--navy);margin-left:6px;white-space:nowrap}
+.next-box{margin:48px 0 0}
+.next-box .body{display:grid;grid-template-columns:1fr 240px;gap:24px;padding:16px;font-family:var(--sans);align-items:center}
+.next-box h3{font:800 20px/1.2 var(--sans);margin:0 0 8px}
+.next-box p{font:14px/1.6 var(--sans);margin:0;color:#333}
+.next-box .more{display:block;text-decoration:none;color:#000;font:13px var(--sans)}
+.next-box .more img{aspect-ratio:16/9;object-fit:cover;width:100%;box-shadow:var(--bevel-in);padding:2px;background:#fff;margin-bottom:6px}
+.next-box .more span{display:block;color:#444}
+/* sources */
+.sources{margin-top:56px;border-top:2px solid var(--ink);padding-top:14px}
+.sources h2{font-size:22px;margin-bottom:6px}
+.sources>p{font:400 14px/1.6 var(--sans);color:var(--ink-2)}
+.sources ol{padding-left:0;list-style:none;counter-reset:s;margin:14px 0 0}
+.sources li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:4px 8px;padding:10px 0;border-bottom:1px solid var(--rule);font:400 14px/1.5 var(--sans)}
+.sources li::before{content:"[" counter(s) "]";font:700 12px/1.9 var(--mono);color:var(--link98)}
+.sources li:target{background:#fff6c8;outline:6px solid #fff6c8}
+.sources .q{grid-column:2;color:var(--ink-2);font:italic 400 14px/1.5 var(--serif)}
+.sources .back{font:600 12px var(--sans);text-decoration:none;margin-left:6px}
+.how{margin-top:40px}
+.how .body{font:13px/1.6 var(--ui98);padding:14px 16px}
+.how .body p{margin:0 0 .7em}
+
+footer.bar{background:var(--silver);box-shadow:inset 0 2px #fff;display:flex;align-items:center;gap:8px;padding:5px 6px;font:12px var(--ui98);flex-wrap:wrap}
+footer.bar .grow{flex:1;min-width:200px;padding:0 6px;color:#222}
+footer.bar a{color:#000}
+
+/* ---------- lightbox ---------- */
+dialog.lb{padding:0;border:0;background:transparent;width:min(1180px,96vw);max-width:none;height:94vh;max-height:none;margin:auto;overflow:visible}
+dialog.lb::backdrop{background:rgba(6,10,40,.82);backdrop-filter:blur(3px)}
+.lb .w98{height:100%;display:flex;flex-direction:column}
+.lb .tb{height:28px;font-size:13px}
+.lb .tb .bx{width:22px;height:20px;font-size:13px}
+.lb .view{flex:1;overflow:auto;background:#fff;box-shadow:var(--bevel-in);margin-top:3px;overscroll-behavior:contain}
+.lb .view img{width:100%;max-width:1440px;margin:0 auto}
+.lb .foot{display:flex;gap:8px;align-items:center;padding:6px 3px 2px;font:12px var(--ui98);flex-wrap:wrap}
+.lb .foot .grow{flex:1;min-width:160px}
+.lb .foot .btn98{padding:4px 12px}
+
+/* ---------- mobile ---------- */
+@media (max-width:1100px){
+  :root{--rail:0px}
+  .layout{display:block}
+  .head .inner{margin-left:0}
+  .taskbar{position:relative}
+  .rail{position:sticky;top:0;z-index:20;height:auto;max-height:none;margin:0 -16px 10px}
+  .rail .w98{flex-direction:row;align-items:stretch;padding:2px;box-shadow:var(--bevel-out),0 6px 16px rgba(0,0,40,.18)}
+  .rail .tb,.rail .hint{display:none}
+  .odo{margin:0 2px 0 0;height:auto;padding:6px 10px;font-size:22px;display:flex;align-items:center}
+  .odo .d{height:22px}.odo .d>span>i{height:22px;line-height:22px}
+  .odo small{display:none}
+  .years{display:flex;margin:0;padding:0 4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+  .years::-webkit-scrollbar{display:none}
+  .years a{height:34px;padding:0 10px}
+  .years a::before,.years a::after,.years a .lab{display:none}
+}
+@media (max-width:760px){
+  body{font-size:16px}
+  .status98>div:last-child{display:none}
+  .taskbar .opt{display:none}
+  .taskbar .task{width:auto;min-width:0;flex:1}
+  .lede{font-size:18px}
+  h2{font-size:24px}
+  .chapter>header{flex-direction:column;gap:4px}
+  .creep{grid-template-columns:1fr 1fr}
+  .next-box .body,.vs-pair,.counts .cols{grid-template-columns:1fr}
+  .stat{flex-direction:column;align-items:flex-start;gap:8px}
+  dialog.lb{width:100vw;height:100dvh}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.odo .d>span{transition:none}}
+/* apple: the archived iMac GIF in a window, menus side by side */
+.gifwin{max-width:430px;margin:28px 0}
+.gifwin .body{background:#fff;box-shadow:var(--bevel-in);margin-top:3px;padding:10px;display:flex;justify-content:center}
+.gifwin img{width:300px;max-width:100%;height:auto}
+.gifwin .status98{margin-top:3px}
+.menus{margin:26px 0 30px;display:grid;gap:10px}
+.menus div{display:grid;grid-template-columns:52px 1fr;gap:10px;align-items:baseline;font:13px/1.5 var(--sans)}
+.menus b{font:700 13px var(--mono)}
+.menus span{display:inline-block;font:12px var(--ui98);background:var(--silver);box-shadow:var(--bevel-out);padding:2px 7px;margin:0 4px 4px 0}
+.menus span.new{background:#fff6c8}
+.alts{margin:26px 0;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.alts>div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:14px 16px;font:14px/1.5 var(--sans)}
+.alts h3{font:700 12px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 8px;color:var(--brand-ink)}
+.alts code{font:12px/1.5 var(--mono);background:#f1efe9;padding:6px 8px;display:block;border-radius:4px;color:#333}
+@media (max-width:760px){.alts{grid-template-columns:1fr}.menus div{grid-template-columns:1fr}}
+
+/* ---------- rewind machine: every capture, scrubbed year by year (same as the home page's) ---------- */
+.machine{margin:30px 0 10px;min-width:0}
+.machine .panel{box-shadow:var(--bevel-out);padding:8px;background:var(--silver)}
+.machine .addr{display:flex;align-items:center;gap:8px;font:12px var(--ui98);margin-bottom:6px}
+.machine .addr .url{flex:1;min-width:0;background:#fff;box-shadow:var(--bevel-in);padding:3px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:12px Arial,sans-serif}
+.machine .mscreen{position:relative;aspect-ratio:16/10;background:#fff;box-shadow:var(--bevel-in);padding:2px;overflow:hidden;cursor:zoom-in}
+.machine .mscreen img{position:absolute;inset:2px;width:calc(100% - 4px);height:calc(100% - 4px);object-fit:cover;object-position:top;transition:opacity .18s linear}
+.machine .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 4px);opacity:0;pointer-events:none;transition:opacity .15s}
+.machine.rewinding .scan{opacity:1}
+.machine .yearbig{position:absolute;left:12px;bottom:12px;font:700 15px var(--mono);color:#fff;background:rgba(0,0,0,.72);padding:4px 9px;border-radius:2px}
+.machine .ctrl{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}
+.machine .ctrl .btn98{padding:6px 12px}
+.machine .modo{background:#000;box-shadow:var(--bevel-in);color:#7CFF7C;font:700 24px/1 var(--mono);padding:6px 10px;overflow:hidden;display:flex}
+.machine .modo .d{display:block;height:24px;overflow:hidden}
+.machine .modo .d>span{display:flex;flex-direction:column;transition:transform .3s cubic-bezier(.25,.4,.25,1)}
+.machine .modo .d>span>i{font-style:normal;height:24px;line-height:24px;display:block}
+.machine input[type=range]{width:100%;accent-color:var(--navy);margin:0}
+.machine .ends{display:flex;justify-content:space-between;font:11px var(--ui98);color:#333;grid-column:3}
+.machine .status98 div{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.machine .status98 a{color:#000}
+.watch{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:0 0 8px;font:14px/1.5 var(--sans);color:var(--ink-2)}
+.endvideo{margin-top:56px;border-top:2px solid var(--ink);padding-top:14px}
+.endvideo h2{margin-bottom:4px}
+.endvideo>p{font:15px/1.6 var(--sans);color:var(--ink-2);margin:0}
+@media (max-width:760px){
+  .machine .addr{display:none}
+  .machine .ctrl{grid-template-columns:auto minmax(0,1fr) auto}
+  .machine .ctrl .mplay{display:none}
+  .machine .ends{grid-column:2}
+  .machine .status98>div:first-child{white-space:normal}
+  .machine .status98>div:last-child{display:block;flex:none}
+}
+@media (prefers-reduced-motion:reduce){.machine .modo .d>span,.machine .mscreen img{transition:none}}
+.vs .lab{top:auto;bottom:12px}
+.chrome .tab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (max-width:760px){.vs .lab{font-size:10px;padding:2px 5px;max-width:46%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;bottom:8px}.vs .lab.l{left:8px}.vs .lab.r{right:8px}}
+/* Capture images retain their actual proportions; comparison labels remain readable on phones. */
+.shot{height:auto}.vs .lab{top:auto;bottom:8px;max-width:44%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.vs .lab.l{left:8px}.vs .lab.r{right:8px}
+.evidence{background:#fff;border:1px solid var(--rule);padding:16px 20px;border-radius:8px;font:14px/1.7 var(--sans);margin:22px 0}.evidence code{overflow-wrap:anywhere;font-size:12px}.aux-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.aux-grid figure{min-width:0}.aux-grid figcaption{font:12px/1.6 var(--sans)}.aux-grid img{height:auto;width:100%}.aux-grid button{width:100%;padding:0;border:1px solid var(--rule);background:white;cursor:zoom-in}.counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px 0}.counter-grid div{background:white;border:1px solid var(--rule);border-top:3px solid var(--brand);padding:14px;font:12px var(--mono)}.counter-grid b{display:block;font:800 23px var(--sans);margin:7px 0}.counter-grid small{font:11px var(--sans)}
+@media(max-width:760px){.aux-grid{grid-template-columns:1fr}.counter-grid{grid-template-columns:1fr 1fr}.vs .lab{font-size:10px}.evidence{padding:12px}.watch{flex-wrap:wrap}.machine .ctrl{gap:6px}.machine .mcap{overflow-wrap:anywhere}}
+</style>
+<link rel="canonical" href="https://www.pagerewind.com/youtube">
+<meta property="og:type" content="article"><meta property="og:title" content="YouTube homepage history: From a dating form to a grid of thumbnails">
+<meta property="og:description" content="YouTube’s homepage, from a 2005 dating form to editors’ picks, shelves and a thumbnail grid, until “Try searching to get started” (2024). 22 annual captures."><meta property="og:url" content="https://www.pagerewind.com/youtube">
+<meta property="og:image" content="https://www.pagerewind.com/img/youtube/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.pagerewind.com/youtube#article","headline":"From a dating form to a grid of thumbnails","description":"YouTube’s homepage, from a 2005 dating form to editors’ picks, shelves and a thumbnail grid, until “Try searching to get started” (2024). 22 annual captures.","image":"https://www.pagerewind.com/img/youtube/cover.jpg","datePublished":"2026-10-06T00:00:00+00:00","dateModified":"2026-10-18T00:00:00+00:00","mainEntityOfPage":"https://www.pagerewind.com/youtube","inLanguage":"en","about":{"@type":"WebSite","name":"youtube.com","url":"https://www.youtube.com/"},"author":{"@type":"Organization","name":"PageRewind","url":"https://www.pagerewind.com/","logo":"https://www.pagerewind.com/icon-512.png"},"publisher":{"@type":"Organization","name":"PageRewind","url":"https://www.pagerewind.com/","logo":"https://www.pagerewind.com/icon-512.png"},"video":{"@type":"VideoObject","name":"YouTube.com homepage history, 2005–2026","description":"YouTube’s homepage, from a 2005 dating form to editors’ picks, shelves and a thumbnail grid, until “Try searching to get started” (2024). 22 annual captures.","thumbnailUrl":"https://www.pagerewind.com/img/youtube/cover.jpg","uploadDate":"2026-10-07T12:30:30Z","embedUrl":"https://www.youtube.com/embed/YGNVUKDYMNk","contentUrl":"https://www.youtube.com/watch?v=YGNVUKDYMNk"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"PageRewind","item":"https://www.pagerewind.com/"},{"@type":"ListItem","position":2,"name":"YouTube homepage history","item":"https://www.pagerewind.com/youtube"}]}]}</script>
+<style>.chapter>header>h2.yh{display:contents}
+figcaption b a{color:inherit;text-decoration:underline dotted;text-underline-offset:3px}
+.yearsjump{margin:48px 0 0}.yearsjump h3{font:800 20px/1.2 var(--sans);margin:0 0 4px}.yearsjump p{margin:0 0 10px;font:15px/1.5 var(--sans);color:#555}
+
+.machine .mscroll{position:absolute;inset:2px;overflow-x:hidden;overflow-y:auto;background:#fff;opacity:0;pointer-events:none;transition:opacity .18s linear}
+.machine .mscroll.on{opacity:1;pointer-events:auto}
+.machine .mscroll:focus-visible{outline:1px dotted #000;outline-offset:-3px}
+.machine .mscroll img{display:block;position:static;inset:auto;width:100%;height:auto;max-height:none;object-fit:initial}
+.machine .mscroll::-webkit-scrollbar{width:16px}
+@supports not selector(::-webkit-scrollbar){.machine .mscroll{scrollbar-color:#c0c0c0 #e4e4e4}}
+.machine .mscroll::-webkit-scrollbar-track{background:repeating-conic-gradient(#c0c0c0 0 25%,#fff 0 50%) 0 0/2px 2px}
+.machine .mscroll::-webkit-scrollbar-thumb{background:#c0c0c0;box-shadow:inset -1px -1px #0a0a0a,inset 1px 1px #fff,inset -2px -2px #808080,inset 2px 2px #dfdfdf}
+.machine .mhint{position:absolute;right:26px;bottom:12px;font:700 12px var(--mono);color:#fff;background:rgba(0,0,0,.72);padding:5px 9px;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .25s}
+.machine .mhint.on{opacity:1;animation:mhint 1.6s ease-in-out 3}
+@keyframes mhint{50%{transform:translateY(3px)}}
+@media (prefers-reduced-motion:reduce){.machine .mscroll{transition:none}.machine .mhint.on{animation:none}}
+</style><link rel="stylesheet" href="/assets/features.css?v=71ce0cd22a55">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When was the oldest youtube.com homepage in this story archived?","acceptedAnswer":{"@type":"Answer","text":"The oldest capture here is from April 28, 2005, in the Internet Archive's Wayback Machine. A login box and “I’m a Male seeking Everyone between 18 and 45”; the Flash player is blank in this replay."}},{"@type":"Question","name":"What does the youtube.com homepage look like in 2026?","acceptedAnswer":{"@type":"Answer","text":"In the newest capture here (April 15, 2026): The same search invitation, with Shorts, subscriptions and YouTube services in the left guide."}},{"@type":"Question","name":"How many YouTube homepage captures does this story show?","acceptedAnswer":{"@type":"Answer","text":"22 captures between 2005 and 2026, at most one per year; the timeline above shows which years are included."}},{"@type":"Question","name":"What was the first video uploaded to YouTube?","acceptedAnswer":{"@type":"Answer","text":"“Me at the zoo”, uploaded on April 23, 2005: co-founder Jawed Karim at the San Diego Zoo. Its archived watch page shows 49,345 views in December 2006 and a rounded 378M in January 2026."}},{"@type":"Question","name":"How did the YouTube logo change on its homepage?","acceptedAnswer":{"@type":"Answer","text":"The logo evolution below shows 3 logo versions we picked from the captures, from 2006, 2015 and 2018. Logos from before 2005, the first capture, aren't included."}}]}</script>
+<script>var YP = new Set([1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023,2024,2025,2026]);</script>
+<script src="/assets/story-navigation.js?v=d647c404eb2f" defer></script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#000080">
+<link rel="alternate" type="application/rss+xml" title="PageRewind stories" href="/feed.xml">
+<link rel="stylesheet" href="/assets/navigation.css?v=4a00dab3f7ae">
+<link rel="stylesheet" href="/assets/site.css?v=03de4cc6182f">
+</head>
+<body class="story-page"><header class="taskbar" id="top">
+  <!-- startmenu:begin -->
+  <div class="startwrap"><button class="btn98 start" id="startBtn" aria-expanded="false" aria-controls="startMenu" aria-haspopup="true"><svg height="12" viewBox="0 0 100 62" aria-hidden="true"><path d="M49 6 L49 56 L14 31 Z M86 6 L86 56 L51 31 Z" fill="#000080"/></svg>Page<span>Rewind</span></button>
+  <nav class="startmenu w98" id="startMenu" aria-label="Site" hidden><div class="side" aria-hidden="true"><span>Page<b>Rewind</b></span></div><ul>
+    <li><a href="/"><span class="ico" aria-hidden="true"></span>Home<small>Rewind Machine</small></a></li>
+    <li><a href="/#all-stories"><span class="ico" aria-hidden="true"></span>Stories<small>90 websites</small></a></li>
+    <li><a href="/redesigns"><span class="ico" aria-hidden="true"></span>Redesigns<small>Case studies</small></a></li>
+    <li class="rule" aria-hidden="true"></li>
+    <li><a href="/1996" data-random-year><span class="ico" aria-hidden="true"></span>Homepages by year<small>Random year · 1996–2026</small></a></li>
+    <li><a href="/guess"><span class="ico" aria-hidden="true"></span>Guess the Year<small>game</small></a></li>
+    <li><a href="/logos"><span class="ico" aria-hidden="true"></span>Logo history</a></li>
+    <li><a href="/about"><span class="ico" aria-hidden="true"></span>About PageRewind</a></li>
+    <li><a href="/feed.xml"><span class="ico" aria-hidden="true"></span>RSS feed</a></li>
+    <li><a href="/" data-random-rewind>Random rewind</a></li>
+    <li class="rule" aria-hidden="true"></li>
+    <li><a href="https://www.youtube.com/@pagerewind"><span class="ico" aria-hidden="true"></span>YouTube channel</a></li>
+    <li><a href="https://www.youtube.com/@pagerewind?sub_confirmation=1"><span class="ico" aria-hidden="true"></span>Subscribe</a></li>
+    <li class="rule" aria-hidden="true"></li>
+    <li><a href="/privacy"><span class="ico" aria-hidden="true"></span>Privacy</a></li>
+  </ul></nav></div>
+  <span class="sep" aria-hidden="true"></span>
+  <div class="qlaunch"><button class="btn98" id="yearsBtn" aria-expanded="false" aria-controls="yearsMenu" aria-haspopup="true" title="Homepages by year" aria-label="Years: homepages by year"><span class="qi cal" aria-hidden="true"></span><span class="lbl">Years</span></button>
+    <a class="btn98" href="/guess" title="Guess the Year (a game)" aria-label="Game: Guess the Year"><span class="qi q" aria-hidden="true"></span><span class="lbl">Game</span></a>
+    <nav class="yearsmenu w98" id="yearsMenu" aria-label="Homepages by year" hidden><div class="head">Homepages by year</div><ol>
+      <li><a href="/1996">1996</a></li><li><a href="/1997">1997</a></li><li><a href="/1998">1998</a></li><li><a href="/1999">1999</a></li><li><a href="/2000">2000</a></li><li><a href="/2001">2001</a></li><li><a href="/2002">2002</a></li><li><a href="/2003">2003</a></li><li><a href="/2004">2004</a></li><li><a href="/2005">2005</a></li><li><a href="/2006">2006</a></li><li><a href="/2007">2007</a></li><li><a href="/2008">2008</a></li><li><a href="/2009">2009</a></li><li><a href="/2010">2010</a></li><li><a href="/2011">2011</a></li><li><a href="/2012">2012</a></li><li><a href="/2013">2013</a></li><li><a href="/2014">2014</a></li><li><a href="/2015">2015</a></li><li><a href="/2016">2016</a></li><li><a href="/2017">2017</a></li><li><a href="/2018">2018</a></li><li><a href="/2019">2019</a></li><li><a href="/2020">2020</a></li><li><a href="/2021">2021</a></li><li><a href="/2022">2022</a></li><li><a href="/2023">2023</a></li><li><a href="/2024">2024</a></li><li><a href="/2025">2025</a></li><li><a href="/2026">2026</a></li>
+    </ol></nav></div><script defer src="/assets/navigation.js?v=497be4b4d93e"></script><!-- startmenu:end -->
+  <span class="sep" aria-hidden="true"></span>
+  <a class="btn98 dn task" href="#story" aria-current="page"><span class="ico" aria-hidden="true"></span>youtube.com · 2005–2026</a>
+  <span class="clock" id="clock" title="The year you're reading">2005</span>
+</header>
+
+<div class="head"><div class="inner"><p class="kicker">youtube.com · 2005 – 2026 · 22 annual homepage captures</p><h1><span class="from">From a dating form</span><br>to a grid of thumbnails</h1><p class="dek">How YouTube’s homepage went from a dating form and a featured video with 19 views to editors’ picks, shelves and a grid of thumbnails, then a page that asks you to search. Rewound through 22 years.</p><div class="meta"><span>By PageRewind</span><span>October 2026</span><span>12 min read</span><span>Captures: Internet Archive</span></div></div></div><div class="layout">  <nav class="rail" aria-label="Years">
+    <div class="w98">
+      <div class="tb"><span class="ico" aria-hidden="true"></span><span class="t">Timeline</span></div>
+      <div class="odo" aria-live="polite"><span class="sr">Now reading: </span><span class="roll" id="odo"></span><small>NOW READING</small></div>
+      <ol class="years" id="years"></ol>
+      <div class="hint"><span>◀◀ click a year</span><span id="pos">1/22</span></div>
+    </div>
+  </nav>
+
+<article id="story"><p class="lede">In April 2005, YouTube’s homepage asked who you were looking for. A year later it listed featured videos like classified ads. By 2021 thumbnails filled the page.</p><p class="watch"><a class="btn98" href="#video">▶ Watch the 4:30 video</a><span>Drag the slider to flip through every year, or read on.</span></p><aside class="thirty-seconds" aria-labelledby="thirty-title"><h2 id="thirty-title">In 30 seconds</h2><ul><li data-fact-id="repository-2005">Our July 2005 capture calls YouTube “Your Digital Video Repository” and lists five “Featured Videos”.</li><li data-fact-id="editors-2007">The March 2007 homepage labels its featured videos “Featured Videos selected by: YouTube Editors”.</li><li data-fact-id="logo-2017">In August 2017, YouTube moved the play-button icon in front of its wordmark and introduced a Material Design look.</li></ul><details class="summary-sources"><summary>Sources for these facts</summary><ul><li><a href="https://web.archive.org/web/20050614234128/http://www.youtube.com/" rel="nofollow noopener" target="_blank">Wayback Machine capture of youtube.com (2005-06-14) ↗</a></li><li><a href="https://web.archive.org/web/20050715011341/http://www.youtube.com/" rel="nofollow noopener" target="_blank">Wayback Machine capture of youtube.com (2005-07-15) ↗</a></li><li><a href="https://youtube.googleblog.com/2007/01/behind-features.html" rel="nofollow noopener" target="_blank">YouTube Official Blog (2007-01-16) ↗</a></li><li><a href="https://blog.youtube/culture-and-trends/staff-picks-are-back/" rel="nofollow noopener" target="_blank">YouTube Official Blog (2007-02-20) ↗</a></li><li><a href="https://web.archive.org/web/20070301121206/http://www.youtube.com/" rel="nofollow noopener" target="_blank">Wayback Machine capture of youtube.com (2007-03-01) ↗</a></li><li><a href="https://web.archive.org/web/20070615120914/http://www.youtube.com/" rel="nofollow noopener" target="_blank">Wayback Machine capture of youtube.com (2007-06-15) ↗</a></li><li><a href="https://blog.youtube/news-and-events/a-new-youtube-look-that-works-for-you/" rel="nofollow noopener" target="_blank">YouTube Official Blog (2017-08-29) ↗</a></li></ul></details></aside>
+<p>YouTube’s homepage changed from a dating-style form in April 2005 to editor-picked lists, topic shelves and a thumbnail grid. By March 2024 our signed-out capture asks you to search instead. These are 22 captures, one per year, plus a second 2012 homepage and four visits to the watch page of YouTube’s first video, <q>Me at the zoo</q>, uploaded on April 23, 2005.</p>    <figure class="machine w98" id="machine" aria-label="22 selected annual homepage captures">
+      <div class="tb"><span class="ico" aria-hidden="true"></span><span class="t">Rewind Machine – youtube.com, every year</span>
+        <span class="bts" aria-hidden="true"><span class="bx">_</span><span class="bx">□</span><span class="bx">×</span></span></div>
+      <div class="panel">
+        <div class="addr"><span>Address</span><span class="url"></span></div>
+        <div class="mscreen" title="Open the full page"><img class="ma" alt="youtube.com homepage in the Rewind Machine"><img class="mb" alt="youtube.com homepage in the Rewind Machine" style="opacity:0"><span class="scan"></span><span class="yearbig"></span></div>
+        <div class="ctrl">
+          <button class="btn98 mrew" aria-label="Rewind to the oldest capture">◀◀</button>
+          <button class="btn98 mplay" aria-label="Play forward to today">▶</button>
+          <div><label class="sr" for="mRange">Year</label><input type="range" id="mRange" min="0" step="1"></div>
+          <div class="modo" aria-hidden="true"></div>
+          <div class="ends"></div>
+        </div>
+        <figcaption class="status98"><div class="mcap"></div><div><a class="mgo" href="#y2005">Read ▸</a></div></figcaption>
+      </div>
+    </figure>
+
+
+<section class="chapter" data-chapter="2005" id="chapter-2005"><header><h2 class="yh"><span class="yr">2005</span> <span>Before the list, a form</span></h2></header><figure class="cap" data-year="2005" id="y2005"><img class="shot" src="/youtube/img/2005.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2005" srcset="/youtube/img/2005-480.webp 480w, /youtube/img/2005.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2005" title="Every homepage from 2005">2005</a></b><span>A login box and “I’m a Male seeking Everyone between 18 and 45”; the Flash player is blank in this replay. <a href="https://web.archive.org/web/20050428014715/http://www.youtube.com/" rel="nofollow noopener" target="_blank">April 28, 2005 ↗</a></span></figcaption></figure>
+<p>The earliest homepage in this selection is mostly white space. A small login box sits under the old YouTube logo, and below it a line of drop-downs reads <q>I'm a Male seeking Everyone between 18 and 45</q>. Favorites, messages, videos and profile links sit above the box. There is no feed to scroll.</p>
+<p>Co-founder Steve Chen later described the original pitch as a video dating site, before the founders opened it up to any kind of video.<sup><a href="#s1">[1]</a></sup> That form is what’s left of the idea. The screenshot can’t play anything, either. Its large Flash area is blank.</p>
+<div class="evidence"><b>A video named in the archived code</b><br>The archived HTML passes a title, <code>Dr. J Reincarnated</code>, and a length of 12 seconds into <code>youtube.swf</code>. It also passes the username <code>Kaizenamazen</code> and a profile introducing a 26-year-old man from California. Those details are player parameters, not text visible in the still above. The comments around the controls say <code>begin dropdown form</code> and <code>end dropdown form</code>.</div>
+<p>The familiar <q>Broadcast Yourself.</q> is already in the browser title, and the footer calls the company <q>YouTube, LLC™</q>. Even this sparse page has terms, a privacy policy and an About Us link. The homepage has its legal pages before it has the famous list of videos.</p>
+<p>The form didn’t last. By mid-June 2005 the homepage called YouTube <q>Your Digital Video Repository</q>, with one search box, a cloud of tags and a row of <q>Featured Videos</q>. One of the featured videos on July 15 was <q>Baby Food Eating Contest</q>.</p>
+<div class="stat"><div class="n">19 views</div><div class="s">Baby Food Eating Contest, featured on the homepage on July 15, 2005: <q>Views: 19 | Comments: 0</q>.<em>From the archived page text. <a href="https://web.archive.org/web/20050715011341/http://www.youtube.com/" target="_blank" rel="nofollow noopener" style="color:#c9cde0">Open this capture ↗</a></em></div></div></section><section class="chapter" data-chapter="2006" id="chapter-2006"><header><h2 class="yh"><span class="yr">2006</span> <span>A list with people around it</span></h2></header><figure class="cap" data-year="2006" id="y2006"><img class="shot" src="/youtube/img/2006.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2006" srcset="/youtube/img/2006-480.webp 480w, /youtube/img/2006.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2006" title="Every homepage from 2006">2006</a></b><span>“Today’s Featured Videos”: a vertical list, star ratings, recent tags and a member sidebar. <a href="https://web.archive.org/web/20060303064630/http://www.youtube.com/" rel="nofollow noopener" target="_blank">March 3, 2006 ↗</a></span></figcaption></figure>
+<p>By March 2006, <q>Today's Featured Videos...</q> fills the center. Each item reads like a small classified ad: thumbnail, title, description, tags, category, uploader, running time, views, comments and a star rating. <q>Canyon Swing in Queenstown, NZ</q> has 22,287 views, and a Nokia 7380 review sits farther down. All of that sits next to each video before you press play.</p>
+<p>The right-hand column is about people. The HTML lists <q>Last 5 users online...</q>, with separate counts for videos, favorites and friends. A tag cloud mixes ordinary words with usernames and scripts from different languages. And the footer still has its own <q>Safety Tips</q> link.</p>
+    </section>
+    <section class="chapter" data-chapter="2007" id="chapter-2007">
+      <header><h2 class="yh"><span class="yr">2007 – 2008</span> <span>Picked by the YouTube editors</span></h2></header>
+      <figure class="cap" data-year="2007" id="y2007"><img class="shot" src="/youtube/img/2007.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2007" srcset="/youtube/img/2007-480.webp 480w, /youtube/img/2007.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2007" title="Every homepage from 2007">2007</a></b><span>“Featured Videos selected by: YouTube Editors”, with Director Videos above and account links on the right. <a href="https://web.archive.org/web/20070301121206/http://www.youtube.com/" rel="nofollow noopener" target="_blank">March 1, 2007 ↗</a></span></figcaption></figure>
+<p>The March 2007 page names its curator: <q>Featured Videos selected by: YouTube Editors</q>. That January, YouTube’s blog had introduced its homepage editors and walked through a week of picking features.<sup><a href="#s2">[2]</a></sup> The still opens with a row of <q>Director Videos</q>, and below it <q>Hamster Dance</q> starts the featured list. Named sections, picked by named people.</p>
+<p>Around the list runs a second layer of navigation, with QuickList at the top, account links on the right, and <q>Active Channels</q> and <q>Active Groups</q> underneath. The footer offers a <q>Video Toolbox</q> and <q>TestTube</q>. The What's New copy calls TestTube a place to try features still in development.</p><figure class="cap" data-year="2008" id="y2008"><img class="shot" src="/youtube/img/2008.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2008" srcset="/youtube/img/2008-480.webp 480w, /youtube/img/2008.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2008" title="Every homepage from 2008">2008</a></b><span>“Promoted Videos” above a featured list that includes “Fred on Father’s Day”. <a href="https://web.archive.org/web/20080616010459/http://www.youtube.com/" rel="nofollow noopener" target="_blank">June 16, 2008 ↗</a></span></figcaption></figure>
+<p>In June 2008 a row labeled <q>Promoted Videos</q> sits above the featured list. The second featured item is <q>Fred on Father's Day</q>, with 1,311,872 views. A familiar face, in a layout still made of blue links, descriptions and stars. In April 2009, YouTube’s own blog called Fred the first channel to reach a million subscribers.<sup><a href="#s3">[3]</a></sup> Seven more handovers led to MrBeast: <a href="/youtube/most-subscribed-channel-history">every #1 channel since Fred</a>.</p>
+<p>Read the small print and another era shows up. <q>Video Annotations</q> promises interactive commentary and links, an <q>Updated Inbox</q> helps manage messages and invites, and a whole paragraph, <q>YouTube in your Living Room</q>, explains how to watch on a TV. The homepage is still explaining what the service can do.</p></section><section class="chapter" data-chapter="2009" id="chapter-2009"><header><h2 class="yh"><span class="yr">2009 – 2011</span> <span>The list breaks into boxes</span></h2></header><figure class="cap" data-year="2009" id="y2009"><img class="shot" src="/youtube/img/2009.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2009" srcset="/youtube/img/2009-480.webp 480w, /youtube/img/2009.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2009" title="Every homepage from 2009">2009</a></b><span>Bordered boxes: “Videos Being Watched Now”, “Featured Videos” and “Most Popular”. <a href="https://web.archive.org/web/20091130203414/http://www.youtube.com/" rel="nofollow noopener" target="_blank">November 30, 2009 ↗</a></span></figcaption></figure>
+<p>The November 2009 page is a stack of bordered boxes, <q>Videos Being Watched Now</q>, <q>Featured Videos</q>, then <q>Most Popular</q>, with category blocks that let news, sport, gaming and music share a single screen. Several videos now fit across a row. The right-hand column has shrunk.</p>
+<div class="evidence"><b>A recommendation box hidden in the HTML</b><br>This capture’s code also contains a <code>Recommended for You</code> module and an explanation of viewing history. It is hidden for the signed-out visitor in this still. Reading the source alone would put the recommendation box on the visible page too early.</div>
+<p>What's New announces <q>1080p Launches</q> and <q>Comment Search</q>, and the footer links split YouTube on your phone, on your site and on your TV. The page is organizing ways to use YouTube. Not just things to watch.</p><figure class="cap" data-year="2010" id="y2010"><img class="shot" src="/youtube/img/2010.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2010" srcset="/youtube/img/2010-480.webp 480w, /youtube/img/2010.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2010" title="Every homepage from 2010">2010</a></b><span>A Halloween ghost logo and an empty “Recommended for You” pitch above the category tiles. <a href="https://web.archive.org/web/20101031224351/http://www.youtube.com/" rel="nofollow noopener" target="_blank">October 31, 2010 ↗</a></span></figcaption></figure>
+<p>On October 31, 2010, the logo dresses up for Halloween, with a ghost wrapped around <q>Tube</q>. A <q>Recommended for You</q> box now sits above the video categories. In our replay it holds no videos. It says <q>Personalized video recommendations</q> and asks you to watch something, then come back.</p>
+<p>The code says more. A help panel explains that the box uses your viewing history and suggests signing in for steadier recommendations. The visible page and the hidden text do different jobs: one invites a stranger in, the other describes how the page will change once you’ve used it.</p><figure class="cap" data-year="2011" id="y2011"><img class="shot" src="/youtube/img/2011.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2011" srcset="/youtube/img/2011-480.webp 480w, /youtube/img/2011.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2011" title="Every homepage from 2011">2011</a></b><span>Category blocks fill the center; sections labeled “Trends” and “Featured” remain in the right column. <a href="https://web.archive.org/web/20110615225557/http://www.youtube.com/" rel="nofollow noopener" target="_blank">June 15, 2011 ↗</a></span></figcaption></figure>
+<p>June 2011 keeps the category blocks, and the right column still has trending and featured sections, labeled <q>Trends</q> and <q>Featured</q> in this capture. In January YouTube had explained what the redesign was for: room for personally relevant videos, subscriptions and things your friends shared. That rollout was for signed-in users.<sup><a href="#s4">[4]</a></sup> Our archived homepage is the signed-out view, so nobody’s subscriptions appear.</p></section><section class="chapter" data-chapter="2012" id="chapter-2012"><header><h2 class="yh"><span class="yr">2012 – 2013</span> <span>Two homepages in one year</span></h2></header><figure class="cap" data-year="2012" id="y2012"><img class="shot" src="/youtube/img/2012.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2012" srcset="/youtube/img/2012-480.webp 480w, /youtube/img/2012.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2012" title="Every homepage from 2012">2012</a></b><span>A grey canvas, dark channel guide and “Sign in to add channels to your homepage”. <a href="https://web.archive.org/web/20120229235045/http://www.youtube.com/" rel="nofollow noopener" target="_blank">February 29, 2012 ↗</a></span></figcaption></figure>
+<p>The February 2012 still has a grey background and a nearly black guide down the left. <q>Sign in to add channels to your homepage</q> sits above the guide, and a narrow stream of videos, which the guide calls <q>From YouTube</q>, runs down the middle. The HTML also contains a privacy notice, <q>We're changing our privacy policy. This stuff matters.</q>, but it is only in the source: it isn’t open in the still, and it doesn’t tell us when any policy took effect.</p>
+<p>By December the same address has a white canvas, a smaller guide and shelves of videos. Even the browser title gets shorter. February’s <q>YouTube - Broadcast Yourself.</q> becomes plain <q>YouTube</q>.</p><div class="aux-grid"><figure><button data-aux="y2012b"><img src="/youtube/img/y2012b.webp" loading="lazy" width="960" height="600" alt="December 2012 homepage, 2012-12-10"></button><figcaption>2012-12-10 · December 2012 homepage. <a href="https://web.archive.org/web/20121210235510/http://www.youtube.com/" target="_blank" rel="nofollow noopener">Open this capture ↗</a></figcaption></figure>
+<div class="evidence"><b>December 10, 2012</b><br>The Music shelf includes <q>Farmer Style (Gangnam Style Parody)</q>; PSY appears in the right column. Eleven days later, PSY’s original <q>Gangnam Style</q> became the first video to reach a billion views.<sup><a href="#s5">[5]</a></sup> The milestone happened after this screenshot, not on its capture date.</div></div><figure class="cap" data-year="2013" id="y2013"><img class="shot" src="/youtube/img/2013.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2013" srcset="/youtube/img/2013-480.webp 480w, /youtube/img/2013.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2013" title="Every homepage from 2013">2013</a></b><span>A white guide, “Popular on YouTube” and Harlem Shake videos in the first rows. <a href="https://web.archive.org/web/20130214235713/http://www.youtube.com/" rel="nofollow noopener" target="_blank">February 14, 2013 ↗</a></span></figcaption></figure>
+<p>In February 2013 the first rows include <q>UGA Men's Swim &amp; Dive Harlem Shake</q> and <q>Harlem Shake (Black Edition)</q>. <q>Popular on YouTube</q> is still at the top of the guide. A small line underneath says <q>Sign in to add channels to your guide and for great recommendations!</q></p>
+<p>The code carries onboarding messages too, <q>This is your guide</q> and <q>Never get lost</q>, each with a <q>Got it!</q> button. They are in the source, not open on the screen. The guide is turning into the one fixed piece of navigation around a selection of videos that changes all the time.</p></section><section class="chapter" data-chapter="2014" id="chapter-2014"><header><h2 class="yh"><span class="yr">2014 – 2016</span> <span>A shelf for everything</span></h2></header><div class="strip trio"><figure data-year="2014" id="y2014"><img class="shot" src="/youtube/img/2014.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2014" srcset="/youtube/img/2014-480.webp 480w, /youtube/img/2014.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure><figure data-year="2015" id="y2015"><img class="shot" src="/youtube/img/2015.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2015" srcset="/youtube/img/2015-480.webp 480w, /youtube/img/2015.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure><figure data-year="2016" id="y2016"><img class="shot" src="/youtube/img/2016.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2016" srcset="/youtube/img/2016-480.webp 480w, /youtube/img/2016.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure></div>
+<p>The 2014 page has horizontal shelves. Red Subscribe buttons, too. It is also visibly incomplete, with many thumbnail spaces left pale grey while the titles and channel names survive, and the full-page view keeps those gaps. These thumbnail spaces are grey in this replay.</p>
+<p>By December 2015 the shelves hold whole channels as well as categories. Thumbnails are compact and evenly spaced, with titles beneath them and Subscribe buttons lined up on the right. There is far less prose than in the 2006 featured list. In the full-page replay the Ad Solutions and ABC News shelves have grey thumbnail rows, with the titles still underneath.</p>
+<p>The June 2016 homepage opens with <q>Popular Right Now</q>. Farther down, between two shelves, it even asks you a question: <q>How many videos on this page are videos you've already watched and don't want to watch again?</q> The answers in the HTML run from <q>None</q> to <q>All</q>. The full-page replay also keeps a grey thumbnail row in the Britain’s Got Talent shelf.</p>
+<p><q>YouTube Red</q> is in the left guide, next to music, gaming and the other video categories, so a paid service sits right beside the free feed. The footer still reads <q>Restricted Mode</q>, as in December 2015.</p>
+<div class="stat"><div class="n">$9.99 → $11.99</div><div class="s">YouTube Red launched at $9.99 a month in October 2015.<sup><a href="#s6">[6]</a></sup> In May 2018 YouTube announced Premium at $11.99 a month in the US and promised existing Red members access at their current price.<sup><a href="#s7">[7]</a></sup><em>Prices from YouTube’s own announcements, not from the homepage.</em></div></div></section><section class="chapter" data-chapter="2017" id="chapter-2017"><header><h2 class="yh"><span class="yr">2017 – 2020</span> <span>The logo moves; the shelves persist</span></h2></header><figure class="cap" data-year="2017" id="y2017"><img class="shot" src="/youtube/img/2017.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2017" srcset="/youtube/img/2017-480.webp 480w, /youtube/img/2017.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2017" title="Every homepage from 2017">2017</a></b><span>“Trending” heads the rows; this June capture still has the logo from before the August redesign. <a href="https://web.archive.org/web/20170616000050/http://www.youtube.com/" rel="nofollow noopener" target="_blank">June 16, 2017 ↗</a></span></figcaption></figure>
+<p>Our June 2017 capture still has the older logo, with <q>Tube</q> inside the red shape, and <q>Trending</q> at the top of the page. YouTube announced the play-button icon and the updated wordmark on August 29, together with its Material Design desktop redesign.<sup><a href="#s8">[8]</a></sup> That announcement came after the June page shown here.</p>
+<div class="dialog w98" role="note"><div class="tb"><span class="t">A new YouTube look – August 29, 2017</span><span class="bts" aria-hidden="true"><span class="bx">×</span></span></div><div class="body"><div class="i" aria-hidden="true">i</div><div style="min-width:0;overflow-wrap:anywhere"><b>Why the icon can stand alone</b><br><q>When room is limited (say on a smartphone) you can use the brightened up Icon as an abbreviated Logo</q><br><small>YouTube’s blog, explaining the new logo.<sup><a href="#s8">[8]</a></sup></small></div></div><div class="act"><span class="btn98" style="min-width:76px;justify-content:center">OK</span></div></div>
+<div class="strip pair"><figure data-year="2018" id="y2018"><img class="shot" src="/youtube/img/2018.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2018" srcset="/youtube/img/2018-480.webp 480w, /youtube/img/2018.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure><figure data-year="2019" id="y2019"><img class="shot" src="/youtube/img/2019.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2019" srcset="/youtube/img/2019-480.webp 480w, /youtube/img/2019.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure></div>
+<p>The June 2018 capture has the newer mark, a red play icon in front of the word YouTube. Under it the homepage still uses the familiar compact shelves. New logo, old layout. A year later, in June 2019, <q>Trending</q> and the channel rows carry on in the same compact layout.</p><figure class="cap" data-year="2020" id="y2020"><img class="shot" src="/youtube/img/2020.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2020" srcset="/youtube/img/2020-480.webp 480w, /youtube/img/2020.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2020" title="Every homepage from 2020">2020</a></b><span>Compact rows, a “COVID-19 news” shelf and category shelves farther down the page. <a href="https://web.archive.org/web/20200616000251/http://www.youtube.com/" rel="nofollow noopener" target="_blank">June 16, 2020 ↗</a></span></figcaption></figure>
+<p>June 2020 is still packed with small thumbnails, and a <q>COVID-19 news</q> shelf breaks up the sequence with more categories below it. Here it is the content that dates the page, as much as the interface.</p></section><section class="chapter" data-chapter="2021" id="chapter-2021"><header><h2 class="yh"><span class="yr">2021 – 2023</span> <span>Big tiles, then tall ones</span></h2></header><figure class="cap" data-year="2021" id="y2021"><img class="shot" src="/youtube/img/2021.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2021" srcset="/youtube/img/2021-480.webp 480w, /youtube/img/2021.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2021" title="Every homepage from 2021">2021</a></b><span>Larger video tiles, topic chips and MrBeast’s “Make THIS Shot, Win $300,000”. <a href="https://web.archive.org/web/20210616005552/http://www.youtube.com/" rel="nofollow noopener" target="_blank">June 16, 2021 ↗</a></span></figcaption></figure>
+<p>By June 2021 bigger thumbnails and channel avatars fill a broad grid, with topic chips above the videos. MrBeast’s <q>Make THIS Shot, Win $300,000</q> is in the grid, and the archived page data records 25,776,511 views. Farther down, <q>Trending</q> and <q>COVID-19 news</q> are still named shelves. The grid took over the first screen. It didn’t remove every section below it.</p>
+<div class="evidence"><b>A homepage stored in JavaScript</b><br>For these later pages, stripping HTML tags produces little more than the footer. Video titles, counts and the feed live in <code>ytInitialData</code>. The 2021 capture’s settings include <code>LOGGED_IN: false</code>, <code>HL: "en"</code> and <code>GL: "US"</code>: a signed-out, English-language US variant. This is one crawler’s front page, not a personalised feed for every viewer.</div><figure class="cap" data-year="2022" id="y2022"><img class="shot" src="/youtube/img/2022.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2022" srcset="/youtube/img/2022-480.webp 480w, /youtube/img/2022.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2022" title="Every homepage from 2022">2022</a></b><span>A large tile grid and a YouTube Music banner: “RELEASED this week!” <a href="https://web.archive.org/web/20220616000024/http://www.youtube.com/" rel="nofollow noopener" target="_blank">June 16, 2022 ↗</a></span></figcaption></figure>
+<p>The June 2022 capture drops a wide YouTube Music promotion between the video rows: <q>RELEASED this week!</q> A big tile grid and a service banner can share the page without going back to the boxed portal of 2009.</p><figure class="cap" data-year="2023" id="y2023"><img class="shot" src="/youtube/img/2023.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2023" srcset="/youtube/img/2023-480.webp 480w, /youtube/img/2023.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2023" title="Every homepage from 2023">2023</a></b><span>A grid interrupted by a Shorts shelf of tall vertical cards. <a href="https://web.archive.org/web/20230901120000/http://www.youtube.com/" rel="nofollow noopener" target="_blank">September 1, 2023 ↗</a></span></figcaption></figure>
+<p>The September 2023 page carries a big NFL Sunday Ticket banner. Lower down, a <q>Shorts</q> shelf changes the shape of the page, with tall cards in among the wide thumbnails. Video formats now sort the page as much as topics do.</p>
+</section><section class="chapter" data-chapter="2024" id="chapter-2024"><header><h2 class="yh"><span class="yr">2024 – 2026</span> <span>The homepage asks you to search</span></h2></header><figure class="cap" data-year="2024" id="y2024"><img class="shot" src="/youtube/img/2024.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2024" srcset="/youtube/img/2024-480.webp 480w, /youtube/img/2024.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><figcaption><b><a href="/2024" title="Every homepage from 2024">2024</a></b><span>A YouTube TV advert above “Try searching to get started”; no video recommendations. <a href="https://web.archive.org/web/20240310120004/http://www.youtube.com/" rel="nofollow noopener" target="_blank">March 10, 2024 ↗</a></span></figcaption></figure>
+<p>On March 10, 2024, the recommendation grid is gone from our signed-out capture. A YouTube TV advert still sits at the top. Beneath it is a single card, <q>Try searching to get started</q>, whose next line asks you to start watching so YouTube can build a feed. News reports that day described the same blank signed-out homepage.<sup><a href="#s9">[9]</a></sup></p><div class="strip pair"><figure data-year="2025" id="y2025"><img class="shot" src="/youtube/img/2025.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2025" srcset="/youtube/img/2025-480.webp 480w, /youtube/img/2025.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure><figure data-year="2026" id="y2026"><img class="shot" src="/youtube/img/2026.webp" loading="lazy" width="960" height="600" alt="youtube.com homepage in 2026" srcset="/youtube/img/2026-480.webp 480w, /youtube/img/2026.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"></figure></div>
+<p>In June 2025 the page keeps the invitation and drops the big advert, so all that remains is search, the left guide and a sign-in prompt above a wide area that stays empty.</p>
+<p>The April 2026 capture keeps that layout. The guide links to Shorts, subscriptions, history, music and other topics, plus a <q>More from YouTube</q> group of services. Once, this page introduced you to other people’s videos. In our April 2026 capture, it waits for you to pick the first one.</p>
+<figure class="vs" id="vs"><div class="frame"><img src="/youtube/img/2026.webp" alt="YouTube’s empty signed-out homepage, April 2026" srcset="/youtube/img/2026-480.webp 480w, /youtube/img/2026.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><img class="then" src="/youtube/img/2006.webp" alt="YouTube’s featured video list, March 2006" srcset="/youtube/img/2006-480.webp 480w, /youtube/img/2006.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><span class="lab l">2006 · Featured</span><span class="lab r">2026 · Search</span><div class="handle"><div class="knob"><span class="btn98">◀ ▶</span></div></div><input type="range" min="0" max="100" value="50" aria-label="Compare the 2006 featured list and the 2026 search invitation"></div><figcaption>March 2006: featured videos chosen for the front page. April 2026: a search invitation in a signed-out capture. Drag to compare.</figcaption></figure>
+</section><section class="chapter"><header><h2 class="yh"><span class="yr">ONE WATCH PAGE</span> <span>Me at the zoo: 49,345 views, then 378M</span></h2></header>
+<p>A watch page gives us something fixed: <q>Me at the zoo</q>, uploaded on April 23, 2005, is YouTube’s first video,<sup><a href="#s10">[10]</a></sup> under twenty seconds of co-founder Jawed Karim at the San Diego Zoo. Someone else held the camera. The description in our 2010 capture says so: <q>The video was shot by Yakov Lapitsky at the San Diego Zoo.</q></p>
+<p>Four archived visits to the page let us compare the interface around the same title. The black player areas here are inactive archive replays.</p>
+<div class="counter-grid"><div>DEC 2006<b>49,345</b><small>views on the captured page</small></div><div>MAR 2010<b>1,782,314</b><small>views on the captured page</small></div><div>JAN 2020<b>82,213,668</b><small>views on the captured page</small></div><div>JAN 2026<b>378M</b><small>rounded label on the captured page</small></div></div>
+<div class="aux-grid"><figure><button data-aux="w2006"><img src="/youtube/img/w2006.webp" loading="lazy" width="960" height="600" alt="Me at the zoo watch page, 2006-12-08"></button><figcaption>2006-12-08 · Me at the zoo watch page. <a href="https://web.archive.org/web/20061208083125/http://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="nofollow noopener">Open this capture ↗</a></figcaption></figure><figure><button data-aux="w2010"><img src="/youtube/img/w2010.webp" loading="lazy" width="960" height="600" alt="Me at the zoo watch page, 2010-03-07"></button><figcaption>2010-03-07 · Me at the zoo watch page. <a href="https://web.archive.org/web/20100307020625/http://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="nofollow noopener">Open this capture ↗</a></figcaption></figure><figure><button data-aux="w2020"><img src="/youtube/img/w2020.webp" loading="lazy" width="960" height="600" alt="Me at the zoo watch page, 2020-01-01"></button><figcaption>2020-01-01 · Me at the zoo watch page. <a href="https://web.archive.org/web/20200101053129/https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="nofollow noopener">Open this capture ↗</a></figcaption></figure><figure><button data-aux="w2026"><img src="/youtube/img/w2026.webp" loading="lazy" width="960" height="600" alt="Me at the zoo watch page, 2026-01-01"></button><figcaption>2026-01-01 · Me at the zoo watch page. <a href="https://web.archive.org/web/20260101023703/https://www.youtube.com/watch?v=jNQXAC9IVRw" target="_blank" rel="nofollow noopener">Open this capture ↗</a></figcaption></figure>
+</div><p>The early pages surround the player with blue links, ratings and comments. The later ones give the player more room, with channel details and action buttons underneath. In 2026 the counter shows <q>378M</q>, and the page data stores 378,492,776. These are readings on four dates, not today’s live count.</p>
+<p>The July 15, 2005 homepage lists a featured video with 19 views. That was a different video on a different date, so the two counts don’t measure the same thing.</p></section><section class="endvideo" aria-label="Video" id="watch-video"><h2>The video</h2><p>The same homepage rewind in 4:30, narrated on PageRewind.</p><figure class="player w98" id="video"><div class="tb"><span class="ico" aria-hidden="true"></span><span class="t">YouTube_2005-2026.mp4 – PageRewind Player</span></div><div class="screen"><iframe src="https://www.youtube-nocookie.com/embed/YGNVUKDYMNk?rel=0" title="YouTube Website Evolution: From Fred to MrBeast (2005–2026)" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div><figcaption class="status98"><div>The 4:30 video · 2005 → 2026</div><div class="mono">PageRewind</div></figcaption></figure><p><a href="https://www.youtube.com/watch?v=YGNVUKDYMNk">Watch on YouTube ↗</a></p></section>
+<section class="qfacts" aria-label="Quick facts" id="quick-facts"><div class="w98"><div class="tb"><span class="ico" aria-hidden="true"></span><span class="t">Quick facts – youtube.com</span></div>
+<dl><dt>When was the oldest youtube.com homepage in this story archived?</dt><dd>The oldest capture here is from April 28, 2005, in the Internet Archive's Wayback Machine. A login box and “I’m a Male seeking Everyone between 18 and 45”; the Flash player is blank in this replay.</dd><dt>What does the youtube.com homepage look like in 2026?</dt><dd>In the newest capture here (April 15, 2026): The same search invitation, with Shorts, subscriptions and YouTube services in the left guide.</dd><dt>How many YouTube homepage captures does this story show?</dt><dd>22 captures between 2005 and 2026, at most one per year; the timeline above shows which years are included.</dd><dt>What was the first video uploaded to YouTube?</dt><dd>“Me at the zoo”, uploaded on April 23, 2005: co-founder Jawed Karim at the San Diego Zoo. Its archived watch page shows 49,345 views in December 2006 and a rounded 378M in January 2026.</dd><dt>How did the YouTube logo change on its homepage?</dt><dd>The logo evolution below shows 3 logo versions we picked from the captures, from 2006, 2015 and 2018. Logos from before 2005, the first capture, aren't included.</dd></dl></div></section>
+<section class="logos" aria-label="Logo evolution" id="logo-evolution"><div class="w98"><div class="tb"><span class="ico" aria-hidden="true"></span><span class="t">Logo evolution – youtube.com</span></div>
+<ol class="row"><li><a class="lg" href="#y2006" data-site="youtube.com" data-y="2006" data-note="You Tube in the glossy red tube" data-shot="/youtube/img/2006.webp" data-box="282.5,0,120,48" data-story="#y2006" data-here="1" data-wb="https://web.archive.org/web/20060303064630/http://www.youtube.com/" title="Show youtube.com in 2006 with this logo"><img src="/youtube/img/logos/2006.webp" alt="YouTube logo on the 2006 youtube.com homepage: You Tube in the glossy red tube" width="264" height="108" loading="lazy"></a><b>2006</b><span class="ln">You Tube in the glossy red tube</span></li><li><a class="lg" href="#y2015" data-site="youtube.com" data-y="2015" data-note="Flatter tube" data-shot="/youtube/img/2015.webp" data-box="62,8,76,32" data-story="#y2015" data-here="1" data-wb="https://web.archive.org/web/20151201115506/http://www.youtube.com/" title="Show youtube.com in 2015 with this logo"><img src="/youtube/img/logos/2015.webp" alt="YouTube logo on the 2015 youtube.com homepage: flatter tube" width="160" height="72" loading="lazy"></a><b>2015</b><span class="ln">Flatter tube</span></li><li><a class="lg" href="#y2018" data-site="youtube.com" data-y="2018" data-note="The play button + YouTube wordmark (August 2017)" data-shot="/youtube/img/2018.webp" data-box="62,10,104,28" data-story="#y2018" data-here="1" data-wb="https://web.archive.org/web/20180616000723/http://www.youtube.com/" title="Show youtube.com in 2018 with this logo"><img src="/youtube/img/logos/2018.webp" alt="YouTube logo on the 2018 youtube.com homepage: the play button + YouTube wordmark (August 2017)" width="216" height="64" loading="lazy"></a><b>2018</b><span class="ln">The play button + YouTube wordmark (August 2017)</span></li></ol></div>
+<p class="cap">Each logo is cut from that year's homepage capture (the year is the capture's); click one to see it on the page. Logos from before the first capture (2005) aren't shown, and some are missing where the logo images don't render in our captures. <a href="/logos#youtube">More logo histories</a>.</p></section>
+<script>(() => {
+  let d;
+  const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest && ev.target.closest('a.lg');
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.button) return;
+    if (!window.HTMLDialogElement) return;
+    ev.preventDefault();
+    const k = a.dataset, logo = a.querySelector('img');
+    if (!d) { d = el('dialog', 'lgdlg'); document.body.appendChild(d); d.addEventListener('click', e => { if (e.target === d) d.close(); }); }
+    d.innerHTML = '';
+    const tb = el('div', 'tb', '<span class="t"></span><span class="bts"><button class="bx" type="button" aria-label="Close">×</button></span>');
+    tb.querySelector('.t').textContent = k.site + ' in ' + k.y + ' – where the logo was';
+    tb.querySelector('.bx').onclick = () => d.close();
+    d.appendChild(tb);
+    if (k.shot) {
+      const f = el('div', 'lgshot'), im = new Image(); im.src = k.shot; im.alt = k.site + ' homepage in ' + k.y + ' with its logo outlined'; im.width = 960; im.height = 600; f.appendChild(im);
+      if (k.box) { const [x, y, w, h] = k.box.split(',').map(Number), hl = el('span', 'hl');
+        Object.assign(hl.style, { left: (x - 4) / 14.4 + '%', top: (y - 4) / 9 + '%', width: (w + 8) / 14.4 + '%', height: (h + 8) / 9 + '%' }); f.appendChild(hl); }
+      d.appendChild(f);
+    } else { const f = el('div', 'lgsolo'), im = new Image(); im.src = logo.src; im.alt = logo.alt; f.appendChild(im); d.appendChild(f); }
+    const b = el('div', 'lgbody'), p = el('p'); p.textContent = (k.note ? k.note + ' · ' : '') + (k.live ? 'live site capture ' : 'archived ') + k.y; b.appendChild(p);
+    if (k.story) { const s = el('a', 'btn98'); s.href = k.story; s.textContent = k.here ? 'Go to ' + k.y + ' in the story ▸' : k.shot ? 'Read the story at ' + k.y + ' ▸' : 'Read the ' + k.site + ' story ▸'; s.onclick = () => d.close(); b.appendChild(s); }
+    if (k.wb) { const w = el('a', 'btn98'); w.href = k.wb; w.target = '_blank'; w.rel = 'nofollow noopener'; w.textContent = k.live ? 'Live site ↗' : 'Archived page ↗'; b.appendChild(w); }
+    d.appendChild(b); d.showModal(); tb.querySelector('.bx').focus();
+  });
+})();</script><section class="compare" aria-label="Then and now" id="then-and-now"><div class="w98"><div class="tb"><span class="ico" aria-hidden="true"></span><span class="t">Then ↔ Now – youtube.com</span><small>2005 · 2026</small></div>
+<div class="cmp" style="--x:50%"><img class="now" src="/youtube/img/2026.webp" alt="youtube.com homepage in 2026" loading="lazy" width="960" height="600" srcset="/youtube/img/2026-480.webp 480w, /youtube/img/2026.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px"><img class="then" src="/youtube/img/2005.webp" alt="youtube.com homepage in 2005" loading="lazy" width="960" height="600" srcset="/youtube/img/2005-480.webp 480w, /youtube/img/2005.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px">
+<span class="line"></span><span class="grip">◀ drag ▶</span><span class="lab l">2005</span><span class="lab r">2026</span>
+<input type="range" min="0" max="100" value="50" aria-label="Show more of 2005 or 2026" oninput="this.parentNode.style.setProperty('--x', this.value + '%')"></div></div>
+<p class="cap">The oldest capture in this story (2005) over the newest (2026). Drag across the picture.</p></section>
+<nav class="yearsjump" aria-label="The same years on other websites"><h3>The same years on other websites</h3>
+<p>Pick a year to see youtube.com next to the other homepages from it.</p>
+<div class="ystrip w98 all"><ol><li><a href="/2005">2005</a></li><li><a href="/2006">2006</a></li><li><a href="/2007">2007</a></li><li><a href="/2008">2008</a></li><li><a href="/2009">2009</a></li><li><a href="/2010">2010</a></li><li><a href="/2011">2011</a></li><li><a href="/2012">2012</a></li><li><a href="/2013">2013</a></li><li><a href="/2014">2014</a></li><li><a href="/2015">2015</a></li><li><a href="/2016">2016</a></li><li><a href="/2017">2017</a></li><li><a href="/2018">2018</a></li><li><a href="/2019">2019</a></li><li><a href="/2020">2020</a></li><li><a href="/2021">2021</a></li><li><a href="/2022">2022</a></li><li><a href="/2023">2023</a></li><li><a href="/2024">2024</a></li><li><a href="/2025">2025</a></li><li><a href="/2026">2026</a></li></ol></div></nav>
+<details class="embedbox"><summary>&lt;/&gt; Embed this rewind on your website</summary>
+<textarea readonly onclick="this.select()" aria-label="Embed code">&lt;iframe src=&quot;https://www.pagerewind.com/embed?site=youtube&quot; width=&quot;640&quot; height=&quot;520&quot; style=&quot;border:0;max-width:100%&quot; title=&quot;youtube.com homepage history – PageRewind&quot; loading=&quot;lazy&quot;&gt;&lt;/iframe&gt;
+&lt;p&gt;&lt;a href=&quot;https://www.pagerewind.com/youtube&quot;&gt;YouTube homepage history, selected captures&lt;/a&gt; via PageRewind&lt;/p&gt;</textarea>
+<p>A small Rewind Machine of youtube.com for a blog post or article: paste the code into your page's HTML. <button class="btn98" type="button" onclick="navigator.clipboard&&navigator.clipboard.writeText(this.closest('details').querySelector('textarea').value).then(()=>{this.textContent='✓ Copied'})">Copy code</button></p></details>
+<section class="next-box w98" aria-label="Next"><div class="tb"><span class="t">Next rewind?</span></div><div class="body"><div><h3>Which homepage should we rewind next?</h3><p>Tell us in the YouTube comments. Follow PageRewind for more histories of the pages we used to visit.</p><div class="next"><a class="btn98" href="https://www.youtube.com/watch?v=YGNVUKDYMNk">Comment on YouTube</a><a class="btn98" href="https://www.youtube.com/@pagerewind?sub_confirmation=1">◀◀ Subscribe</a></div></div><a class="more" href="/spotify"><img src="/img/spotify/cover.jpg" alt="spotify.com homepage history" loading="lazy"><b>Spotify.com, 2006–2026</b><span>From “exciting stuff happens” to “What do you want to play?”</span></a></div></section>
+<section class="sources" id="sources"><h2>Sources</h2><p>Each screenshot links to its dated Wayback capture. Observations about layouts and wording refer to those screenshots; details from hidden controls or player parameters are identified as code. External history uses the sources below.</p><ol><li id="s1"><span><b>CNET</b> · Steve Chen on YouTube’s dating-site origins, March 14, 2016. <a href="https://www.cnet.com/tech/services-and-software/youtube-started-as-an-online-dating-site/" rel="nofollow noopener">Read source ↗</a></span></li><li id="s2"><span><b>YouTube Official Blog</b> · Behind the Features, January 16, 2007. <a href="https://youtube.googleblog.com/2007/01/behind-features.html" rel="nofollow noopener">Read source ↗</a></span></li><li id="s3"><span><b>YouTube Official Blog</b> · Fred Hits 1M Subscribers, April 2009. <a href="https://youtube.googleblog.com/2009/04/fred-hits-1m-subscribers.html" rel="nofollow noopener">Read source ↗</a></span></li><li id="s4"><span><b>YouTube Official Blog</b> · New YouTube homepage launches to all users, January 19, 2011. <a href="https://youtube.googleblog.com/2011/01/new-youtube-homepage-launches-to-all.html" rel="nofollow noopener">Read source ↗</a></span></li><li id="s5"><span><b>Guinness World Records</b> · First video to receive one billion views; record date: December 21, 2012. <a href="https://www.guinnessworldrecords.com/world-records/107048-first-video-to-receive-one-billion-views" rel="nofollow noopener">Read source ↗</a></span></li><li id="s6"><span><b>YouTube Official Blog</b> · Matt Leske, “Meet YouTube Red, the ultimate YouTube experience”, October 21, 2015. <a href="https://blog.youtube/news-and-events/red/" rel="nofollow noopener">Read source ↗</a></span></li><li id="s7"><span><b>YouTube Official Blog</b> · Introducing YouTube Premium, May 17, 2018. <a href="https://blog.youtube/news-and-events/introducing-youtube-premium/" rel="nofollow noopener">Read source ↗</a></span></li><li id="s8"><span><b>YouTube Official Blog</b> · A new YouTube look that works for you, August 29, 2017. <a href="https://blog.youtube/news-and-events/a-new-youtube-look-that-works-for-you/" rel="nofollow noopener">Read source ↗</a></span></li><li id="s9"><span><b>BleepingComputer</b> · YouTube stops recommending videos when signed out of Google, March 10, 2024. <a href="https://www.bleepingcomputer.com/news/google/youtube-stops-recommending-videos-when-signed-out-of-google/" rel="nofollow noopener">Read source ↗</a></span></li><li id="s10"><span><b>YouTube press timeline (archived by UNT)</b> · April 2005: first video uploaded; the archived watch page supplies April 23. <a href="https://webarchive.library.unt.edu/web/20121018080344mp_/http://www.youtube.com/t/press_timeline" rel="nofollow noopener">Read source ↗</a></span></li></ol></section><section class="how w98" id="how-this-was-made"><div class="tb"><span class="t">How this rewind was made</span></div><div class="body"><p>We selected one homepage capture per year from 2005 to 2026, plus the December 2012 homepage and four watch-page captures. First-screen previews open full-page stills, capped at 2,700 CSS pixels, with a link to the original Wayback capture. The browser frames are illustrations of the eras.</p><p>Archive replays can lose images, leave players inactive or render only part of a feed; the 2014 to 2016 stills have grey thumbnail rows. Hidden dialogs in the HTML are not treated as visible. Captures can vary by language, country and login state. We hide the Wayback toolbar and some replay notices.</p><p>PageRewind is independent and is not affiliated with YouTube or Google. Screenshots and trademarks appear for historical commentary; archived pages are provided by the Internet Archive.</p></div></section></article>
+<aside class="story-navigation" aria-label="Article navigation">
+<div class="story-index w98" id="storyIndex">
+  <div class="tb"><span class="story-book" aria-hidden="true">▤</span><span class="t" id="storyIndexTitle">Contents</span><button class="btn98 story-index-close" type="button" aria-label="Close contents">×</button></div>
+  <nav class="story-index-body" aria-label="Story contents">
+    <div class="story-extras"><p class="story-index-label">Also in this rewind</p><ul><li><a href="#quick-facts"><span>Quick facts</span></a></li><li><a href="#logo-evolution"><span>Logo evolution</span></a></li><li><a href="#then-and-now"><span>Then ↔ Now</span></a></li><li><a href="#watch-video"><span>Watch the video</span></a></li><li><a href="#sources"><span>Sources</span></a></li><li><a href="#how-this-was-made"><span>How this was made</span></a></li><li><a href="#related-stories"><span>Related stories</span></a></li></ul></div>
+    <details class="story-chapters" open><summary>Chapters <span class="story-chapter-count">(9)</span></summary><ol><li><a href="#machine"><span>Rewind Machine</span></a></li><li><a href="#chapter-2005" class="story-chapter-link"><span class="story-period">2005</span><span>Before the list, a form</span></a></li><li><a href="#chapter-2006" class="story-chapter-link"><span class="story-period">2006</span><span>A list with people around it</span></a></li><li><a href="#chapter-2007" class="story-chapter-link"><span class="story-period">2007 – 2008</span><span>Picked by the YouTube editors</span></a></li><li><a href="#chapter-2009" class="story-chapter-link"><span class="story-period">2009 – 2011</span><span>The list breaks into boxes</span></a></li><li><a href="#chapter-2012" class="story-chapter-link"><span class="story-period">2012 – 2013</span><span>Two homepages in one year</span></a></li><li><a href="#chapter-2014" class="story-chapter-link"><span class="story-period">2014 – 2016</span><span>A shelf for everything</span></a></li><li><a href="#chapter-2017" class="story-chapter-link"><span class="story-period">2017 – 2020</span><span>The logo moves; the shelves persist</span></a></li><li><a href="#chapter-2021" class="story-chapter-link"><span class="story-period">2021 – 2023</span><span>Big tiles, then tall ones</span></a></li><li><a href="#chapter-2024" class="story-chapter-link"><span class="story-period">2024 – 2026</span><span>The homepage asks you to search</span></a></li></ol></details>
+  </nav>
+  <div class="story-index-foot"><button class="btn98" type="button" data-story-top>↑ Back to top</button></div>
+</div></aside></div><aside class="redesign-related"><h2>More about YouTube, by the numbers</h2><ul><li><a href="/youtube/hours-uploaded-per-minute">How many hours of video are uploaded to YouTube every minute? ▸</a></li><li><a href="/youtube/most-subscribed-channel-history">Who was #1 on YouTube before MrBeast? ▸</a></li></ul></aside><section class="related-stories" id="related-stories"><h2>More from Video &amp; music</h2><ul><li><a href="/spotify"><img src="/img/spotify/cover.jpg" alt="Spotify homepage captures" width="1200" height="630" loading="lazy">Spotify homepage history</a><p>2006–2026</p></li><li><a href="/lastfm"><img src="/img/lastfm/cover.jpg" alt="Last.fm homepage captures" width="1200" height="630" loading="lazy">Last.fm homepage history</a><p>2003–2026</p></li><li><a href="/hulu"><img src="/img/hulu/cover.jpg" alt="Hulu homepage captures" width="1200" height="630" loading="lazy">Hulu homepage history</a><p>2008–2026</p></li></ul></section><nav class="share-links" aria-label="Share this story"><span>Share:</span>
+<a href="https://twitter.com/intent/tweet?url=https%3A%2F%2Fwww.pagerewind.com%2Fyoutube&amp;text=YouTube%20homepage%20history" target="_blank" rel="noopener">X</a>
+<a href="https://www.reddit.com/submit?url=https%3A%2F%2Fwww.pagerewind.com%2Fyoutube&amp;title=YouTube%20homepage%20history" target="_blank" rel="noopener">Reddit</a>
+<a href="https://bsky.app/intent/compose?text=YouTube%20homepage%20history%20https%3A%2F%2Fwww.pagerewind.com%2Fyoutube" target="_blank" rel="noopener">Bluesky</a>
+<button class="btn98" type="button" data-copy-url="https://www.pagerewind.com/youtube">Copy link</button></nav>
+<script>document.querySelectorAll('[data-copy-url]').forEach(b => b.onclick = () => {
+const t = b.dataset.copyUrl; (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { b.textContent = 'Copied ✓'; }, () => prompt('Copy this link:', t)); });</script><footer class="bar site-footer">
+<a class="btn98" href="/"><b>◀◀ PageRewind</b></a>
+<nav aria-label="Footer"><a href="/#all-stories">Stories</a><a href="/redesigns">Redesigns</a><a href="/#years">Years</a><a href="/guess">Game</a><a href="/logos">Logos</a><a href="/about">About</a><a href="/feed.xml">RSS</a><a href="https://www.youtube.com/@pagerewind">YouTube</a><a href="/privacy">Privacy</a></nav>
+<span class="grow">Captures: <a href="https://web.archive.org">Internet Archive Wayback Machine</a>. Independent; not affiliated with any company shown.</span>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<dialog class="lb" id="lb" aria-label="Archived page">
+  <div class="w98">
+    <div class="tb"><span class="ico" aria-hidden="true"></span><span class="t" id="lbTitle"></span>
+      <span class="bts"><button class="bx" id="lbPrev" aria-label="Previous year">◀</button><button class="bx" id="lbNext" aria-label="Next year">▶</button><button class="bx" id="lbClose" aria-label="Close">×</button></span></div>
+    <div class="view" id="lbView"><img id="lbImg" alt="Captured portion of the youtube.com homepage"></div>
+    <div class="foot"><span class="grow" id="lbCap"></span>
+      <a class="btn98" id="lbWb" target="_blank" rel="nofollow noopener">Open on the Wayback Machine ↗</a>
+      <button class="btn98" id="lbGo">Go to this year in the story</button></div>
+  </div>
+</dialog>
+
+<script>
+// One record per capture (from shots.json). Captions are what the page shows that year.
+const CAPS = [[2005, "20050428014715", "http://www.youtube.com/", "A login box and “I’m a Male seeking Everyone between 18 and 45”; the Flash player is blank in this replay."], [2006, "20060303064630", "http://www.youtube.com/", "“Today’s Featured Videos”: a vertical list, star ratings, recent tags and a member sidebar."], [2007, "20070301121206", "http://www.youtube.com/", "“Featured Videos selected by: YouTube Editors”, with Director Videos above and account links on the right."], [2008, "20080616010459", "http://www.youtube.com/", "“Promoted Videos” above a featured list that includes “Fred on Father’s Day”."], [2009, "20091130203414", "http://www.youtube.com/", "Bordered boxes: “Videos Being Watched Now”, “Featured Videos” and “Most Popular”."], [2010, "20101031224351", "http://www.youtube.com/", "A Halloween ghost logo and an empty “Recommended for You” pitch above the category tiles."], [2011, "20110615225557", "http://www.youtube.com/", "Category blocks fill the center; sections labeled “Trends” and “Featured” remain in the right column."], [2012, "20120229235045", "http://www.youtube.com/", "A grey canvas, dark channel guide and “Sign in to add channels to your homepage”."], [2013, "20130214235713", "http://www.youtube.com/", "A white guide, “Popular on YouTube” and Harlem Shake videos in the first rows."], [2014, "20140915115914", "http://www.youtube.com/", "Horizontal category shelves and red Subscribe buttons; many thumbnails did not render."], [2015, "20151201115506", "http://www.youtube.com/", "A dense stack of channel and category shelves; Ad Solutions and ABC News include grey thumbnail rows in this replay."], [2016, "20160615235726", "http://www.youtube.com/", "“Popular Right Now”, a feedback question and YouTube Red in the guide; the Britain’s Got Talent shelf retains a grey thumbnail row."], [2017, "20170616000050", "http://www.youtube.com/", "“Trending” heads the rows; this June capture still has the logo from before the August redesign."], [2018, "20180616000723", "http://www.youtube.com/", "A red play icon before the wordmark; compact thumbnails in horizontal shelves."], [2019, "20190615235911", "http://www.youtube.com/", "“Trending” and channel shelves continue in the older, compact homepage layout."], [2020, "20200616000251", "http://www.youtube.com/", "Compact rows, a “COVID-19 news” shelf and category shelves farther down the page."], [2021, "20210616005552", "http://www.youtube.com/", "Larger video tiles, topic chips and MrBeast’s “Make THIS Shot, Win $300,000”."], [2022, "20220616000024", "http://www.youtube.com/", "A large tile grid and a YouTube Music banner: “RELEASED this week!”"], [2023, "20230901120000", "http://www.youtube.com/", "A grid interrupted by a Shorts shelf of tall vertical cards."], [2024, "20240310120004", "http://www.youtube.com/", "A YouTube TV advert above “Try searching to get started”; no video recommendations."], [2025, "20250615122910", "http://www.youtube.com/", "The search invitation remains; the large video feed is empty in this capture."], [2026, "20260415120057", "http://www.youtube.com/", "The same search invitation, with Shorts, subscriptions and YouTube services in the left guide."]];
+const LABELS = {"2005": "a form", "2006": "featured", "2007": "editors", "2008": "Fred", "2009": "boxes", "2010": "for you", "2012": "the guide", "2014": "shelves", "2017": "Trending", "2021": "big tiles", "2023": "Shorts", "2024": "search", "2026": "empty feed"};
+const TITLES = {"2005": "YouTube - Broadcast Yourself.", "2006": "YouTube - Broadcast Yourself.", "2007": "YouTube - Broadcast Yourself.", "2008": "YouTube - Broadcast Yourself.", "2009": "YouTube - Broadcast Yourself.", "2010": "YouTube - Broadcast Yourself.", "2011": "YouTube - Broadcast Yourself.", "2012": "YouTube - Broadcast Yourself.", "2013": "YouTube", "2014": "YouTube", "2015": "YouTube", "2016": "YouTube", "2017": "YouTube", "2018": "YouTube", "2019": "YouTube", "2020": "YouTube", "2021": "YouTube", "2022": "YouTube", "2023": "YouTube", "2024": "YouTube", "2025": "YouTube", "2026": "YouTube"};
+const CHAPTERS = new Set([...document.querySelectorAll('[data-chapter]')].map(s => +s.dataset.chapter));
+const byYear = Object.fromEntries(CAPS.map(([y, ts, url, cap]) => [y, { y, ts, url, cap }]));
+const era = y => y <= 2000 ? 'netscape' : y <= 2006 ? 'ie6' : y <= 2009 ? 'firefox' : y <= 2019 ? 'chrome' : 'modern';
+const fmt = ts => new Date(Date.UTC(+ts.slice(0,4), +ts.slice(4,6)-1, +ts.slice(6,8))).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const wb = c => `https://web.archive.org/web/${c.ts}/${c.url}`;
+const host = u => u.replace(/^https?:\/\//,'').replace(/\/$/,'');
+
+function chrome(e, c) {
+  const u = `<span class="url">${c.url}</span>`;
+  const t = TITLES[c.y];
+  if (e === 'netscape') return `<div class="chrome"><div class="tb"><span class="t">Netscape – [${t}]</span><span class="bts"><span class="bx">_</span><span class="bx">□</span><span class="bx">×</span></span></div><div class="row">Location: ${u}</div></div>`;
+  if (e === 'ie6') return `<div class="chrome"><div class="tb"><span class="t">${t} – Microsoft Internet Explorer</span><span class="bts"><span class="bx"></span><span class="bx"></span><span class="bx">×</span></span></div><div class="row">Address ${u}<span class="go">Go</span></div></div>`;
+  if (e === 'firefox') return `<div class="chrome"><span class="nav">◀</span><span class="nav" style="width:20px;height:20px">▶</span>${u}</div>`;
+  if (e === 'chrome') return `<div class="chrome"><div class="tab">${t}</div><div class="row">← → ⟳ ${u}</div></div>`;
+  return `<div class="chrome"><div class="top"><span class="dots"><i></i><i></i><i></i></span><div class="tab">${t}</div></div><div class="row">← → ⟳ <span class="url">${host(c.url)}</span></div></div>`;
+}
+
+// fill every <figure data-year> with its capture in the era's browser
+document.querySelectorAll('figure[data-year]').forEach(f => {
+  const c = byYear[f.dataset.year], e = era(c.y), small = !f.classList.contains('cap');
+  f.innerHTML = `<button class="bw e-${e}" data-open="${c.y}">
+      ${small ? '' : chrome(e, c)}
+      <img class="shot" src="/youtube/img/${c.y}.webp" loading="lazy" width="960" height="600" alt="YouTube homepage, ${fmt(c.ts)}" srcset="/youtube/img/${c.y}-480.webp 480w, /youtube/img/${c.y}.webp 960w" sizes="(max-width: 760px) calc(100vw - 40px), 720px">
+      <span class="zoomtag">⤢ Full page</span></button>
+    <figcaption><b>${window.YP && YP.has(c.y) ? `<a href="/${c.y}" title="Every homepage from ${c.y}">${c.y}</a>` : c.y}</b><span>${small ? '' : c.cap + ' '}<a href="${wb(c)}" rel="nofollow noopener" target="_blank">${fmt(c.ts)} ↗</a></span></figcaption>`;
+});
+
+// ---- timeline rail ----
+const yearsEl = document.getElementById('years');
+yearsEl.innerHTML = CAPS.map(([y]) => `<li><a href="#y${y}" data-y="${y}" class="${CHAPTERS.has(y) ? 'chap' : ''}">${y}<span class="lab">${LABELS[y] ?? ''}</span></a></li>`).join('');
+const links = [...yearsEl.querySelectorAll('a')];
+const targets = CAPS.map(([y]) => document.getElementById('y' + y));
+
+// odometer: four reels, like the rolling year in the videos
+const odo = document.getElementById('odo');
+odo.innerHTML = [0,1,2,3].map(() => `<span class="d"><span>${[...'0123456789'].map(n => `<i>${n}</i>`).join('')}</span></span>`).join('');
+const reels = [...odo.querySelectorAll('.d>span')];
+const setOdo = y => String(y).split('').forEach((n, i) => reels[i].style.transform = `translateY(-${n * 10}%)`);
+
+let current = null;
+function update() {
+  const line = window.innerHeight * 0.42;
+  let idx = 0;
+  targets.forEach((t, i) => { if (t.getBoundingClientRect().top < line) idx = i; });
+  // before the first capture is reached, still show 1999
+  const y = CAPS[idx][0];
+  if (y === current) return;
+  current = y;
+  links.forEach((a, i) => { a.classList.toggle('on', i === idx); a.classList.toggle('read', i < idx); });
+  setOdo(y);
+  document.getElementById('clock').textContent = y;
+  document.getElementById('pos').textContent = `${idx + 1}/${CAPS.length}`;
+  const a = links[idx].parentElement, box = yearsEl;
+  // keep the active year visible inside the rail (vertical on desktop, horizontal on mobile)
+  if (box.scrollHeight > box.clientHeight + 2) box.scrollTop = a.offsetTop - box.clientHeight / 2 + a.offsetHeight / 2;
+  if (box.scrollWidth > box.clientWidth + 2) box.scrollLeft = a.offsetLeft - box.clientWidth / 2 + a.offsetWidth / 2;
+}
+let ticking = false;
+addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { ticking = false; update(); }); } }, { passive: true });
+addEventListener('resize', update);
+update();
+
+// ---- lightbox: the whole archived page, scrollable, prev/next between years ----
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'), lbView = document.getElementById('lbView');
+const AUX = {"w2006": {"y": 2006, "ts": "20061208083125", "url": "http://www.youtube.com/watch?v=jNQXAC9IVRw", "cap": "Me at the zoo watch page · December 8, 2006 · 49,345 views in the still.", "key": "w2006"}, "w2010": {"y": 2010, "ts": "20100307020625", "url": "http://www.youtube.com/watch?v=jNQXAC9IVRw", "cap": "Me at the zoo watch page · March 7, 2010 · 1,782,314 views in the still.", "key": "w2010"}, "y2012b": {"y": 2012, "ts": "20121210235510", "url": "http://www.youtube.com/", "cap": "December 10, 2012 homepage · Farmer Style (Gangnam Style Parody): 6,858,881 views in this still.", "key": "y2012b"}, "w2020": {"y": 2020, "ts": "20200101053129", "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "cap": "Me at the zoo watch page · January 1, 2020 · 82,213,668 views in the still.", "key": "w2020"}, "w2026": {"y": 2026, "ts": "20260101023703", "url": "https://www.youtube.com/watch?v=jNQXAC9IVRw", "cap": "Me at the zoo watch page · January 1, 2026 · 378M on the page; 378,492,776 in its data.", "key": "w2026"}};
+let lbYear = null;
+function openLb(y) {
+  const c = byYear[y] || AUX[y]; lbYear = y;
+  lbImg.src = `/youtube/img/full/${y}.webp`; lbImg.alt = `${String(y).startsWith('w') ? 'YouTube watch page: Me at the zoo' : 'YouTube homepage'}, ${fmt(c.ts)} (captured page extent)`;
+  document.getElementById('lbTitle').textContent = `${host(c.url)} – ${fmt(c.ts)} – Wayback Machine`;
+  document.getElementById('lbCap').textContent = `${c.y} · ${c.cap}`;
+  document.getElementById('lbWb').href = wb(c);
+  document.getElementById('lbGo').dataset.target = 'y' + c.y;
+  document.getElementById('lbPrev').disabled = !!AUX[y];
+  document.getElementById('lbNext').disabled = !!AUX[y];
+  lbView.scrollTop = 0;
+  if (!lb.open) lb.showModal();
+}
+const step = d => { const i = CAPS.findIndex(c => c[0] === lbYear) + d; if (CAPS[i]) openLb(CAPS[i][0]); };
+document.addEventListener('click', e => { const b = e.target.closest('[data-open]'); if (b) openLb(+b.dataset.open); const a = e.target.closest('[data-aux]'); if (a) openLb(a.dataset.aux); });
+document.getElementById('lbClose').onclick = () => lb.close();
+document.getElementById('lbPrev').onclick = () => step(-1);
+document.getElementById('lbNext').onclick = () => step(1);
+document.getElementById('lbGo').onclick = () => { lb.close(); document.getElementById(document.getElementById('lbGo').dataset.target).scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
+lb.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') step(-1); if (e.key === 'ArrowRight') step(1); });
+
+// ---- Compare the two dated homepages ----
+const vs = document.querySelector('#vs .frame'), range = vs.querySelector('input');
+range.addEventListener('input', () => vs.style.setProperty('--x', range.value + '%'));
+
+// ---- rewind machine: scrub every capture; the status bar links to that year in the story ----
+(() => {
+  const M = document.getElementById('machine'); if (!M) return;
+  const $m = s => M.querySelector(s), reduceM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i = Math.max(0, CAPS.findIndex(c => c[0] === 0)), front = $m('.ma'), back = $m('.mb'), t = null, loaded = false;
+  $m('.modo').innerHTML = [0,1,2,3].map(() => `<span class="d"><span>${[...'0123456789'].map(n => `<i>${n}</i>`).join('')}</span></span>`).join('');
+  const reels = [...M.querySelectorAll('.modo .d>span')];
+  const range = $m('input'); range.max = CAPS.length - 1;
+  $m('.ends').innerHTML = `<span>${CAPS[0][0]}</span><span>${CAPS.at(-1)[0]}</span>`;
+  const preload = () => { if (loaded) return; loaded = true; CAPS.forEach(([y]) => { const im = new Image(); im.src = `/youtube/img/${y}.webp`; }); };
+  new IntersectionObserver((es, o) => { if (es.some(e => e.isIntersecting)) { preload(); o.disconnect(); } }, { rootMargin: '300px' }).observe(M);
+  function show(n) {
+    i = n; const [y, ts, url, cap] = CAPS[n];
+    back.src = `/youtube/img/${y}.webp`; back.alt = `Homepage, ${y}`;
+    back.onload = () => { back.style.opacity = 1; front.style.opacity = 0; [front, back] = [back, front]; };
+    range.value = n; String(y).split('').forEach((d, k) => reels[k].style.transform = `translateY(-${d * 10}%)`);
+    $m('.yearbig').textContent = y; $m('.url').textContent = url;
+    $m('.mcap').textContent = `${y} · ${cap}`;
+    const go = $m('.mgo'); go.href = `#y${y}`; go.textContent = `Read about ${y} ▸`;
+  }
+  const stop = () => { clearInterval(t); t = null; M.classList.remove('rewinding'); };
+  function run(dir) {
+    stop(); preload(); if (reduceM) return show(dir < 0 ? 0 : CAPS.length - 1);
+    M.classList.toggle('rewinding', dir < 0);
+    if ((dir < 0 && i === 0) || (dir > 0 && i === CAPS.length - 1)) show(dir < 0 ? CAPS.length - 1 : 0);
+    t = setInterval(() => { const n = i + dir; if (n < 0 || n >= CAPS.length) return stop(); show(n); }, dir < 0 ? 110 : 650);
+  }
+  range.addEventListener('input', e => { stop(); preload(); show(+e.target.value); });
+  $m('.mrew').onclick = () => run(-1);
+  $m('.mplay').onclick = () => run(1);
+  $m('.mscreen').onclick = () => openLb(CAPS[i][0]);
+  show(i);
+})();
+</script>
+<script>
+(() => {
+  const scr = document.querySelector(".machine .mscreen"), under = scr && scr.querySelector(".mb");
+  if (!under) return;
+  const state = () => { try { return (() => { const y = document.querySelector('.machine .mscreen .yearbig').textContent.trim();
+    const k = CAPS.findIndex(c => String(c[0]) === y), u = c => '/youtube/img/full/' + c[0] + '.webp';
+    return { key: '/' + y, full: y ? '/youtube/img/full/' + y + '.webp' : '', near: [CAPS[k - 1], CAPS[k + 1]].filter(Boolean).map(u) }; })(); } catch (e) { return null; } };
+  const box = document.createElement('div'), im = new Image(), hint = document.createElement('span');
+  box.className = 'mscroll'; box.tabIndex = 0; box.setAttribute('role', 'region'); box.setAttribute('aria-label', 'Homepage capture; scroll through the captured portion');
+  im.alt = ''; box.append(im); hint.className = 'mhint'; hint.textContent = 'Scroll the page \u2193';
+  under.after(box); scr.append(hint);
+  let want = '', timer = 0, scrolled = false, active = false;
+  // Keep the first visit light. Full-page stills are requested once the reader uses the machine.
+  const activate = () => { if (active) return; active = true; want = ''; check(); };
+  scr.closest('.machine').addEventListener('pointerenter', activate, { once: true });
+  scr.closest('.machine').addEventListener('pointerdown', activate, { once: true });
+  scr.closest('.machine').addEventListener('focusin', activate, { once: true });
+  box.addEventListener('scroll', () => {
+    if (!box.classList.contains('on')) return;
+    if (box.scrollTop > 20 && !scrolled) { scrolled = true; hint.classList.remove('on'); }
+  }, { passive: true });
+  const fetchFull = url => { const n = new Image(); n.src = url; return n; };
+  function settle(st) {
+    const n = fetchFull(st.full);
+    (n.decode ? n.decode() : Promise.resolve()).then(() => {
+      if (want !== st.key) return;
+      im.src = n.src; im.alt = 'Captured portion of the homepage';
+      box.scrollTop = 0; box.classList.add('on');
+      hint.classList.toggle('on', !scrolled && box.scrollHeight > box.clientHeight + 40);
+    }).catch(() => {});             // no full still (or it failed): the first screen stays
+  }
+  // the first-screen layer crossfades on every step of ◀◀ / ▶ (110 / 650 ms); the full page comes in once the year has
+  // been on screen for 700 ms, so playback stays a flip-book and the reader can scroll whenever it stops
+  function check() {
+    const st = state(); if (!st || st.key === want) return;
+    const first = !want;
+    box.scrollTop = 0; scrolled = false;
+    want = st.key; box.classList.remove('on'); hint.classList.remove('on'); clearTimeout(timer);
+    if (active && st.full) timer = setTimeout(() => settle(st), first ? 0 : 700);
+  }
+  const mo = new MutationObserver(check);
+  [".machine .mscreen .yearbig"].forEach(sel => { const el = document.querySelector(sel);
+    if (el) mo.observe(el, { childList: true, characterData: true, subtree: true, attributes: true }); });
+  check();
+})();
+</script>
+<dialog class="story-contents" id="storyContents" aria-labelledby="storyIndexTitle"></dialog>
+<div class="story-tools" aria-label="Reading controls"><button class="btn98" id="storyContentsToggle" type="button" aria-haspopup="dialog" aria-controls="storyContents" aria-expanded="false"><span aria-hidden="true">▤</span> Contents</button><button class="btn98" type="button" data-story-top data-floating-top hidden>↑ Top</button></div>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "8b8c1913e8c44c05a06e5c6d9405514f", "spa": false}'></script>
+</body>
+</html>

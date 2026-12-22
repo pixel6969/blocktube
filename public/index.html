@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=1000">
+  <title>BlockTube - Broadcast Yourself.</title>
+  <meta name="description" content="Share your videos with friends, family, and the world">
+  <meta name="keywords" content="video, sharing, camera phone, video phone, free, upload">
+  <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="assets/favicon.ico" type="image/x-icon">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="en_US is-english">
+<div id="baseDiv">
+  <a id="home" name="home"></a>
+
+  <div id="masthead">
+    <a href="#home" class="logo" aria-label="BlockTube home"><img src="assets/pixel.gif" alt=""></a>
+
+    <div id="non-logo-masthead">
+      <div id="top-margin-links-wrapper">
+        <div id="lang-locale-picker-links-wrapper">
+          <img class="slogan" src="assets/pixel.gif" alt="">
+          <span class="util-item first with-flag"><a href="#worldwide" class="hLink" data-placeholder="The country picker">Worldwide</a></span>
+          <span class="util-item"><a href="#english" class="hLink" data-placeholder="The language picker">English</a></span>
+        </div>
+
+        <div class="user-info">
+          <div id="util-links" class="normal-utility-links">
+            <span class="util-item first"><b><a class="hLink" href="#signup" data-placeholder="Sign up">Sign Up</a></b></span>
+            <span class="util-item"><a class="hLink" href="#quicklist" data-placeholder="QuickList">QuickList</a> (<span id="quicklist-utility">0</span>)</span>
+            <span class="util-item"><a class="hLink" href="#help" data-placeholder="Help">Help</a></span>
+            <span class="util-item"><a class="hLink" href="#signin" data-placeholder="Sign in">Sign In</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bar">
+      <div id="upload-wrapper">
+        <span id="upload-button" class="action-button">
+          <a href="#upload" data-placeholder="upload">
+            <span class="action-button-leftcap"></span>
+            <span class="action-button-text">Upload</span>
+          </a>
+          <span class="action-button-dropcap" role="button" tabindex="0" aria-label="Upload options" aria-haspopup="true">
+            <img src="assets/pixel.gif" alt="">
+            <span id="upload-menu" class="action-button-menu">
+              <a href="#upload-file" data-placeholder="upload">Video File</a>
+              <a href="#quick-capture" data-placeholder="upload">Quick Capture</a>
+            </span>
+          </span>
+        </span>
+      </div>
+
+      <form autocomplete="off" class="search-form" action="#" method="get" name="searchForm" role="search">
+        <div class="search-wrapper">
+          <input id="masthead-search-term" class="search-term" name="search_query" type="text" tabindex="1" value="" maxlength="128" aria-label="Search videos">
+          <div id="masthead-search-container">
+            <a href="#" class="search-button" role="button" aria-label="Search">
+              <span class="search-left-cap"></span>
+              <span class="search-button-text">Search</span>
+              <span class="search-right-cap"></span>
+            </a>
+          </div>
+        </div>
+      </form>
+
+      <a class="nav-item" id="home-link" href="#home">Home</a>
+      <a class="nav-item" href="#videos" data-placeholder="Videos">Videos</a>
+      <a class="nav-item" href="#channels" data-placeholder="Channels">Channels</a>
+      <a class="nav-item" href="#community" data-placeholder="Community">Community</a>
+    </div>
+
+    <div class="clear"></div>
+  </div>
+
+  <div id="site-notice" class="site-notice" role="status" aria-live="polite" hidden>
+    <a href="#close" id="site-notice-close" class="notice-close">Close</a>
+    <span id="site-notice-text"></span>
+  </div>
+
+  <div id="homepage-main-content">
+    <section class="watched-now" aria-label="Videos being watched right now">
+      <h2>Videos being watched right now...</h2>
+      <div class="watched-track">
+        <div class="watched-item">
+          <a href="#watch" data-placeholder="video" aria-label="title">
+            <img src="assets/thumbnail.svg" alt="thumbnail" width="94" height="70">
+            <span class="watched-item-title">title</span>
+          </a>
+        </div>
+        <div class="watched-item">
+          <a href="#watch" data-placeholder="video" aria-label="title">
+            <img src="assets/thumbnail.svg" alt="thumbnail" width="94" height="70">
+            <span class="watched-item-title">title</span>
+          </a>
+        </div>
+        <div class="watched-item">
+          <a href="#watch" data-placeholder="video" aria-label="title">
+            <img src="assets/thumbnail.svg" alt="thumbnail" width="94" height="70">
+            <span class="watched-item-title">title</span>
+          </a>
+        </div>
+        <div class="watched-item">
+          <a href="#watch" data-placeholder="video" aria-label="title">
+            <img src="assets/thumbnail.svg" alt="thumbnail" width="94" height="70">
+            <span class="watched-item-title">title</span>
+          </a>
+        </div>
+        <div class="watched-item">
+          <a href="#watch" data-placeholder="video" aria-label="title">
+            <img src="assets/thumbnail.svg" alt="thumbnail" width="94" height="70">
+            <span class="watched-item-title">title</span>
+          </a>
+        </div>
+        <div class="clear"></div>
+      </div>
+    </section>
+
+    <section class="homepage-content-block sponsored-videos-block" aria-labelledby="promoted-heading">
+      <div class="homepage-block-heading homepage-block-heading-gray" id="promoted-heading">Promoted Videos</div>
+      <div>
+        <div class="homepage-sponsored-video">
+          <div class="videoIconWrapperOuter">
+            <div class="videoIconWrapperInner">
+              <div class="vstill"><a href="#watch" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div>
+            </div>
+          </div>
+          <div class="vtitle smallText"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+          <div class="vfacets"><a href="#user" class="dg" data-placeholder="channel">user</a></div>
+        </div>
+        <div class="homepage-sponsored-video">
+          <div class="videoIconWrapperOuter">
+            <div class="videoIconWrapperInner">
+              <div class="vstill"><a href="#watch" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div>
+            </div>
+          </div>
+          <div class="vtitle smallText"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+          <div class="vfacets"><a href="#user" class="dg" data-placeholder="channel">user</a></div>
+        </div>
+        <div class="homepage-sponsored-video">
+          <div class="videoIconWrapperOuter">
+            <div class="videoIconWrapperInner">
+              <div class="vstill"><a href="#watch" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div>
+            </div>
+          </div>
+          <div class="vtitle smallText"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+          <div class="vfacets"><a href="#user" class="dg" data-placeholder="channel">user</a></div>
+        </div>
+        <div class="homepage-sponsored-video">
+          <div class="videoIconWrapperOuter">
+            <div class="videoIconWrapperInner">
+              <div class="vstill"><a href="#watch" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div>
+            </div>
+          </div>
+          <div class="vtitle smallText"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+          <div class="vfacets"><a href="#user" class="dg" data-placeholder="channel">user</a></div>
+        </div>
+        <div class="spacer-sm"></div>
+      </div>
+    </section>
+
+    <div id="homepage-featured-heading">
+      <div id="homepage-featured-more-top"><a class="see-more-link" id="hpVideoListMoreLink" href="#browse-featured" data-placeholder="Browse">See More Featured Videos</a></div>
+      <h1 id="hpVideoListHead">Featured Videos</h1>
+    </div>
+
+    <div id="homepage-featured-tabs">
+      <a href="#top-favorited" class="tab-link" data-tab="topFavorites">Top Favorited</a>
+      <a href="#most-discussed" class="tab-link" data-tab="mostDiscussed">Most Discussed</a>
+      <a href="#most-viewed" class="tab-link" data-tab="mostViewed">Most Viewed</a>
+      <a href="#featured" class="tab-link first hilite" data-tab="featured" aria-current="true">Featured</a>
+      <div class="clear"></div>
+    </div>
+
+    <div id="homepage-editor-container">
+      <div id="homepage-editor-img"><span class="editor-avatar">user</span></div>
+      <div id="homepage-editor-info">
+        <div id="homepage-editor-head">Featured Videos selected by:<br><b><a href="#user" data-placeholder="channel">user</a></b></div>
+      </div>
+    </div>
+    <div class="clear"></div>
+
+    <div id="homepage-video-list" class="list-view" data-list="featured">
+      <div id="hpFeatured">
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+        <div class="video-entry">
+          <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
+          <div class="video-main-content">
+            <div class="video-title">
+              <div class="video-short-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+              <div class="video-long-title"><a href="#watch" data-placeholder="video" title="title">title</a></div>
+            </div>
+            <div class="video-description">description</div>
+            <div class="video-facets">
+              <span class="video-rating-list"><div><img class="ratingVS ratingVS-5.0" alt="5.0" src="assets/pixel.gif" width="60" height="14"></div></span>
+              <span class="video-view-count">0 views</span>
+              <span class="video-username"><a class="hLink" href="#user" data-placeholder="channel">user</a></span>
+            </div>
+          </div>
+          <div class="video-clear-list-left"></div>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="homepage-featured-more-bottom">
+      <div class="floatR"><a class="see-more-link" href="#browse-featured" data-placeholder="Browse">See More Featured Videos</a></div>
+      <div class="clear"></div>
+    </div>
+  </div>
+
+  <div id="homepage-side-content">
+    <div id="ad_creative_1" class="ad-div homepage-side-block">
+      <div class="alignC xsmallText grayText padT3">Advertisement</div>
+    </div>
+
+    <div class="homepage-content-block">
+      <div class="signInBoxBorder">
+        <div class="signInBoxContent">
+          <strong>Want to personalize this homepage?</strong><br>
+          <a href="#signup" data-placeholder="Sign up"><strong>Sign up for a YouTube Account</strong></a>
+          <div class="homepage-border-dotted"></div>
+          <span class="smgrayText"><a href="#google-signin" data-placeholder="Google Account sign in">Sign in with your Google Account!</a></span>
+          <a href="#login-help" class="gaia-help" data-placeholder="Login help" aria-label="Login help"><img src="assets/pixel.gif" alt="" width="16" height="16"></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-empty-gap" aria-hidden="true"></div>
+
+    <div class="homepage-side-block" id="homepage-whats-new-block">
+      <div class="homepage-yellow-block">
+        <div class="homepage-block-heading whats-new-heading">What's New</div>
+
+        <div class="homepage-whatsnew-entry">
+          <div class="homepage-whatsnew-image"><a href="#greetings" data-placeholder="YouTube Greeting Cards" aria-label="YouTube Greeting Cards"><img src="assets/icon-greeting.gif" width="30" height="37" alt=""></a></div>
+          <div class="homepage-whatsnew-desc"><a href="#greetings" data-placeholder="YouTube Greeting Cards"><b>YouTube Greeting Cards</b></a><br>Send video greeting cards to your friends and family</div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="homepage-whatsnew-entry">
+          <div class="homepage-whatsnew-image"><a href="#captions" data-placeholder="Captions and Subtitles" aria-label="Captions and Subtitles"><img src="assets/icon-captions.gif" width="30" height="37" alt=""></a></div>
+          <div class="homepage-whatsnew-desc"><a href="#captions" data-placeholder="Captions and Subtitles"><b>Captions and Subtitles</b></a><br>Add multi-track captions and subtitles to your videos</div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="homepage-whatsnew-entry">
+          <div class="homepage-whatsnew-image"><a href="#annotations" data-placeholder="Video Annotations" aria-label="Video Annotations"><img src="assets/icon-annotations.gif" width="30" height="37" alt=""></a></div>
+          <div class="homepage-whatsnew-desc"><a href="#annotations" data-placeholder="Video Annotations"><b>Video Annotations</b></a><br>Add interactive commentary and links to your videos</div>
+        </div>
+        <div class="clear"></div>
+
+        <div class="bottomBorderDotted"></div>
+        <b><a href="#blog" class="orange-link" data-placeholder="The YouTube blog">Today's Totally Awesome Guest Editors</a></b><br>
+        Today's guest editors are two popular YouTube users, who last week launched the "Project for Awesome," a call to all YouTube users to create videos that promote their favorite charity or cause.
+        <div class="alignR padT5">
+          <a href="#blog" class="orange-link" data-placeholder="The YouTube blog">Read more in our Blog</a>
+        </div>
+        <div class="tiny-spacer"><br></div>
+      </div><img class="homepage-yellow-block-bot" src="assets/pixel.gif" alt="">
+    </div>
+  </div>
+
+  <div class="clear"></div>
+
+  <div id="footer">
+    <div class="search">
+      <table width="100%" cellspacing="0" cellpadding="0">
+        <tr>
+          <td>
+            <div id="igoogle-footer">
+              <a href="#igoogle" data-placeholder="Add to iGoogle"><img src="assets/pixel.gif" alt=""><span class="hLink">Add to iGoogle</span></a>
+            </div>
+          </td>
+          <td>
+            <form autocomplete="off" class="search-form" action="#" method="get" id="footer-search-form" role="search">
+              <div class="search-wrapper">
+                <input id="footer-search-term" class="search-term" name="search_query" type="text" value="" maxlength="128" aria-label="Search videos">
+                <div id="footer-search-container">
+                  <a href="#" class="search-button" role="button" aria-label="Search">
+                    <span class="search-left-cap"></span>
+                    <span class="search-button-text">Search</span>
+                    <span class="search-right-cap"></span>
+                  </a>
+                </div>
+              </div>
+            </form>
+          </td>
+          <td>
+            <div class="promo">
+              <a href="#symphony" data-placeholder="YouTube Symphony Orchestra" aria-label="YouTube Symphony Orchestra"><img src="assets/pixel.gif" alt=""></a><br>
+              <a href="#symphony" class="hLink smallText" data-placeholder="YouTube Symphony Orchestra">YouTube Symphony Orchestra</a>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="links">
+      <table cellpadding="0" cellspacing="0">
+        <tr>
+          <th colspan="2">Your Account</th>
+          <th class="separator" colspan="2">Help &amp; Info</th>
+          <th class="separator" colspan="2">YouTube</th>
+        </tr>
+        <tr>
+          <td><a href="#my-videos" data-placeholder="Your videos">Videos</a></td>
+          <td><a href="#inbox" data-placeholder="Your inbox">Inbox</a></td>
+          <td class="separator"><a href="#help-resources" data-placeholder="Help Resources">Help Resources</a></td>
+          <td><a href="#help-forums" data-placeholder="Community Help Forums">Community Help Forums</a></td>
+          <td class="separator"><a href="#company-info" data-placeholder="Company Info">Company Info</a></td>
+          <td><a href="#press" data-placeholder="Press">Press</a></td>
+        </tr>
+        <tr>
+          <td><a href="#my-favorites" data-placeholder="Your favorites">Favorites</a></td>
+          <td><a href="#my-subscriptions" data-placeholder="Your subscriptions">Subscriptions</a></td>
+          <td class="separator"><a href="#abuse-safety" data-placeholder="Abuse and Safety Center">Abuse and Safety Center</a></td>
+          <td><a href="#copyright" data-placeholder="Copyright Notices">Copyright Notices</a></td>
+          <td class="separator"><a href="#testtube" data-placeholder="TestTube">TestTube</a></td>
+          <td><a href="#contact" data-placeholder="Contact">Contact</a></td>
+        </tr>
+        <tr>
+          <td><a href="#my-playlists" data-placeholder="Your playlists">Playlists</a></td>
+          <td><a href="#my-account" data-placeholder="Your account">more...</a></td>
+          <td class="separator"><a href="#developer-apis" data-placeholder="Developer APIs">Developer APIs</a></td>
+          <td><a href="#community-guidelines" data-placeholder="Community Guidelines">Community Guidelines</a></td>
+          <td class="separator"><a href="#terms" data-placeholder="Terms of Use">Terms of Use</a></td>
+          <td><a href="#blog" data-placeholder="The YouTube blog">Blog</a></td>
+        </tr>
+        <tr>
+          <td colspan="2">&nbsp;</td>
+          <td class="separator"><a href="#advertising" data-placeholder="Advertising">Advertising</a></td>
+          <td><a href="#youtube-on-your-site" data-placeholder="YouTube On Your Site">YouTube On Your Site</a></td>
+          <td class="separator"><a href="#privacy" data-placeholder="Privacy Policy">Privacy Policy</a></td>
+          <td><a href="#jobs" data-placeholder="Jobs">Jobs</a></td>
+        </tr>
+        <tr>
+          <td colspan="2">&nbsp;</td>
+          <td class="separator" colspan="2"><a href="#handbook" data-placeholder="YouTube Handbook">YouTube Handbook</a></td>
+          <td class="separator" colspan="2">&nbsp;</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <div id="copyright">&copy; 2008 YouTube, LLC</div>
+
+</div>
+<script src="app.js"></script>
+</body>
+</html>
