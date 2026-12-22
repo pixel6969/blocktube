@@ -1,0 +1,543 @@
+/* BlockTube — Edit Profile / Channel Design (December 2008 settings style).
+   Square borders, grey settings panels, table-aligned labels, small system
+   fonts and compact buttons. Extends account.css for the shared form skin. */
+
+[hidden] {
+  display: none !important;
+}
+
+#profile-page {
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.profile-section-header {
+  border-bottom: 1px solid #999;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+}
+
+.profile-section-header h1 {
+  margin: 0 0 2px 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 19px;
+  line-height: 24px;
+  font-weight: bold;
+  color: #333;
+}
+
+.profile-section-subtitle {
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
+#profile-main {
+  float: left;
+  width: 715px;
+}
+
+#profile-side {
+  float: right;
+  width: 220px;
+}
+
+/* ---------- period settings tabs ---------- */
+
+.profile-tabs {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  padding: 0 0 0 8px;
+  list-style: none;
+  height: 27px;
+}
+
+.profile-tabs li {
+  float: left;
+  margin: 0 2px -1px 0;
+  padding: 0;
+  border: 1px solid #999;
+  border-bottom-color: #999;
+  background-color: #e8e8e8;
+}
+
+.profile-tabs li.selected {
+  border-bottom-color: #fff;
+  background-color: #fff;
+}
+
+.profile-tabs a {
+  display: block;
+  padding: 5px 12px 5px 12px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 15px;
+  font-weight: bold;
+  color: #333;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.profile-tabs a:link,
+.profile-tabs a:visited {
+  color: #333;
+}
+
+.profile-tabs a:hover {
+  text-decoration: underline;
+}
+
+.profile-tabs li.selected a {
+  color: #000;
+  text-decoration: none;
+}
+
+/* ---------- form frame and panels ---------- */
+
+.profile-form-frame {
+  position: relative;
+  z-index: 1;
+  border: 1px solid #999;
+  background-color: #fff;
+}
+
+#profile-form {
+  margin: 0;
+  padding: 0;
+}
+
+.profile-panel {
+  padding: 14px 14px 8px 14px;
+}
+
+.profile-panel-heading {
+  margin: 0 0 12px 0;
+  padding: 0 0 4px 0;
+  border-bottom: 1px solid #ccc;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 14px;
+  line-height: 17px;
+  font-weight: bold;
+  color: #333;
+}
+
+.profile-panel-intro {
+  margin: -4px 0 10px 0;
+  color: #555;
+  font-size: 11px;
+  line-height: 15px;
+}
+
+.profile-form-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.profile-form-table tr {
+  vertical-align: top;
+}
+
+.profile-form-table th.account-form-label {
+  width: 166px;
+  padding: 6px 12px 11px 0;
+  color: #333;
+  font-size: 12px;
+  line-height: 15px;
+  text-align: right;
+  vertical-align: top;
+}
+
+.profile-form-table td.account-form-field {
+  padding: 4px 0 12px 0;
+  font-size: 12px;
+}
+
+.profile-required {
+  color: #c00;
+  font-weight: bold;
+}
+
+.profile-text-input {
+  width: 310px;
+}
+
+.profile-textarea {
+  width: 468px;
+  padding: 3px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  line-height: 16px;
+  color: #000;
+  background-color: #fff;
+  border: 1px solid #7f9db9;
+  resize: vertical;
+}
+
+.profile-textarea:focus {
+  border-color: #e68a00;
+  background-color: #fffef4;
+  outline: none;
+}
+
+.profile-textarea[aria-invalid="true"] {
+  border-color: #c00;
+  background-color: #fff5f5;
+}
+
+.profile-select {
+  min-width: 150px;
+  height: 22px;
+  padding: 1px 2px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 12px;
+  color: #000;
+  background-color: #fff;
+  border: 1px solid #7f9db9;
+}
+
+.profile-select:focus {
+  border-color: #e68a00;
+  background-color: #fffef4;
+  outline: none;
+}
+
+.profile-form-table .account-field-info {
+  max-width: 470px;
+}
+
+.profile-inline-info {
+  display: inline;
+  margin-left: 8px;
+}
+
+/* ---------- profile picture upload and crop tool ---------- */
+
+.profile-avatar-row {
+  margin-bottom: 8px;
+}
+
+.profile-avatar-row:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.profile-avatar-current {
+  float: left;
+  width: 100px;
+  text-align: center;
+}
+
+.profile-avatar-current img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 3px auto;
+  border: 3px double #999;
+  background-color: #fff;
+}
+
+.profile-avatar-current span {
+  color: #666;
+  font-size: 10px;
+  line-height: 12px;
+}
+
+.profile-upload-control {
+  margin-left: 108px;
+}
+
+.profile-file-input {
+  max-width: 350px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #333;
+}
+
+.profile-crop-editor {
+  width: 452px;
+  margin: 0 0 9px 0;
+  padding: 8px 9px 7px 9px;
+  border: 1px dotted #999;
+  background-color: #f4f4f4;
+}
+
+.profile-crop-heading {
+  margin-bottom: 6px;
+  color: #333;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.profile-crop-frame {
+  width: 202px;
+  height: 202px;
+  padding: 0;
+  border: 1px solid #666;
+  background-color: #ddd;
+}
+
+#avatar-crop-canvas {
+  display: block;
+  width: 200px;
+  height: 200px;
+  cursor: move;
+  background-color: #fff;
+  outline: none;
+}
+
+#avatar-crop-canvas:focus {
+  outline: 1px dotted #e68a00;
+}
+
+.profile-crop-controls {
+  margin-top: 7px;
+  color: #333;
+  font-size: 11px;
+}
+
+.profile-crop-controls label {
+  font-weight: bold;
+}
+
+#avatar-zoom {
+  width: 120px;
+  margin: 0 4px 0 3px;
+  vertical-align: middle;
+}
+
+#avatar-zoom-label {
+  display: inline-block;
+  width: 34px;
+  color: #555;
+}
+
+.profile-small-button {
+  margin-left: 5px;
+  padding: 1px 7px 2px 7px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #333;
+  background-color: #f0f0f0;
+  border: 1px solid #999;
+  border-top-color: #ccc;
+  border-left-color: #ccc;
+  cursor: pointer;
+}
+
+.profile-small-button:hover {
+  background-color: #e2e2e2;
+  border-color: #666;
+}
+
+.profile-checkbox {
+  display: block;
+  margin-top: 8px;
+  color: #333;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.profile-checkbox input {
+  margin: 0 3px 0 0;
+  vertical-align: middle;
+}
+
+/* ---------- username availability ---------- */
+
+.profile-availability {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.profile-availability.checking {
+  color: #666;
+}
+
+.profile-availability.available {
+  color: #006600;
+  font-weight: bold;
+}
+
+.profile-availability.taken,
+.profile-availability.invalid {
+  color: #c00;
+  font-weight: bold;
+}
+
+/* ---------- channel design fields ---------- */
+
+.profile-color-swatch {
+  display: inline-block;
+  width: 24px;
+  height: 19px;
+  margin-right: 5px;
+  border: 1px solid #666;
+  vertical-align: middle;
+}
+
+.profile-color-input {
+  width: 72px;
+  vertical-align: middle;
+}
+
+.profile-background-current {
+  width: 300px;
+  height: 88px;
+  margin-bottom: 6px;
+  border: 1px solid #999;
+  background-repeat: repeat;
+  background-position: top left;
+  color: #666;
+  font-size: 10px;
+  line-height: 88px;
+  text-align: center;
+}
+
+.profile-background-upload {
+  margin-top: 7px;
+  padding: 6px 7px;
+  border: 1px dotted #999;
+  background-color: #f7f7f7;
+}
+
+.profile-background-upload label {
+  display: block;
+  margin-bottom: 4px;
+  color: #333;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.profile-noscript {
+  margin-top: 7px;
+  margin-bottom: 0;
+}
+
+.profile-subheading {
+  margin: 8px 0 9px 0;
+  padding: 10px 0 4px 0;
+  border-top: 1px dotted #999;
+  border-bottom: 1px solid #ccc;
+  color: #333;
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: bold;
+}
+
+.profile-live-preview {
+  margin: 0 0 6px 0;
+  padding: 10px 12px 9px 12px;
+  border: 1px solid #999;
+  line-height: 15px;
+}
+
+.profile-preview-title {
+  margin-bottom: 3px;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: bold;
+}
+
+.profile-preview-text {
+  margin-bottom: 6px;
+  font-size: 12px;
+}
+
+.profile-preview-links {
+  font-size: 12px;
+}
+
+.profile-preview-note {
+  margin-top: 8px;
+  padding-top: 5px;
+  border-top: 1px dotted currentColor;
+  font-size: 10px;
+  line-height: 13px;
+  opacity: 0.7;
+}
+
+/* ---------- save bar ---------- */
+
+.profile-save-bar {
+  padding: 10px 14px 10px 14px;
+  border-top: 1px solid #ccc;
+  background-color: #f2f2f2;
+}
+
+.profile-save-button {
+  padding: 4px 16px 5px 16px;
+}
+
+.profile-cancel-link {
+  margin-left: 12px;
+  font-size: 12px;
+}
+
+.profile-cancel-link:link,
+.profile-cancel-link:visited {
+  color: #03c;
+}
+
+.profile-bottom-note {
+  margin-top: 8px;
+  color: #666;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* ---------- sidebar ---------- */
+
+#profile-side .account-side-box {
+  margin-bottom: 10px;
+  padding: 8px 9px 4px 9px;
+}
+
+.profile-side-identity {
+  margin-bottom: 8px;
+  color: #333;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.profile-side-identity:after {
+  content: "";
+  display: block;
+  clear: both;
+}
+
+.profile-side-identity img {
+  float: left;
+  width: 56px;
+  height: 56px;
+  margin: 0 7px 2px 0;
+  border: 2px double #999;
+  background-color: #fff;
+}
+
+.profile-side-links {
+  margin: 0 0 5px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.profile-side-links li {
+  margin: 0;
+  padding: 4px 0 5px 0;
+  border-bottom: 1px dotted #ccc;
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.profile-side-links li:last-child {
+  border-bottom: 0;
+}
+
+.profile-side-links a {
+  font-weight: bold;
+}

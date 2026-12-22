@@ -61,11 +61,20 @@ body.channel-page {
   word-wrap: break-word;
 }
 
+.channel-username {
+  margin: -1px 0 5px 0;
+  font-size: 11px;
+  line-height: 14px;
+  color: #666;
+}
+
 .channel-description {
   margin: 0 0 7px 0;
   font-size: 12px;
-  line-height: 14px;
+  line-height: 15px;
   color: #333;
+  white-space: pre-line;
+  word-wrap: break-word;
 }
 
 .channel-meta {
@@ -101,7 +110,7 @@ body.channel-page {
 .channel-action-links {
   padding-top: 9px;
   font-size: 11px;
-  line-height: 14px;
+  line-height: 17px;
   color: #666;
 }
 
@@ -253,11 +262,14 @@ body.channel-page {
   font-weight: bold;
 }
 
-.channel-side-description {
+.channel-side-description,
+.channel-side-about-text {
   margin: 0 8px 7px 8px;
   color: #333;
   font-size: 12px;
-  line-height: 14px;
+  line-height: 15px;
+  white-space: pre-line;
+  word-wrap: break-word;
 }
 
 .channel-info-table {
@@ -280,6 +292,8 @@ body.channel-page {
   padding: 2px 8px 2px 0;
   color: #333;
   vertical-align: top;
+  white-space: pre-line;
+  word-wrap: break-word;
 }
 
 /* ---------- about tab ---------- */
@@ -329,6 +343,20 @@ body.channel-page {
 .channel-about-table td {
   padding: 4px 0;
   vertical-align: top;
+  white-space: pre-line;
+  word-wrap: break-word;
+}
+
+/* ---------- saved confirmation ---------- */
+
+.channel-save-notice {
+  margin-top: 10px;
+  padding: 8px 10px;
+  border: 1px solid #e4b04a;
+  background-color: #fff8be;
+  color: #4d3400;
+  font-size: 12px;
+  line-height: 16px;
 }
 
 /* ---------- not found ---------- */
