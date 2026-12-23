@@ -1,0 +1,513 @@
+/* BlockTube Admin Panel — late-2000s administration styling.
+   Plain tables, compact panels, light grey borders and classic blue links. */
+
+#masthead .admin-nav-item .admin-nav-icon {
+  float: left;
+  width: 18px;
+  height: 18px;
+  margin: -2px 4px 0 0;
+  background: transparent url(/assets/master.gif) no-repeat scroll -331px -44px;
+}
+
+/* Homepage owner notices */
+
+.homepage-owner-notices {
+  margin: 8px 0 4px 0;
+}
+
+.homepage-owner-notice {
+  border: 1px solid #d6c14a;
+  background: #fffbe0;
+  color: #333;
+  font-size: 11px;
+  line-height: 15px;
+  padding: 6px 8px;
+  margin-bottom: 5px;
+}
+
+.homepage-owner-notice b {
+  color: #000;
+}
+
+.homepage-welcome-notice {
+  border-color: #9fb6d9;
+  background: #eef5ff;
+}
+
+/* Admin frame */
+
+.admin-page #baseDiv {
+  padding-bottom: 25px;
+}
+
+#admin-frame {
+  width: 958px;
+  border: 1px solid #b5b5b5;
+  background: #fff;
+  margin: 8px 0 14px 0;
+}
+
+#admin-header {
+  background: #f2f2f2;
+  border-bottom: 1px solid #c8c8c8;
+  padding: 9px 12px 8px 12px;
+  overflow: hidden;
+}
+
+#admin-header h1 {
+  float: left;
+  margin: 0;
+  font-size: 18px;
+  color: #333;
+}
+
+#admin-signed-in {
+  float: right;
+  font-size: 11px;
+  color: #666;
+  padding-top: 5px;
+}
+
+#admin-tabs {
+  background: #e4e4e4;
+  border-bottom: 1px solid #999;
+  padding: 0 8px;
+  overflow: hidden;
+}
+
+.admin-tabs-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-tabs-list li {
+  float: left;
+  margin: 0;
+  padding: 0;
+}
+
+.admin-tabs-list li a {
+  display: block;
+  margin-top: 3px;
+  padding: 6px 10px 5px 10px;
+  font-size: 12px;
+  font-weight: normal;
+  color: #03c;
+  text-decoration: none;
+  border: 1px solid transparent;
+  border-bottom: none;
+}
+
+.admin-tabs-list li a:hover {
+  text-decoration: underline;
+}
+
+.admin-tabs-list li.selected a {
+  margin-top: 0;
+  padding: 7px 10px 6px 10px;
+  background: #fff;
+  border-color: #999;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+#admin-content {
+  padding: 10px 12px 14px 12px;
+  background: #fff;
+  color: #000;
+}
+
+/* Flash messages */
+
+.admin-flash {
+  border: 1px solid #9cbc9c;
+  background: #eef7ee;
+  color: #204a20;
+  padding: 6px 8px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.admin-flash-error {
+  border-color: #d6a3a3;
+  background: #fdf0f0;
+  color: #8a0000;
+}
+
+/* Panels */
+
+.admin-panel {
+  border: 1px solid #c8c8c8;
+  background: #fff;
+  margin-bottom: 12px;
+}
+
+.admin-panel-heading {
+  background: #e8eef7;
+  border-bottom: 1px solid #c8c8c8;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #1a2f4f;
+}
+
+.admin-more-link {
+  float: right;
+  font-weight: normal;
+  font-size: 11px;
+}
+
+.admin-two-col {
+  overflow: hidden;
+}
+
+.admin-col-left {
+  float: left;
+  width: 47%;
+}
+
+.admin-col-right {
+  float: right;
+  width: 51%;
+}
+
+.admin-section-heading {
+  background: #f2f2f2;
+  border-top: 1px solid #d5d5d5;
+  border-bottom: 1px solid #d5d5d5;
+  padding: 4px 6px;
+  margin: 12px 0 6px 0;
+  font-weight: bold;
+  color: #333;
+}
+
+/* Tables */
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.admin-table th {
+  background: #f2f2f2;
+  border-bottom: 1px solid #c8c8c8;
+  border-right: 1px solid #e0e0e0;
+  padding: 4px 6px;
+  text-align: left;
+  font-weight: bold;
+  color: #333;
+  white-space: nowrap;
+}
+
+.admin-table th:last-child {
+  border-right: none;
+}
+
+.admin-table td {
+  border-bottom: 1px solid #e4e4e4;
+  border-right: 1px solid #f0f0f0;
+  padding: 4px 6px;
+  vertical-align: top;
+}
+
+.admin-table td:last-child {
+  border-right: none;
+}
+
+.admin-table tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-table tbody tr:hover td {
+  background: #f8f8f8;
+}
+
+.admin-empty {
+  color: #777;
+  font-style: italic;
+  padding: 8px 6px !important;
+}
+
+.admin-actions-cell {
+  white-space: normal;
+  min-width: 90px;
+}
+
+.admin-inline-action {
+  display: inline-block;
+  margin: 1px 4px 1px 0;
+  white-space: nowrap;
+}
+
+.admin-inline-action input[type="text"] {
+  width: 90px;
+}
+
+.admin-stat-table,
+.admin-detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+}
+
+.admin-stat-table th,
+.admin-detail-table th {
+  text-align: left;
+  font-weight: bold;
+  color: #444;
+  background: #fafafa;
+  padding: 4px 6px;
+  border-bottom: 1px solid #eee;
+  border-right: 1px solid #eee;
+  white-space: nowrap;
+  width: 42%;
+}
+
+.admin-detail-table th {
+  width: 18%;
+}
+
+.admin-stat-table td,
+.admin-detail-table td {
+  padding: 4px 6px;
+  border-bottom: 1px solid #eee;
+  border-right: 1px solid #eee;
+}
+
+.admin-detail-table td:nth-child(3) {
+  background: #fafafa;
+  font-weight: bold;
+  color: #444;
+  width: 18%;
+  white-space: nowrap;
+}
+
+.admin-description-box {
+  padding: 8px;
+  font-size: 11px;
+  line-height: 15px;
+  border-top: 1px solid #e4e4e4;
+  background: #fcfcfc;
+}
+
+/* Forms & buttons */
+
+.admin-search-form,
+.admin-inline-form {
+  padding: 8px;
+  font-size: 11px;
+}
+
+.admin-inline-form {
+  border-top: 1px dotted #ccc;
+  margin-top: 4px;
+}
+
+.admin-search-form label,
+.admin-inline-form label {
+  margin-right: 4px;
+}
+
+.admin-form {
+  padding: 8px;
+}
+
+.admin-form-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.admin-form-table th {
+  width: 190px;
+  text-align: right;
+  vertical-align: top;
+  padding: 5px 8px 5px 0;
+  font-weight: bold;
+  color: #333;
+}
+
+.admin-form-table td {
+  padding: 4px 0;
+  vertical-align: top;
+}
+
+.admin-form-table input[type="text"],
+.admin-form-table input[type="password"],
+.admin-form-table input[type="datetime-local"],
+.admin-form-table select {
+  border: 1px solid #999;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  padding: 2px 3px;
+  width: 260px;
+}
+
+.admin-form-table input[type="datetime-local"] {
+  width: 180px;
+}
+
+.admin-form-table textarea,
+.admin-form > textarea {
+  border: 1px solid #999;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  padding: 2px 3px;
+}
+
+#admin-content > .admin-panel > .admin-form > textarea {
+  width: 96%;
+  margin: 4px 0;
+}
+
+.admin-button,
+.admin-small-button {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #000;
+  background: #efefef;
+  border: 1px solid #999;
+  padding: 2px 8px;
+  cursor: pointer;
+}
+
+.admin-small-button {
+  font-size: 10px;
+  padding: 1px 5px;
+}
+
+.admin-button:hover,
+.admin-small-button:hover {
+  background: #fff;
+}
+
+.admin-button-danger {
+  color: #8a0000;
+  border-color: #b07a7a;
+  background: #fbf0f0;
+}
+
+.admin-button:disabled,
+.admin-small-button:disabled {
+  color: #999;
+  cursor: default;
+}
+
+.admin-confirm-label {
+  display: block;
+  margin: 4px 0;
+  color: #8a0000;
+}
+
+.admin-confirm-inline {
+  font-size: 10px;
+  color: #8a0000;
+  margin: 0 2px;
+}
+
+.admin-field-error {
+  color: #c00;
+  font-size: 11px;
+  margin-top: 2px;
+}
+
+.admin-help,
+.admin-note-line,
+.admin-count-line {
+  color: #666;
+  font-size: 11px;
+}
+
+.admin-note-line,
+.admin-count-line {
+  padding: 0 8px;
+  margin: 6px 0;
+}
+
+.admin-help {
+  margin-top: 2px;
+}
+
+.admin-clear-link {
+  margin-left: 8px;
+  font-size: 11px;
+}
+
+.admin-danger-form {
+  background: #fffafa;
+  border-top-color: #d6a3a3;
+}
+
+.admin-status-active {
+  color: #2d6a2d;
+}
+
+.admin-status-suspended {
+  color: #a00000;
+  font-weight: bold;
+}
+
+.admin-activity-icon {
+  vertical-align: middle;
+}
+
+.admin-live-label {
+  float: right;
+  font-weight: normal;
+  font-size: 10px;
+  color: #666;
+}
+
+.admin-comment-cell {
+  max-width: 250px;
+  word-wrap: break-word;
+}
+
+.admin-note-body {
+  max-width: 520px;
+  line-height: 15px;
+  word-wrap: break-word;
+}
+
+.admin-filter-tabs {
+  padding: 6px 8px;
+  background: #f7f7f7;
+  border-bottom: 1px solid #ddd;
+  font-size: 11px;
+}
+
+.admin-filter-tab {
+  display: inline-block;
+  padding: 2px 7px;
+  border: 1px solid transparent;
+  text-decoration: none;
+}
+
+.admin-filter-tab.selected {
+  background: #fff;
+  border-color: #999;
+  color: #000;
+  font-weight: bold;
+}
+
+.admin-warning-box {
+  border: 1px solid #d6c14a;
+  background: #fffbe0;
+  padding: 7px 9px;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.admin-invalid-box {
+  border: 1px solid #d6a3a3;
+  background: #fdf0f0;
+  padding: 7px 9px;
+  margin-bottom: 10px;
+  font-size: 12px;
+  color: #8a0000;
+}

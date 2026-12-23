@@ -1,6 +1,6 @@
-/* BlockTube — recreation of the YouTube homepage captured 2008-12-21.
-   Layout values, type sizes and sprite coordinates follow the archived
-   base_all-vfl70436.css and the snapshot markup. */
+/* BlockTube — late-2000s homepage layout.
+   Layout values, type sizes and sprite coordinates follow the original
+   period stylesheet and snapshot markup. */
 
 html {
   height: 100%;
@@ -403,7 +403,7 @@ h2 {
   background-color: #fff;
 }
 
-/* Temporary 2008-style notice used by placeholder links and search. */
+/* Temporary period-style notice used by placeholder links and search. */
 
 .site-notice {
   clear: both;
@@ -835,6 +835,13 @@ img.ratingVS-5\.0 {
   line-height: 14px;
 }
 
+.homepage-whatsnew-empty {
+  font-size: 11px;
+  line-height: 14px;
+  color: #333;
+  padding: 4px 0 12px 0;
+}
+
 .homepage-yellow-block {
   background: #fbf9e8 url(assets/yellow-block.gif) top left no-repeat;
   padding: 10px 15px 0 15px;
@@ -938,40 +945,20 @@ img.ratingVS-5\.0 {
   padding-left: 15px;
 }
 
-#footer .promo {
-  font-size: 13px;
-  font-weight: bold;
-  float: right;
-  padding-top: 8px;
-  text-align: center;
+/* The footer search row keeps its original height and column widths now that
+   the left and right blocks are removed, so the search bar and footer links
+   stay exactly where they were. */
+
+#footer .search table {
+  height: 74px;
 }
 
-#footer .promo img {
-  width: 115px;
-  height: 50px;
-  background: transparent url(assets/master.gif) no-repeat scroll -364px -274px;
+#footer .search .footer-side-left {
+  width: 190px;
 }
 
-#footer #igoogle-footer {
-  padding-top: 4px;
-}
-
-#footer #igoogle-footer a {
-  text-decoration: none;
-}
-
-#footer #igoogle-footer img {
-  height: 17px;
-  width: 62px;
-  background: transparent url(assets/master.gif) no-repeat scroll -172px 0;
-  vertical-align: middle;
-}
-
-#footer #igoogle-footer span {
-  vertical-align: middle;
-  font-size: 13px;
-  font-weight: bold;
-  margin-left: 7px;
+#footer .search .footer-side-right {
+  width: 191px;
 }
 
 #copyright {

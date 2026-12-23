@@ -72,6 +72,7 @@
       <a class="nav-item" href="#videos" data-placeholder="Videos">Videos</a>
       <a class="nav-item" href="#channels" data-placeholder="Channels">Channels</a>
       <a class="nav-item" href="#community" data-placeholder="Community">Community</a>
+      <!-- AUTH_ADMIN_NAV_START --><!-- AUTH_ADMIN_NAV_END -->
     </div>
 
     <div class="clear"></div>
@@ -81,6 +82,8 @@
     <a href="#close" id="site-notice-close" class="notice-close">Close</a>
     <span id="site-notice-text"></span>
   </div>
+
+  <!-- SITE_NOTICE_START --><!-- SITE_NOTICE_END -->
 
   <div id="homepage-main-content">
     <section class="watched-now" aria-label="Videos being watched right now">
@@ -186,6 +189,7 @@
 
     <div id="homepage-video-list" class="list-view" data-list="featured">
       <div id="hpFeatured">
+        <!-- FEATURED_VIDEOS_START --><!-- FEATURED_VIDEOS_END -->
 
         <div class="video-entry">
           <div class="v120WideEntry"><div class="v120WrapperOuter"><div class="v120WrapperInner"><a href="#watch" class="video-url" data-placeholder="video" aria-label="title"><img src="assets/thumbnail.svg" class="vimg120" alt="thumbnail" width="120" height="90"></a></div></div></div>
@@ -410,7 +414,7 @@
       <div class="signInBoxBorder">
         <div class="signInBoxContent">
           <strong>Want to personalize this homepage?</strong><br>
-          <a href="/register"><strong>Sign up for a YouTube Account</strong></a>
+          <a href="/register"><strong>Sign up for a BlockTube Account</strong></a>
           <div class="homepage-border-dotted"></div>
           <span class="smgrayText"><a href="/login">Log in to your BlockTube Account!</a></span>
           <a href="#login-help" class="gaia-help" data-placeholder="Login help" aria-label="Login help"><img src="assets/pixel.gif" alt="" width="16" height="16"></a>
@@ -425,33 +429,12 @@
       <div class="homepage-yellow-block">
         <div class="homepage-block-heading whats-new-heading">What's New</div>
 
-        <div class="homepage-whatsnew-entry">
-          <div class="homepage-whatsnew-image"><a href="#greetings" data-placeholder="YouTube Greeting Cards" aria-label="YouTube Greeting Cards"><img src="assets/icon-greeting.gif" width="30" height="37" alt=""></a></div>
-          <div class="homepage-whatsnew-desc"><a href="#greetings" data-placeholder="YouTube Greeting Cards"><b>YouTube Greeting Cards</b></a><br>Send video greeting cards to your friends and family</div>
-        </div>
-        <div class="clear"></div>
-
-        <div class="homepage-whatsnew-entry">
-          <div class="homepage-whatsnew-image"><a href="#captions" data-placeholder="Captions and Subtitles" aria-label="Captions and Subtitles"><img src="assets/icon-captions.gif" width="30" height="37" alt=""></a></div>
-          <div class="homepage-whatsnew-desc"><a href="#captions" data-placeholder="Captions and Subtitles"><b>Captions and Subtitles</b></a><br>Add multi-track captions and subtitles to your videos</div>
-        </div>
-        <div class="clear"></div>
-
-        <div class="homepage-whatsnew-entry">
-          <div class="homepage-whatsnew-image"><a href="#annotations" data-placeholder="Video Annotations" aria-label="Video Annotations"><img src="assets/icon-annotations.gif" width="30" height="37" alt=""></a></div>
-          <div class="homepage-whatsnew-desc"><a href="#annotations" data-placeholder="Video Annotations"><b>Video Annotations</b></a><br>Add interactive commentary and links to your videos</div>
-        </div>
-        <div class="clear"></div>
-
-        <div class="bottomBorderDotted"></div>
-        <b><a href="#blog" class="orange-link" data-placeholder="The YouTube blog">Today's Totally Awesome Guest Editors</a></b><br>
-        Today's guest editors are two popular YouTube users, who last week launched the "Project for Awesome," a call to all YouTube users to create videos that promote their favorite charity or cause.
-        <div class="alignR padT5">
-          <a href="#blog" class="orange-link" data-placeholder="The YouTube blog">Read more in our Blog</a>
-        </div>
-        <div class="tiny-spacer"><br></div>
+        <!-- WHATS_NEW_START -->
+        <div class="homepage-whatsnew-empty">No recent BlockTube activity yet. New videos and channels will appear here as they arrive.</div>
+        <!-- WHATS_NEW_END -->
       </div><img class="homepage-yellow-block-bot" src="assets/pixel.gif" alt="">
     </div>
+    <!-- FEATURED_USER_START --><!-- FEATURED_USER_END -->
   </div>
 
   <div class="clear"></div>
@@ -461,11 +444,7 @@
     <div class="search">
       <table width="100%" cellspacing="0" cellpadding="0">
         <tr>
-          <td>
-            <div id="igoogle-footer">
-              <a href="#igoogle" data-placeholder="Add to iGoogle"><img src="assets/pixel.gif" alt=""><span class="hLink">Add to iGoogle</span></a>
-            </div>
-          </td>
+          <td class="footer-side-left"></td>
           <td>
             <form autocomplete="off" class="search-form" action="#" method="get" id="footer-search-form" role="search">
               <div class="search-wrapper">
@@ -480,12 +459,7 @@
               </div>
             </form>
           </td>
-          <td>
-            <div class="promo">
-              <a href="#symphony" data-placeholder="YouTube Symphony Orchestra" aria-label="YouTube Symphony Orchestra"><img src="assets/pixel.gif" alt=""></a><br>
-              <a href="#symphony" class="hLink smallText" data-placeholder="YouTube Symphony Orchestra">YouTube Symphony Orchestra</a>
-            </div>
-          </td>
+          <td class="footer-side-right"></td>
         </tr>
       </table>
     </div>
@@ -495,7 +469,7 @@
         <tr>
           <th colspan="2">Your Account</th>
           <th class="separator" colspan="2">Help &amp; Info</th>
-          <th class="separator" colspan="2">YouTube</th>
+          <th class="separator" colspan="2">BlockTube</th>
         </tr>
         <tr>
           <td><a href="#my-videos" data-placeholder="Your videos">Videos</a></td>
@@ -519,18 +493,18 @@
           <td class="separator"><a href="#developer-apis" data-placeholder="Developer APIs">Developer APIs</a></td>
           <td><a href="#community-guidelines" data-placeholder="Community Guidelines">Community Guidelines</a></td>
           <td class="separator"><a href="#terms" data-placeholder="Terms of Use">Terms of Use</a></td>
-          <td><a href="#blog" data-placeholder="The YouTube blog">Blog</a></td>
+          <td><a href="#blog" data-placeholder="The BlockTube blog">Blog</a></td>
         </tr>
         <tr>
           <td colspan="2">&nbsp;</td>
           <td class="separator"><a href="#advertising" data-placeholder="Advertising">Advertising</a></td>
-          <td><a href="#youtube-on-your-site" data-placeholder="YouTube On Your Site">YouTube On Your Site</a></td>
+          <td><a href="#blocktube-on-your-site" data-placeholder="BlockTube On Your Site">BlockTube On Your Site</a></td>
           <td class="separator"><a href="#privacy" data-placeholder="Privacy Policy">Privacy Policy</a></td>
           <td><a href="#jobs" data-placeholder="Jobs">Jobs</a></td>
         </tr>
         <tr>
           <td colspan="2">&nbsp;</td>
-          <td class="separator" colspan="2"><a href="#handbook" data-placeholder="YouTube Handbook">YouTube Handbook</a></td>
+          <td class="separator" colspan="2"><a href="#handbook" data-placeholder="BlockTube Handbook">BlockTube Handbook</a></td>
           <td class="separator" colspan="2">&nbsp;</td>
         </tr>
       </table>
@@ -538,7 +512,7 @@
   </div>
   <!-- AUTH_FOOTER_END -->
 
-  <div id="copyright">&copy; 2008 YouTube, LLC</div>
+  <div id="copyright">&copy; 2026 BlockTube</div>
 
 </div>
 <script src="app.js"></script>
