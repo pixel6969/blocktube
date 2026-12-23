@@ -32,7 +32,7 @@ ${settings.content}
 
   <div class="clear"></div>
 ${renderFooter(user)}
-  <div id="copyright">&copy; 2008 YouTube, LLC</div>
+  <div id="copyright">&copy; 2026 BlockTube</div>
 </div>
 <script src="/app.js"></script>
 </body>

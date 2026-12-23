@@ -54,7 +54,7 @@ export function renderSidebarAccount(user, csrfToken) {
   return `      <div class="signInBoxBorder">
         <div class="signInBoxContent">
           <strong>Want to personalize this homepage?</strong><br>
-          <a href="/register"><strong>Sign up for a YouTube Account</strong></a>
+          <a href="/register"><strong>Sign up for a BlockTube Account</strong></a>
           <div class="homepage-border-dotted"></div>
           <span class="smgrayText"><a href="/login">Log in to your BlockTube Account!</a></span>
           <a href="#login-help" class="gaia-help" data-placeholder="Login help" aria-label="Login help"><img src="/assets/pixel.gif" alt="" width="16" height="16"></a>
@@ -143,11 +143,7 @@ export function renderFooter(user) {
     <div class="search">
       <table width="100%" cellspacing="0" cellpadding="0">
         <tr>
-          <td>
-            <div id="igoogle-footer">
-              <a href="#igoogle" data-placeholder="Add to iGoogle"><img src="/assets/pixel.gif" alt=""><span class="hLink">Add to iGoogle</span></a>
-            </div>
-          </td>
+          <td class="footer-side-left"></td>
           <td>
             <form autocomplete="off" class="search-form" action="#" method="get" id="footer-search-form" role="search">
               <div class="search-wrapper">
@@ -162,12 +158,7 @@ export function renderFooter(user) {
               </div>
             </form>
           </td>
-          <td>
-            <div class="promo">
-              <a href="#symphony" data-placeholder="YouTube Symphony Orchestra" aria-label="YouTube Symphony Orchestra"><img src="/assets/pixel.gif" alt=""></a><br>
-              <a href="#symphony" class="hLink smallText" data-placeholder="YouTube Symphony Orchestra">YouTube Symphony Orchestra</a>
-            </div>
-          </td>
+          <td class="footer-side-right"></td>
         </tr>
       </table>
     </div>
@@ -177,7 +168,7 @@ export function renderFooter(user) {
         <tr>
           <th colspan="2">Your Account</th>
           <th class="separator" colspan="2">Help &amp; Info</th>
-          <th class="separator" colspan="2">YouTube</th>
+          <th class="separator" colspan="2">BlockTube</th>
         </tr>
         <tr>
           <td><a href="${videosHref}">Videos</a></td>
@@ -201,18 +192,18 @@ export function renderFooter(user) {
           <td class="separator"><a href="#developer-apis" data-placeholder="Developer APIs">Developer APIs</a></td>
           <td><a href="#community-guidelines" data-placeholder="Community Guidelines">Community Guidelines</a></td>
           <td class="separator"><a href="#terms" data-placeholder="Terms of Use">Terms of Use</a></td>
-          <td><a href="#blog" data-placeholder="The YouTube blog">Blog</a></td>
+          <td><a href="#blog" data-placeholder="The BlockTube blog">Blog</a></td>
         </tr>
         <tr>
           <td colspan="2">&nbsp;</td>
           <td class="separator"><a href="#advertising" data-placeholder="Advertising">Advertising</a></td>
-          <td><a href="#youtube-on-your-site" data-placeholder="YouTube On Your Site">YouTube On Your Site</a></td>
+          <td><a href="#blocktube-on-your-site" data-placeholder="BlockTube On Your Site">BlockTube On Your Site</a></td>
           <td class="separator"><a href="#privacy" data-placeholder="Privacy Policy">Privacy Policy</a></td>
           <td><a href="#jobs" data-placeholder="Jobs">Jobs</a></td>
         </tr>
         <tr>
           <td colspan="2">&nbsp;</td>
-          <td class="separator" colspan="2"><a href="#handbook" data-placeholder="YouTube Handbook">YouTube Handbook</a></td>
+          <td class="separator" colspan="2"><a href="#handbook" data-placeholder="BlockTube Handbook">BlockTube Handbook</a></td>
           <td class="separator" colspan="2">&nbsp;</td>
         </tr>
       </table>

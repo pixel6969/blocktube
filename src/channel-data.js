@@ -63,6 +63,7 @@ export async function getChannelByUsername(env, username) {
             channel_text_color, channel_link_color, channel_layout_settings
        FROM users
       WHERE username = ? COLLATE NOCASE
+        AND account_status = 'active'
       LIMIT 1`
   ).bind(username).first();
 
@@ -73,7 +74,7 @@ export async function getChannelByUsername(env, username) {
   const videoResult = await env.DB.prepare(
     `SELECT id, title, description, thumbnail, upload_date, views, rating
        FROM videos
-      WHERE user_id = ?
+      WHERE user_id = ? AND status = 'active'
       ORDER BY datetime(upload_date) DESC, id DESC`
   ).bind(row.id).all();
 

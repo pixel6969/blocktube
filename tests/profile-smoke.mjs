@@ -439,5 +439,15 @@ ok("case-only username change works", r.s === 303 && r.l === "/user/" + ALICE_CA
 r = await alice2.get("/user/" + ALICE_CASE);
 ok("case-updated channel loads and owner persists", r.s === 200 && r.t.includes("Username: " + ALICE_CASE) && r.t.includes("This is your channel."));
 
+// Homepage "What's New" activity feed (latest channel activity first).
+r = await anon.get("/");
+const wnStart = r.t.indexOf('id="homepage-whats-new-block"');
+const wnBlock = wnStart === -1 ? "" : r.t.slice(wnStart, r.t.indexOf('class="homepage-yellow-block-bot"', wnStart));
+ok("homepage What's New block renders", r.s === 200 && wnStart !== -1);
+ok("What's New lists new channels", wnBlock.includes('href="/user/' + BOB + '"') && wnBlock.includes('href="/user/' + ALICE_CASE + '"'));
+ok("What's New orders newest channel first", wnBlock.indexOf('href="/user/' + BOB + '"') < wnBlock.indexOf('href="/user/' + ALICE_CASE + '"'));
+ok("What's New has no static fallback content", !/Greeting Cards|Guest Editors|Captions and Subtitles|Video Annotations/.test(wnBlock));
+ok("What's New hides empty state when activity exists", !wnBlock.includes("homepage-whatsnew-empty") && wnBlock.includes("created a channel"));
+
 console.log("\nTOTAL FAILURES:", failures);
 process.exit(failures ? 1 : 0);

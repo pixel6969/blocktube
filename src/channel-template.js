@@ -123,7 +123,7 @@ ${renderSidebar(channel)}
 
   <div class="clear"></div>
 ${renderFooter(settings.user)}
-  <div id="copyright">&copy; 2008 YouTube, LLC</div>
+  <div id="copyright">&copy; 2026 BlockTube</div>
 </div>
 <script src="/app.js"></script>
 </body>
@@ -159,7 +159,7 @@ ${renderNotice()}
   </div>
   <div class="clear"></div>
 ${renderFooter(settings.user)}
-  <div id="copyright">&copy; 2008 YouTube, LLC</div>
+  <div id="copyright">&copy; 2026 BlockTube</div>
 </div>
 <script src="/app.js"></script>
 </body>
@@ -191,7 +191,7 @@ function renderChannelHeader(channel, activeTab, viewer) {
           <a class="action-button channel-subscribe-button" href="#subscribe" data-placeholder="Subscribe">
             <span class="action-button-leftcap"></span><span class="action-button-text">Subscribe</span><span class="action-button-rightcap"></span>
           </a>
-          <div class="channel-action-links"><a href="#send-message" data-placeholder="Send Message">Send Message</a> | <a href="#add-friend" data-placeholder="Add as Friend">Add as Friend</a></div>
+          <div class="channel-action-links"><a href="#send-message" data-placeholder="Send Message">Send Message</a> | <a href="#add-friend" data-placeholder="Add as Friend">Add as Friend</a>${channel.userId ? ` | <a href="/report?type=user&amp;id=${escapeHtml(String(channel.userId))}">Report this user</a>` : ""}</div>
         </div>`;
 
   return `    <div id="channel-header">

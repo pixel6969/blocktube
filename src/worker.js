@@ -18,7 +18,16 @@ import {
   verifyUnknownPassword,
   checkLoginRateLimit
 } from "./auth.js";
-import { ensureDatabase } from "./db.js";
+import { ensureDatabase, ensureOwnerAccount } from "./db.js";
+import {
+  getRecentActivity,
+  renderWhatsNew,
+  WHATS_NEW_LIMIT
+} from "./activity.js";
+import { handleAdmin, handleReport, isStaff } from "./admin.js";
+import { getSettings, settingEnabled } from "./settings.js";
+import { loadHomepageExtras, renderSiteNotice } from "./homepage.js";
+import { renderMaintenancePage } from "./admin-template.js";
 import {
   getChannelByUsername,
   isValidUsername,
@@ -34,6 +43,7 @@ import {
   renderRegisterPage
 } from "./account-template.js";
 import {
+  escapeHtml,
   renderFooter,
   renderSidebarAccount,
   renderUtilityItems
@@ -96,6 +106,22 @@ async function handleRequest(request, env) {
   const url = new URL(request.url);
   const pathname = url.pathname;
 
+  await ensureOwnerAccount(env, request);
+
+  if (pathname === "/admin" || pathname.startsWith("/admin/")) {
+    return handleAdmin(request, env, pathname);
+  }
+
+  if (pathname === "/report" || pathname === "/report/") {
+    const blocked = await maintenanceGate(request, env, pathname);
+    return blocked || handleReport(request, env);
+  }
+
+  const maintenance = await maintenanceGate(request, env, pathname);
+  if (maintenance) {
+    return maintenance;
+  }
+
   if (pathname === "/" || pathname === "/index.html") {
     return handleHome(request, env);
   }
@@ -135,6 +161,50 @@ async function handleRequest(request, env) {
   }
 
   return env.ASSETS.fetch(request);
+}
+
+/**
+ * When maintenance mode is enabled, ordinary visitors and members see a
+ * period maintenance page instead of the public site. Administrators and the
+ * Owner keep full access, and /login stays open so staff can sign in.
+ */
+async function maintenanceGate(request, env, pathname) {
+  const gated =
+    pathname === "/" ||
+    pathname === "/index.html" ||
+    pathname === "/register" ||
+    pathname === "/register/" ||
+    pathname === "/account" ||
+    pathname === "/account/" ||
+    pathname.startsWith("/account/") ||
+    pathname === "/report" ||
+    pathname === "/report/" ||
+    pathname === "/user" ||
+    pathname.startsWith("/user/");
+
+  if (!gated) {
+    return null;
+  }
+
+  const settings = await getSettings(env);
+
+  if (!settingEnabled(settings.maintenance_mode)) {
+    return null;
+  }
+
+  const auth = await getAuth(request, env);
+
+  if (isStaff(auth.user)) {
+    return null;
+  }
+
+  const html = renderMaintenancePage({
+    settings,
+    user: auth.user,
+    csrfToken: auth.session ? auth.session.csrfToken : ""
+  });
+
+  return htmlResponse(html, 503, authCookies(auth));
 }
 
 /* ---------- response helpers ---------- */
@@ -266,15 +336,54 @@ async function handleHome(request, env) {
     throw new Error("The homepage asset could not be loaded.");
   }
 
+  let activity = [];
+  let settings = null;
+  let extras = { featuredVideosHtml: "", featuredUserHtml: "", noticeHtml: "" };
+
+  try {
+    activity = await getRecentActivity(env, { limit: WHATS_NEW_LIMIT });
+  } catch (error) {
+    // The homepage should still render even if the activity feed is unavailable.
+    console.error("What's New activity could not be loaded:", error);
+  }
+
+  try {
+    settings = await getSettings(env);
+    extras = await loadHomepageExtras(env, settings);
+  } catch (error) {
+    console.error("Homepage settings could not be loaded:", error);
+  }
+
   let html = await assetResponse.text();
-  html = injectHomepageAuth(html, auth.user, csrfToken);
+
+  if (settings) {
+    const siteName = String(settings.website_name || "BlockTube").trim() || "BlockTube";
+    const siteDescription = String(settings.website_description || "").trim();
+
+    html = html.replace(/<title>[\s\S]*?<\/title>/, function () {
+      return "<title>" + escapeHtml(siteName) + " - Broadcast Yourself.</title>";
+    });
+
+    if (siteDescription) {
+      html = html.replace(/<meta name="description" content="[^"]*">/, function () {
+        return '<meta name="description" content="' + escapeHtml(siteDescription) + '">';
+      });
+    }
+  }
+
+  html = injectHomepageAuth(html, auth.user, csrfToken, renderWhatsNew(activity), extras);
 
   return htmlResponse(request.method === "HEAD" ? null : html, 200, {
     cookies: authCookies(auth)
   });
 }
 
-function injectHomepageAuth(html, user, csrfToken) {
+function injectHomepageAuth(html, user, csrfToken, whatsNewHtml, extras) {
+  const content = extras || {};
+  const adminNav = isStaff(user)
+    ? `<a class="nav-item admin-nav-item" id="admin-panel-link" href="/admin"><span class="admin-nav-icon" aria-hidden="true"></span>Admin Panel</a>`
+    : "";
+
   const blocks = [
     {
       name: "utility links",
@@ -282,9 +391,34 @@ function injectHomepageAuth(html, user, csrfToken) {
       content: renderUtilityItems(user, csrfToken)
     },
     {
+      name: "admin navigation",
+      pattern: /[ \t]*<!-- AUTH_ADMIN_NAV_START -->[\s\S]*?<!-- AUTH_ADMIN_NAV_END -->/,
+      content: adminNav
+    },
+    {
       name: "sidebar account box",
       pattern: /[ \t]*<!-- AUTH_SIDEBAR_START -->[\s\S]*?<!-- AUTH_SIDEBAR_END -->/,
       content: renderSidebarAccount(user, csrfToken)
+    },
+    {
+      name: "site notices",
+      pattern: /[ \t]*<!-- SITE_NOTICE_START -->[\s\S]*?<!-- SITE_NOTICE_END -->/,
+      content: renderSiteNotice(content.noticeHtml || "")
+    },
+    {
+      name: "featured videos",
+      pattern: /[ \t]*<!-- FEATURED_VIDEOS_START -->[\s\S]*?<!-- FEATURED_VIDEOS_END -->/,
+      content: content.featuredVideosHtml || ""
+    },
+    {
+      name: "What's New feed",
+      pattern: /[ \t]*<!-- WHATS_NEW_START -->[\s\S]*?<!-- WHATS_NEW_END -->/,
+      content: whatsNewHtml || renderWhatsNew([])
+    },
+    {
+      name: "featured user",
+      pattern: /[ \t]*<!-- FEATURED_USER_START -->[\s\S]*?<!-- FEATURED_USER_END -->/,
+      content: content.featuredUserHtml || ""
     },
     {
       name: "footer",
@@ -310,6 +444,22 @@ function injectHomepageAuth(html, user, csrfToken) {
 
 /* ---------- registration ---------- */
 
+function registrationDisabledResponse(auth, head) {
+  const html = renderAccountMessagePage({
+    title: "Registration Disabled",
+    heading: "Registration Is Currently Disabled",
+    message: "New BlockTube accounts cannot be created right now. Please check back again soon.",
+    user: auth.user,
+    csrfToken: auth.session ? auth.session.csrfToken : "",
+    links: [
+      { href: "/", label: "Return to the BlockTube homepage" },
+      { href: "/login", label: "Log In" }
+    ]
+  });
+
+  return htmlResponse(head ? null : html, 403, authCookies(auth));
+}
+
 async function handleRegister(request, env) {
   if (request.method === "GET" || request.method === "HEAD") {
     const auth = await getAuth(request, env);
@@ -323,6 +473,12 @@ async function handleRegister(request, env) {
 
     if (csrf.setCookie) {
       cookies.push(csrf.setCookie);
+    }
+
+    const settings = await getSettings(env);
+
+    if (!settingEnabled(settings.registration_enabled)) {
+      return registrationDisabledResponse(auth, request.method === "HEAD");
     }
 
     const html = renderRegisterPage({
@@ -342,6 +498,12 @@ async function handleRegister(request, env) {
 
   if (auth.user) {
     return redirectResponse(channelPath(auth.user.username), 303, []);
+  }
+
+  const registrationSettings = await getSettings(env);
+
+  if (!settingEnabled(registrationSettings.registration_enabled)) {
+    return registrationDisabledResponse(auth, false);
   }
 
   const form = await readForm(request);
@@ -497,12 +659,23 @@ function classifyUniqueError(error) {
 
 /* ---------- login ---------- */
 
+function loginDestination(user) {
+  const mustChange = Boolean(user.mustChangePassword || user.must_change_password);
+  const role = user.role;
+
+  if ((role === "admin" || role === "owner") && mustChange) {
+    return "/admin/password";
+  }
+
+  return channelPath(user.username);
+}
+
 async function handleLogin(request, env) {
   if (request.method === "GET" || request.method === "HEAD") {
     const auth = await getAuth(request, env);
 
     if (auth.user) {
-      return redirectResponse(channelPath(auth.user.username), 302, []);
+      return redirectResponse(loginDestination(auth.user), 302, []);
     }
 
     const csrf = getOrCreateCsrf(request, auth.cookies);
@@ -528,7 +701,7 @@ async function handleLogin(request, env) {
   const auth = await getAuth(request, env);
 
   if (auth.user) {
-    return redirectResponse(channelPath(auth.user.username), 303, []);
+    return redirectResponse(loginDestination(auth.user), 303, []);
   }
 
   const form = await readForm(request);
@@ -593,7 +766,7 @@ async function handleLogin(request, env) {
   }
 
   const account = await env.DB.prepare(
-    `SELECT id, username, password_hash
+    `SELECT id, username, password_hash, role, account_status, must_change_password
        FROM users
       WHERE username = ? COLLATE NOCASE OR email = ? COLLATE NOCASE
       LIMIT 1`
@@ -626,6 +799,18 @@ async function handleLogin(request, env) {
     );
   }
 
+  if (account.account_status !== "active") {
+    return htmlResponse(
+      renderLoginPage({
+        csrfToken: csrf.token,
+        values: { identifier: submittedIdentifier },
+        formError: "This account has been suspended. Please contact a BlockTube administrator."
+      }),
+      403,
+      { cookies }
+    );
+  }
+
   await clearLoginRateLimit(env, keys);
   const session = await createSession(env, account.id, request);
 
@@ -633,7 +818,7 @@ async function handleLogin(request, env) {
     "UPDATE users SET last_sign_in_at = datetime('now') WHERE id = ?"
   ).bind(account.id).run();
 
-  return redirectResponse(channelPath(account.username), 303, [session.cookie]);
+  return redirectResponse(loginDestination(account), 303, [session.cookie]);
 }
 
 function rateLimitedLogin(csrfToken, identifier, retryAfter, cookies) {
@@ -1031,7 +1216,8 @@ async function handleProfileEditor(request, env) {
               background_image = ?,
               text_color = ?,
               link_color = ?,
-              module_order = ?
+              module_order = ?,
+              updated_at = datetime('now')
         WHERE id = ?`
     ).bind(
       values.username,

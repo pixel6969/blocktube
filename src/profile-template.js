@@ -468,7 +468,7 @@ ${renderProfileSidebar(profile)}
 
   <div class="clear"></div>
 ${renderFooter(settings.user)}
-  <div id="copyright">&copy; 2008 YouTube, LLC</div>
+  <div id="copyright">&copy; 2026 BlockTube</div>
 </div>
 <script src="/app.js"></script>
 <script src="/profile.js"></script>

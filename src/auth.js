@@ -300,7 +300,8 @@ export async function getAuth(request, env) {
   const row = await env.DB.prepare(
     `SELECT s.id AS session_id, s.csrf_token, s.expires_at,
             u.id, u.username, u.email, u.display_name, u.profile_picture,
-            u.channel_description, u.created_at
+            u.channel_description, u.created_at, u.role, u.account_status,
+            u.must_change_password
        FROM sessions s
        JOIN users u ON u.id = s.user_id
       WHERE s.id = ? AND s.expires_at > ?
@@ -308,6 +309,12 @@ export async function getAuth(request, env) {
   ).bind(sessionId, now).first();
 
   if (!row) {
+    return { user: null, session: null, staleCookie: clearSessionCookie(request), cookies };
+  }
+
+  if (row.account_status !== "active") {
+    // Suspended accounts lose existing sessions immediately.
+    await env.DB.prepare("DELETE FROM sessions WHERE id = ?").bind(sessionId).run();
     return { user: null, session: null, staleCookie: clearSessionCookie(request), cookies };
   }
 
@@ -319,7 +326,10 @@ export async function getAuth(request, env) {
       displayName: row.display_name,
       profilePicture: row.profile_picture,
       description: row.channel_description,
-      createdAt: row.created_at
+      createdAt: row.created_at,
+      role: row.role || "user",
+      accountStatus: row.account_status || "active",
+      mustChangePassword: Boolean(row.must_change_password)
     },
     session: {
       id: row.session_id,
